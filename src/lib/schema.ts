@@ -1,6 +1,7 @@
 import { fallbackData } from "@/data/fallback";
 import {
   absoluteUrl,
+  clinicGoogleMapsUrl,
   clinicIdentity,
   defaultSocialImage,
   schemaIds,
@@ -68,6 +69,7 @@ export function medicalClinicJsonLd(
     telephone: telephoneNumbers(settings),
     email: settings.email,
     address: postalAddress(settings),
+    hasMap: clinicGoogleMapsUrl,
     parentOrganization: { "@id": schemaIds.organization },
     sameAs: socialProfiles.map((profile) => profile.href),
   };

@@ -3,69 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import type {
-  ClinicSettings,
-  CmsImage,
-  CmsStat,
-  HomepageContent,
-} from "@/types/cms";
-
-function imagePosition(image: CmsImage) {
-  const focal = image.focalPoint || { x: 0.5, y: 0.5 };
-  return `${focal.x * 100}% ${focal.y * 100}%`;
-}
-
-function imageSearchText(image: CmsImage) {
-  return `${image.filename || ""} ${image.role || ""} ${image.category || ""} ${image.altText || ""} ${image.alt || ""}`;
-}
-
-function isRecognitionImage(image: CmsImage) {
-  return /anil|award|recognition|event|badge|threebest|threebestrated/i.test(
-    imageSearchText(image),
-  );
-}
-
-function isAnilKapoorImage(image: CmsImage) {
-  return /anil[-_\s]+kapoor/i.test(imageSearchText(image));
-}
-
-function selectHeroImage(images: CmsImage[]) {
-  return (
-    images.find((image) =>
-      /(^|[-\s])doctor[-\s]?hero|hero[-_\s]?primary|satyarth.*hero/i.test(
-        imageSearchText(image),
-      ),
-    ) ||
-    images.find(
-      (image) =>
-        !isRecognitionImage(image) &&
-        /doctor.*patient|with-patient|consultation/i.test(
-          imageSearchText(image),
-        ),
-    ) ||
-    images.find(
-      (image) =>
-        !isRecognitionImage(image) &&
-        /doctor|satyarth/i.test(imageSearchText(image)),
-    ) ||
-    images.find((image) => !isRecognitionImage(image)) ||
-    images[0]
-  );
-}
-
-function selectHeroSlides(images: CmsImage[]) {
-  const primary = selectHeroImage(images);
-  const recognition = images.find(isAnilKapoorImage);
-  const seen = new Set<string>();
-
-  return [primary, recognition].filter((image): image is CmsImage => {
-    if (!image) return false;
-    const key = image.id || image.src || image.desktopUrl;
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
+type Slide = { src: string; alt: string; objectPosition: string };
 
 function HeroVisualFallback() {
   return (
@@ -83,22 +21,21 @@ function HeroVisualFallback() {
 }
 
 export function HeroMediaCollage({
-  images,
-  settings,
+  slides,
+  city,
 }: {
-  images: CmsImage[];
-  stats: CmsStat[];
-  settings: ClinicSettings;
-  assistantTeaser: HomepageContent["assistantTeaser"];
+  slides: Slide[];
+  city: string;
 }) {
-  const slides = selectHeroSlides(images);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const activeImage = slides[activeIndex] || slides[0];
-  const recognitionActive = activeImage
-    ? isAnilKapoorImage(activeImage)
-    : false;
+  const [primaryReady, setPrimaryReady] = useState(false);
+  const [secondaryRequested, setSecondaryRequested] = useState(false);
+  const [secondaryReady, setSecondaryReady] = useState(false);
+  const [secondaryFailed, setSecondaryFailed] = useState(false);
+  const recognitionActive = activeIndex === 1 && secondaryReady;
+  const hasSlideshow = slides.length > 1 && !secondaryFailed;
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -109,14 +46,31 @@ export function HeroMediaCollage({
   }, []);
 
   useEffect(() => {
-    if (reduceMotion || paused || slides.length < 2) return;
+    if (!primaryReady || !hasSlideshow || reduceMotion || paused) return;
 
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, 3600);
+    const prepare = window.setTimeout(() => setSecondaryRequested(true), 500);
+    return () => window.clearTimeout(prepare);
+  }, [hasSlideshow, paused, primaryReady, reduceMotion]);
 
-    return () => window.clearInterval(timer);
-  }, [paused, reduceMotion, slides.length]);
+  useEffect(() => {
+    if (reduceMotion || paused || !hasSlideshow || !secondaryReady) return;
+
+    const timer = window.setTimeout(
+      () => {
+        setActiveIndex((current) => (current + 1) % slides.length);
+      },
+      activeIndex === 0 ? 3100 : 3600,
+    );
+
+    return () => window.clearTimeout(timer);
+  }, [
+    activeIndex,
+    hasSlideshow,
+    paused,
+    reduceMotion,
+    secondaryReady,
+    slides.length,
+  ]);
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-xl">
@@ -124,12 +78,17 @@ export function HeroMediaCollage({
         <div className="relative aspect-[4/5] min-h-0 sm:min-h-[31rem]">
           {slides.length ? (
             slides.map((image, index) => {
-              const active = index === activeIndex;
-              const recognition = isAnilKapoorImage(image);
+              const recognition = index === 1;
+              const active = recognition
+                ? recognitionActive
+                : !recognitionActive;
+              if (recognition && (!secondaryRequested || secondaryFailed))
+                return null;
 
               return (
                 <div
-                  key={image.id || image.src || image.desktopUrl}
+                  key={image.src}
+                  aria-hidden={!active}
                   className={`absolute overflow-hidden ${
                     index === 0 ? "inset-0 z-0" : "inset-px z-[1]"
                   } ${
@@ -143,31 +102,31 @@ export function HeroMediaCollage({
                   }`}
                 >
                   <Image
-                    src={image.src || image.desktopUrl}
-                    alt={index === 0 || active ? image.altText || image.alt : ""}
-                    aria-hidden={index === 0 ? undefined : !active}
+                    src={image.src}
+                    alt={image.alt}
                     fill
-                    preload={index === 0}
-                    fetchPriority={index === 0 ? "high" : "auto"}
-                    loading={index === 0 ? undefined : "lazy"}
-                    sizes="(min-width: 1024px) 560px, (min-width: 640px) 576px, calc(100vw - 32px)"
-                    placeholder={
-                      index === 0
-                        ? "empty"
-                        : image.blurDataUrl
-                          ? "blur"
-                          : "empty"
+                    fetchPriority={recognition ? "low" : "high"}
+                    loading="eager"
+                    onLoad={
+                      recognition
+                        ? () => setSecondaryReady(true)
+                        : () => setPrimaryReady(true)
                     }
-                    blurDataURL={index === 0 ? undefined : image.blurDataUrl}
+                    onError={
+                      recognition
+                        ? () => setSecondaryFailed(true)
+                        : () => setPrimaryReady(true)
+                    }
+                    sizes="(min-width: 1024px) 560px, (min-width: 640px) 576px, calc(100vw - 32px)"
                     className={
                       recognition
-                        ? "object-cover bg-[#10142b]"
+                        ? "bg-[#17171b] object-contain"
                         : "object-cover"
                     }
                     style={{
                       objectPosition: recognition
-                        ? "center center"
-                        : imagePosition(image),
+                        ? "center 45%"
+                        : image.objectPosition,
                     }}
                   />
                 </div>
@@ -180,27 +139,32 @@ export function HeroMediaCollage({
           <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-white/20 bg-white/14 px-3 py-2 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-white backdrop-blur sm:left-5 sm:top-5 sm:px-4 sm:text-[0.62rem] sm:tracking-[0.2em]">
             {recognitionActive ? "Recognition moment" : "Doctor-led care"}
           </div>
-          {slides.length > 1 ? (
+          {hasSlideshow ? (
             <div className="absolute right-3 top-3 z-20 flex gap-1 rounded-full border border-white/18 bg-[rgba(16,16,20,0.28)] p-1 backdrop-blur sm:right-5 sm:top-5">
               {slides.map((slide, index) => (
                 <button
-                  key={slide.id || slide.src || slide.desktopUrl}
+                  key={slide.src}
                   type="button"
                   onClick={() => {
+                    if (index === 1) setSecondaryRequested(true);
                     setActiveIndex(index);
                     setPaused(true);
                   }}
                   className="grid h-8 w-8 place-items-center rounded-full text-white transition hover:bg-white/12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                   aria-label={
-                    isAnilKapoorImage(slide)
+                    index === 1
                       ? "Show Anil Kapoor recognition image"
                       : "Show doctor-led care image"
                   }
-                  aria-current={index === activeIndex ? "true" : undefined}
+                  aria-current={
+                    index === Number(recognitionActive) ? "true" : undefined
+                  }
                 >
                   <span
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      index === activeIndex ? "w-5 bg-white" : "w-2 bg-white/52"
+                      index === Number(recognitionActive)
+                        ? "w-5 bg-white"
+                        : "w-2 bg-white/52"
                     }`}
                   />
                 </button>
@@ -230,7 +194,7 @@ export function HeroMediaCollage({
             <p className="mt-2 max-w-sm font-serif text-2xl leading-none sm:text-3xl">
               {recognitionActive
                 ? "Dr. Satyarth Prakash with Anil Kapoor at a public recognition event."
-                : `Skin, hair, laser and aesthetic care in ${settings.city}.`}
+                : `Skin, hair, laser and aesthetic care in ${city}.`}
             </p>
           </div>
         </div>

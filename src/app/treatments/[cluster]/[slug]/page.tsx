@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ClinicalContentSections } from "@/components/ClinicalContentSections";
 import { JsonLd } from "@/components/JsonLd";
 import { MedicalReview } from "@/components/MedicalReview";
+import { OpenBookingButton } from "@/components/OpenBookingButton";
 import { PremiumButton } from "@/components/PremiumButton";
 import { RelatedContent } from "@/components/RelatedContent";
 import { RelatedVideos } from "@/components/RelatedVideos";
@@ -64,6 +66,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
   }
 
   const Icon = treatment.icon;
+  const isHair = cluster === "hair-restoration";
   const treatments = await getTreatments();
   const related = treatments
     .filter(
@@ -110,21 +113,26 @@ export default async function TreatmentDetailPage({ params }: Props) {
                 {treatment.clusterLabel}
               </span>
             </div>
-            <h1 className="max-w-5xl font-serif text-[clamp(4rem,9vw,8rem)] leading-[0.88] tracking-normal text-[#151515]">
+            <h1 className="max-w-5xl break-words font-serif text-4xl leading-tight tracking-normal text-[#151515] sm:text-6xl lg:text-7xl">
               {treatment.title}
             </h1>
             <p className="mt-8 max-w-3xl text-xl leading-9 text-[#151515]/68">
               {treatment.description}
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <PremiumButton href="/contact">Book consultation</PremiumButton>
+              {isHair ? <OpenBookingButton source="cta">Book Hair &amp; Scalp Assessment</OpenBookingButton> : <PremiumButton href="/contact">Book consultation</PremiumButton>}
               <PremiumButton href={relationships?.results || "/results"} variant="outline">
                 View treatment results
               </PremiumButton>
             </div>
+            {slug === "prp-gfc-scalp-therapy" ? (
+              <p className="mt-5 text-sm leading-6 text-[var(--ink)]/75">
+                Comparing scalp treatments? Read the <Link className="font-bold text-[var(--aqua)] underline underline-offset-4" href="/knowledge/prp-gfc-hair-restoration-guide">PRP vs GFC guide</Link> before you ask about session planning and fees.
+              </p>
+            ) : null}
             <MedicalReview compact className="mt-8 max-w-3xl" />
           </div>
-          <StickyConsultationCard />
+          <StickyConsultationCard hair={isHair} />
         </div>
       </section>
 

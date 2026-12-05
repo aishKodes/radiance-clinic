@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LocalSeoLandingPage } from "@/components/LocalSeoLandingPage";
 import { LocationSeoLandingPage } from "@/components/LocationSeoLandingPage";
 import { localSeoPageBySlug, localSeoPages } from "@/data/local-seo-pages";
@@ -103,15 +102,6 @@ export default async function LocalServicePage({ params }: Props) {
           { name: page!.title, path },
         ])}
       />
-      <div className="absolute left-5 top-28 z-20 max-w-[calc(100vw-2.5rem)] sm:left-8">
-        <Breadcrumbs
-          inverse
-          items={[
-            { name: "Home", path: "/" },
-            { name: page!.title, path },
-          ]}
-        />
-      </div>
       <LocalSeoLandingPage page={page!} clinic={clinic} />
     </>
   );

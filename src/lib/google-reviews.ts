@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { verifiedGoogleReviewsSnapshot } from "@/data/google-reviews-snapshot";
+import { clinicGoogleMapsUrl } from "@/lib/seo-config";
 import type {
   GoogleReviewItem,
   GoogleReviewsFeed,
@@ -10,8 +11,6 @@ export type {
   GoogleReviewsFeed,
 } from "@/types/google-reviews";
 
-const DEFAULT_GOOGLE_MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Radiance%20Clinics%20Bhubaneswar";
 const REVIEW_REFRESH_SECONDS = 3600;
 const MAX_VISIBLE_REVIEWS = 18;
 
@@ -68,7 +67,7 @@ function env(name: string) {
 }
 
 function mapsUrl() {
-  return env("GOOGLE_BUSINESS_PROFILE_MAPS_URL") || DEFAULT_GOOGLE_MAPS_URL;
+  return env("GOOGLE_BUSINESS_PROFILE_MAPS_URL") || clinicGoogleMapsUrl;
 }
 
 function resourceId(value: string) {

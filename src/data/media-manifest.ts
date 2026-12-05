@@ -66,6 +66,7 @@ type ManifestItem = {
   beforeAfterRole?: string | null;
   beforeAfterPairKey?: string | null;
   replacementAfter?: boolean;
+  clinicalOriginal?: boolean;
   replacementTargetSlug?: string | null;
   replacementExampleNumber?: number | null;
   generated?: Partial<Record<VariantKey, ManifestVariant>>;
@@ -131,7 +132,7 @@ const beforeAfterPairs = pairsPayload as unknown as PairPayload;
 const manifestItems = (manifest.items || []).filter(Boolean);
 
 function isPublished(item: ManifestItem) {
-  return item.publish !== false;
+  return item.publish !== false && (!item.replacementAfter || item.clinicalOriginal === true);
 }
 
 const categoryAliases: Record<string, string> = {
@@ -562,7 +563,7 @@ function extra(role: string, image: CmsImage, label?: string) {
 function pairImageToCms(pairImage?: PairImage | null, fallback?: CmsImage) {
   if (!pairImage) return fallback;
   const item = itemById(pairImage.id);
-  return item ? cmsImage(item, "portrait") : fallback;
+  return item && isPublished(item) ? cmsImage(item, "portrait") : fallback;
 }
 
 function pairImageByRole(
@@ -587,7 +588,7 @@ function caseManifestItems(pair: NonNullable<PairPayload["pairs"]>[number]) {
 
     return (
       canonicalCategory(item.category) === "before-after" &&
-      item.publish !== false &&
+      isPublished(item) &&
       (itemCase === caseKey || path.includes(caseKey))
     );
   });

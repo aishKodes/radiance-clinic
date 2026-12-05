@@ -1,7 +1,15 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
-import { CalendarCheck, Loader2, MessageCircle, Phone, Send, X } from "lucide-react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  CalendarCheck,
+  Loader2,
+  MessageCircle,
+  Phone,
+  Send,
+  X,
+} from "lucide-react";
 import type { ClinicSettings, LeadPayload, LeadSource } from "@/types/cms";
 import { apiBaseUrl } from "@/lib/api";
 import { usePathname } from "next/navigation";
@@ -29,58 +37,62 @@ const initialFields: BookingFields = {
   message: "",
 };
 
-export function BookingModal({ settings }: { settings: ClinicSettings }) {
+export function BookingModal({
+  settings,
+  callbackEnabled,
+}: {
+  settings: ClinicSettings;
+  callbackEnabled: boolean;
+}) {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [source, setSource] = useState<LeadSource>("homepage_booking");
+  const [topic, setTopic] = useState<string>();
   const [fields, setFields] = useState<BookingFields>(initialFields);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
   const [error, setError] = useState("");
-  const phoneHref = useMemo(
-    () => `tel:${normalizedTel(settings.phone)}`,
-    [settings.phone],
-  );
-  const treatmentTopic = fields.concern.trim() || topicFromPath(pathname);
-  const messageHref = useMemo(
-    () => whatsappHref(settings.whatsapp, pathname, treatmentTopic),
-    [pathname, settings.whatsapp, treatmentTopic],
-  );
+  const opener = useRef<HTMLElement>(null);
+  const phoneHref = `tel:${normalizedTel(settings.phone)}`;
+  const messageHref = whatsappHref(settings.whatsapp, pathname, topic);
   const eventParameters = {
     path: pathname,
     page_type: pageTypeFromPath(pathname),
-    topic: topicFromPath(pathname),
+    topic: topic || topicFromPath(pathname),
   };
 
   useEffect(() => {
     const openBooking = (event: Event) => {
-      const customEvent = event as CustomEvent<{ source?: LeadSource }>;
+      const customEvent = event as CustomEvent<{
+        source?: LeadSource;
+        topic?: string;
+      }>;
 
+      opener.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
       setSource(customEvent.detail?.source || "homepage_booking");
+      setTopic(customEvent.detail?.topic);
       setStatus("idle");
       setError("");
       setOpen(true);
       trackConversionEvent("booking_start", {
         path: pathname,
         page_type: pageTypeFromPath(pathname),
-        topic: topicFromPath(pathname),
+        topic: customEvent.detail?.topic || topicFromPath(pathname),
       });
-      if (topicFromPath(pathname)?.startsWith("hair")) {
-        trackConversionEvent("hair_booking_start", {
-          path: pathname,
-          page_type: pageTypeFromPath(pathname),
-          topic: topicFromPath(pathname),
-        });
-      }
     };
 
     window.addEventListener("radiance:open-booking", openBooking);
-    return () => window.removeEventListener("radiance:open-booking", openBooking);
+    return () =>
+      window.removeEventListener("radiance:open-booking", openBooking);
   }, [pathname]);
-
-  if (!open) return null;
 
   async function submitLead(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!callbackEnabled || !apiBaseUrl) return;
 
     if (!fields.name.trim() || !fields.phone.trim() || !fields.concern.trim()) {
       setStatus("error");
@@ -98,14 +110,10 @@ export function BookingModal({ settings }: { settings: ClinicSettings }) {
       preferred_date: fields.preferredDate || undefined,
       message: fields.message.trim() || undefined,
       source,
-      page_url: typeof window !== "undefined" ? window.location.href : undefined,
+      page_url: `${window.location.origin}${pathname}`,
     };
 
     try {
-      if (!apiBaseUrl) {
-        throw new Error("Lead API is not configured yet.");
-      }
-
       const response = await fetch(`${apiBaseUrl}/api/public/leads`, {
         method: "POST",
         headers: {
@@ -122,137 +130,160 @@ export function BookingModal({ settings }: { settings: ClinicSettings }) {
       setStatus("success");
       setFields(initialFields);
       trackConversionEvent("booking_submission", eventParameters);
-      if (topicFromPath(pathname)?.startsWith("hair")) {
-        trackConversionEvent("hair_booking_complete", eventParameters);
-      }
     } catch {
       setStatus("error");
-      setError("We could not send the request right now. Please use WhatsApp or Call Now.");
+      setError(
+        "We could not send the request right now. Please use WhatsApp or Call Now.",
+      );
     }
   }
 
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center bg-[rgba(15,16,22,0.58)] px-4 py-5 backdrop-blur-xl">
-      <div className="relative max-h-[calc(100svh-2rem)] w-full max-w-xl overflow-y-auto rounded-[2rem] border border-white/60 bg-[rgba(255,247,237,0.98)] p-5 shadow-[0_34px_110px_rgba(15,16,22,0.28)] sm:p-6">
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-[var(--ink)]/10 bg-white/70 text-[var(--ink)] transition hover:bg-white"
-          aria-label="Close booking form"
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-[80] bg-[rgba(15,16,22,0.58)]" />
+        <Dialog.Content
+          onCloseAutoFocus={(event) => {
+            if (!opener.current?.isConnected) return;
+            event.preventDefault();
+            opener.current.focus();
+          }}
+          className="fixed left-1/2 top-1/2 z-[81] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-white/60 bg-[var(--ivory)] p-5 shadow-2xl sm:p-7"
         >
-          <X className="h-4 w-4" />
-        </button>
+          <Dialog.Close
+            type="button"
+            className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-[var(--ink)]/10 bg-white/70 text-[var(--ink)] transition hover:bg-white"
+            aria-label="Close appointment options"
+          >
+            <X className="h-4 w-4" />
+          </Dialog.Close>
 
-        <div className="pr-12">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/10 bg-white/70 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--bronze)]">
-            <CalendarCheck className="h-4 w-4" />
-            Consultation request
-          </div>
-          <h2 className="font-serif text-4xl leading-none text-[var(--ink)] sm:text-5xl">
-            Request a Radiance callback.
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-[var(--ink)]/62">
-            Share a few details and the clinic team can guide the next step.
-            Suitability and treatment plans require doctor-led consultation.
-          </p>
-        </div>
-
-        <form onSubmit={submitLead} className="mt-7 grid gap-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Input
-              label="Name"
-              value={fields.name}
-              onChange={(value) => setFields((current) => ({ ...current, name: value }))}
-              autoComplete="name"
-            />
-            <Input
-              label="Phone"
-              value={fields.phone}
-              onChange={(value) => setFields((current) => ({ ...current, phone: value }))}
-              autoComplete="tel"
-            />
-          </div>
-          <Input
-            label="Treatment / concern"
-            value={fields.concern}
-            onChange={(value) => setFields((current) => ({ ...current, concern: value }))}
-          />
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Input
-              label="Preferred date optional"
-              type="date"
-              value={fields.preferredDate}
-              onChange={(value) =>
-                setFields((current) => ({ ...current, preferredDate: value }))
-              }
-            />
-            <Input
-              label="Message optional"
-              value={fields.message}
-              onChange={(value) => setFields((current) => ({ ...current, message: value }))}
-            />
+          <div className="pr-12">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/10 bg-white/70 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--bronze)]">
+              <CalendarCheck className="h-4 w-4" />
+              Consultation request
+            </div>
+            <Dialog.Title className="font-serif text-3xl leading-tight text-[var(--ink)] sm:text-4xl">
+              Arrange a consultation
+            </Dialog.Title>
+            <Dialog.Description className="mt-3 text-sm leading-6 text-[var(--ink)]/75">
+              Call or message the clinic team to check availability and confirm
+              your appointment.
+            </Dialog.Description>
           </div>
 
-          {status === "success" ? (
-            <p className="rounded-2xl border border-[var(--aqua)]/30 bg-[var(--aqua)]/10 p-3 text-sm font-bold text-[var(--ink)]">
-              Thank you. Radiance Clinics will contact you soon.
-            </p>
-          ) : null}
-          {status === "error" && error ? (
-            <p className="rounded-2xl border border-[var(--coral)]/30 bg-[var(--coral)]/10 p-3 text-sm font-bold text-[var(--ink)]">
-              {error}
-            </p>
-          ) : null}
-
-          <div className="mt-2 grid gap-3 sm:grid-cols-3">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-1"
-            >
-              {status === "sending" ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Send className="h-4 w-4" />
-              )}
-              Request Callback
-            </button>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <a
               href={messageHref}
               target="_blank"
               rel="noreferrer"
               onClick={() =>
-                trackConversionEvent(
-                  topicFromPath(pathname)?.startsWith("hair")
-                    ? "hair_whatsapp_click"
-                    : "whatsapp_click",
-                  eventParameters,
-                )
+                trackConversionEvent("whatsapp_click", eventParameters)
               }
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--ink)]/10 bg-white/72 px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--ink)] transition hover:bg-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--ink)]/85"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp Clinic
+              WhatsApp the clinic
             </a>
             <a
               href={phoneHref}
               onClick={() =>
-                trackConversionEvent(
-                  topicFromPath(pathname)?.startsWith("hair")
-                    ? "hair_call_click"
-                    : "call_click",
-                  eventParameters,
-                )
+                trackConversionEvent("call_click", eventParameters)
               }
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--ink)]/10 bg-white/72 px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--ink)] transition hover:bg-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--ink)]/20 bg-white px-4 py-3 text-sm font-bold text-[var(--ink)] hover:border-[var(--ink)]/50"
             >
               <Phone className="h-4 w-4" />
-              Call Now
+              {settings.phone}
             </a>
           </div>
-        </form>
-      </div>
-    </div>
+
+          {callbackEnabled ? (
+            <form
+              onSubmit={submitLead}
+              className="mt-6 grid gap-3 border-t border-[var(--ink)]/10 pt-5"
+            >
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Input
+                  label="Name"
+                  value={fields.name}
+                  onChange={(value) =>
+                    setFields((current) => ({ ...current, name: value }))
+                  }
+                  autoComplete="name"
+                />
+                <Input
+                  label="Phone"
+                  value={fields.phone}
+                  onChange={(value) =>
+                    setFields((current) => ({ ...current, phone: value }))
+                  }
+                  autoComplete="tel"
+                />
+              </div>
+              <Input
+                label="Treatment / concern"
+                value={fields.concern}
+                onChange={(value) =>
+                  setFields((current) => ({ ...current, concern: value }))
+                }
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Input
+                  label="Preferred date optional"
+                  type="date"
+                  value={fields.preferredDate}
+                  onChange={(value) =>
+                    setFields((current) => ({
+                      ...current,
+                      preferredDate: value,
+                    }))
+                  }
+                />
+                <Input
+                  label="Message optional"
+                  value={fields.message}
+                  onChange={(value) =>
+                    setFields((current) => ({ ...current, message: value }))
+                  }
+                />
+              </div>
+
+              {status === "success" ? (
+                <p
+                  role="status"
+                  className="rounded-2xl border border-[var(--aqua)]/30 bg-[var(--aqua)]/10 p-3 text-sm font-bold text-[var(--ink)]"
+                >
+                  Callback requested. An appointment is not yet confirmed.
+                </p>
+              ) : null}
+              {status === "error" && error ? (
+                <p
+                  role="alert"
+                  className="rounded-2xl border border-[var(--coral)]/30 bg-[var(--coral)]/10 p-3 text-sm font-bold text-[var(--ink)]"
+                >
+                  {error}
+                </p>
+              ) : null}
+
+              <div className="mt-2">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-1"
+                >
+                  {status === "sending" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Send className="h-4 w-4" />
+                  )}
+                  Request Callback
+                </button>
+              </div>
+            </form>
+          ) : null}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 

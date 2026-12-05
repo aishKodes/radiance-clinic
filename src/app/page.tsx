@@ -105,10 +105,10 @@ const priorityLocalCarePages = [
 ] as const;
 
 const priorityHairPaths = [
-  { href: "/hair-transplant-bhubaneswar", label: "Hair Transplant" },
+  { href: "/hair-transplant-bhubaneswar", label: "Hair transplant in Bhubaneswar" },
   { href: "/hair-loss-clinic-bhubaneswar", label: "Hair Loss Clinic" },
   { href: "/treatments/hair-restoration", label: "Hair Restoration" },
-  { href: "/results#hair-transplant-results", label: "Hair Results" },
+  { href: "/results#hair-transplant-results", label: "Hair transplant results" },
 ] as const;
 
 export default async function Home() {
@@ -265,7 +265,7 @@ export default async function Home() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--bronze)]" />
               </Link>
             ))}
-            <OpenBookingButton source="cta" className="w-full xl:px-4">
+            <OpenBookingButton source="cta" topic="hair and scalp assessment" className="w-full xl:px-4">
               Book Hair Assessment
             </OpenBookingButton>
           </nav>

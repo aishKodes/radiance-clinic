@@ -32,7 +32,8 @@ const pageTopics: { pattern: RegExp; topic: string }[] = [
     topic: "hair patch or non-surgical hair replacement",
   },
   { pattern: /alopecia/, topic: "patchy hair loss and alopecia assessment" },
-  { pattern: /hair-loss|hair-fall|scalp|prp-gfc|hair-thinning|hair-getting-thinner|dandruff|bald-patch/, topic: "hair and scalp treatment" },
+  { pattern: /(?:prp|gfc)[-/]|(?:prp|gfc)$/, topic: "hair and scalp assessment for PRP or GFC" },
+  { pattern: /hair-loss|hair-fall|scalp|hair-thinning|hair-getting-thinner|dandruff|bald-patch|\/hair-restoration(?:\/|$)|\/results\/hair(?:\/|$)/, topic: "hair and scalp treatment" },
   { pattern: /laser-hair/, topic: "laser hair reduction" },
   { pattern: /acne-scar/, topic: "acne scar treatment" },
   { pattern: /acne/, topic: "acne treatment" },
@@ -52,7 +53,7 @@ export function pageTypeFromPath(pathname = "/") {
   if (pathname.startsWith("/concerns/")) return "concern";
   if (pathname.startsWith("/doctor-answers/")) return "doctor_answer";
   if (pathname.startsWith("/knowledge/")) return "knowledge";
-  if (pathname.startsWith("/results/") || pathname === "/before-after") return "results";
+  if (pathname === "/results" || pathname.startsWith("/results/") || pathname === "/before-after") return "results";
   if (pathname.startsWith("/reviews")) return "reviews";
   if (pathname.startsWith("/videos")) return "videos";
   if (pathname.startsWith("/contact")) return "contact";

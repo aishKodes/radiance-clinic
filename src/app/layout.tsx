@@ -20,6 +20,7 @@ import {
   websiteJsonLd,
 } from "@/lib/schema";
 import { googleAnalyticsId } from "@/lib/analytics-config";
+import { apiBaseUrl } from "@/lib/api";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -32,6 +33,7 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 const fraunces = Fraunces({
@@ -125,6 +127,7 @@ export default async function RootLayout({
     getClinicSettings(),
   ]);
   const headerLogo = resolveHeaderLogo();
+  const callbackEnabled = process.env.RADIANCE_CALLBACK_FORM_ENABLED === "true" && Boolean(apiBaseUrl);
 
   return (
     <html
@@ -145,8 +148,8 @@ export default async function RootLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter settings={clinicSettings} />
         <FloatingCTA settings={clinicSettings} />
-        <BookingModal settings={clinicSettings} />
-        <DynamicChatbotDock settings={assistantSettings} />
+        <BookingModal settings={clinicSettings} callbackEnabled={callbackEnabled} />
+        <DynamicChatbotDock settings={assistantSettings} clinic={clinicSettings} callbackEnabled={callbackEnabled} />
         <DeferredGoogleAnalytics measurementId={googleAnalyticsId} />
       </body>
     </html>

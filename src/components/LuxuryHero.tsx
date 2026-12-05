@@ -1,4 +1,5 @@
-import { ArrowDown, MessageCircle, Phone, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MessageCircle, Phone, Play } from "lucide-react";
+import Link from "next/link";
 import {
   AnimatedAuroraBackground,
   FloatingSkinCells,
@@ -9,10 +10,31 @@ import { clinic, homepageContent as seedHomepageContent } from "@/data/seed";
 import { HeroMediaCollage } from "@/components/HeroMediaCollage";
 import { OpenBookingButton } from "@/components/OpenBookingButton";
 import { PremiumButton } from "@/components/PremiumButton";
-import type { ClinicSettings, HomepageContent } from "@/types/cms";
+import type { ClinicSettings, CmsImage, HomepageContent } from "@/types/cms";
 import { normalizedTel } from "@/lib/seo-config";
 import { whatsappHref } from "@/lib/contact-links";
 import { ConversionLink } from "@/components/ConversionLink";
+
+function heroSlides(images: CmsImage[]) {
+  const text = (image: CmsImage) => [image.id, image.filename, image.role, image.alt].join(" ");
+  const recognition = images.find((image) => /anil[-_\s]+kapoor/i.test(text(image)));
+  const doctorImages = images.filter((image) => !/anil|award|recognition|event|badge/i.test(text(image)));
+  const doctor = doctorImages.find((image) => image.id === "doctor-hero") ||
+    doctorImages.find((image) => /doctor[-_\s]?hero|hero[-_\s]?primary|satyarth.*hero/i.test(text(image))) ||
+    doctorImages.find((image) => /doctor.*patient|with-patient|consultation/i.test(text(image))) ||
+    doctorImages.find((image) => /doctor|satyarth/i.test(text(image))) || doctorImages[0];
+  if (!doctor) return [];
+
+  return [doctor, recognition].flatMap((image, index) => {
+    if (!image || !image.src) return [];
+    const focal = image.focalPoint || { x: 0.5, y: 0.5 };
+    return [{
+      src: index === 0 ? image.uncroppedUrl || image.src : image.src,
+      alt: index === 1 ? "Dr. Satyarth Prakash with Anil Kapoor at a recognition event" : image.id === "doctor-hero" ? "Dr. Satyarth Prakash at Radiance Clinics" : image.altText || image.alt,
+      objectPosition: `${focal.x * 100}% ${focal.y * 100}%`,
+    }];
+  });
+}
 
 export function LuxuryHero({
   homepage = seedHomepageContent,
@@ -60,6 +82,9 @@ export function LuxuryHero({
           <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--ink)]/72 sm:text-lg">
             {homepage.heroSubtitle}
           </p>
+          <Link href="/hair-transplant-bhubaneswar" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--aqua)] underline underline-offset-4">
+            Hair transplant consultation in Bhubaneswar <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
           <div className="mt-6 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap lg:grid lg:grid-cols-2 xl:flex">
             <OpenBookingButton
               source="homepage_booking"
@@ -116,12 +141,7 @@ export function LuxuryHero({
         </div>
 
         <div className="relative z-10 min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <HeroMediaCollage
-            images={heroImages}
-            stats={heroStats}
-            settings={settings}
-            assistantTeaser={homepage.assistantTeaser}
-          />
+          <HeroMediaCollage slides={heroSlides(heroImages)} city={settings.city} />
         </div>
 
         <div className="grid min-w-0 max-w-2xl grid-cols-2 gap-3 lg:col-start-1 lg:row-start-2">

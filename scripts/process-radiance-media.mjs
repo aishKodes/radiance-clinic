@@ -1804,6 +1804,12 @@ async function processImage({ filePath, inputRoot, outRoot, usedSlugs, metadataI
     beforeAfterPhase: info.beforeAfterPhase || null,
     beforeAfterPairKey: info.pairKey || null,
     replacementAfter: Boolean(info.replacementAfter),
+    ...(info.replacementAfter && {
+      clinicalOriginal:
+        parseBoolean(manifestMeta.unretouched_clinical_after, false) &&
+        parseBoolean(manifestMeta.consent_confirmed ?? manifestMeta.patient_consent_confirmed, false) &&
+        parseBoolean(manifestMeta.publish ?? manifestMeta.is_published, false),
+    }),
     replacementTargetSlug: info.replacementTargetSlug || null,
     replacementExampleNumber: info.replacementExampleNumber ?? null,
     width: dimensions.width,
@@ -2180,7 +2186,6 @@ function applyAfterReplacements(pairMap, replacementItems, warnings) {
   const excluded = [];
 
   for (const replacement of replacementItems) {
-    const candidates = findReplacementCandidates(pairMap, replacement);
     const reportBase = {
       filename: replacement.originalFilename,
       replacementId: replacement.id,
@@ -2188,6 +2193,12 @@ function applyAfterReplacements(pairMap, replacementItems, warnings) {
       exampleNumber: replacement.replacementExampleNumber,
       view: replacement.beforeAfterView || "primary",
     };
+    if (!replacement.clinicalOriginal) {
+      excluded.push({ ...reportBase, reason: "Unretouched clinical provenance, consent and publication approval must be recorded in the source manifest." });
+      continue;
+    }
+
+    const candidates = findReplacementCandidates(pairMap, replacement);
 
     if (candidates.length !== 1) {
       const reason = candidates.length
@@ -2343,7 +2354,7 @@ async function removeGeneratedItemFiles(item, outRoot) {
 function isExcludedManifestItem(item) {
   return (
     excludedBeforeAfterPairKeys.has(item.beforeAfterPairKey) ||
-    (item.replacementAfter && item.replacementTargetSlug === "crown-hair-transplant")
+    (item.replacementAfter && (!item.clinicalOriginal || item.replacementTargetSlug === "crown-hair-transplant"))
   );
 }
 
@@ -2366,7 +2377,7 @@ function printSummary({
   console.log(`Errors: ${errors.length}`);
   console.log(`Replacement after images used: ${replacementReport.replaced.length}`);
   console.log(`Unmatched replacement after images: ${replacementReport.unmatched.length}`);
-  console.log(`Replacement images for excluded transformations: ${replacementReport.excluded.length}`);
+  console.log(`Replacement images held from publication: ${replacementReport.excluded.length}`);
 
   if (warnings.length) {
     console.log("");

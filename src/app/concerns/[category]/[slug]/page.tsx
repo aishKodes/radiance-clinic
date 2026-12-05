@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!concern) return { title: "Concern" };
   return pageMetadata({
     title: concern.seoTitle,
-    description: concern.seoDescription,
+    description: category === "hair-loss-scalp" && slug === "widening-part"
+      ? "Is your hair part getting wider? Learn what changes to notice, when a scalp assessment may help and what to bring to a consultation."
+      : concern.seoDescription,
     path: `/concerns/${category}/${slug}`,
     index: concern.indexable,
   });
@@ -72,7 +74,7 @@ export default async function ConcernDetailPage({ params }: Props) {
           <div>
             <Breadcrumbs items={breadcrumbs} />
             <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.28em] text-[var(--aqua)]">{category.label}</p>
-            <h1 className="max-w-5xl font-serif text-[clamp(4rem,9vw,8rem)] leading-[0.88] text-[var(--ink)]">{concern.title}</h1>
+            <h1 className="max-w-5xl break-words font-serif text-4xl leading-tight text-[var(--ink)] sm:text-6xl lg:text-7xl">{concern.title}</h1>
             <p className="mt-8 max-w-3xl text-xl leading-9 text-[var(--ink)]/68">{concern.summary}</p>
             <OpenBookingButton source="cta" className="mt-9">Book an assessment</OpenBookingButton>
           </div>

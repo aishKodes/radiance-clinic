@@ -18,7 +18,6 @@ export type RadianceConversionEvent =
   | "hair_call_click"
   | "hair_whatsapp_click"
   | "hair_booking_start"
-  | "hair_booking_complete"
   | "book_appointment_click"
   | "booking_start"
   | "booking_submission"
@@ -31,7 +30,14 @@ export type ConversionEventParameters = {
   path: string;
   page_type: string;
   topic?: string;
-  referral_source?: string;
+};
+
+const hairEvents: Partial<
+  Record<RadianceConversionEvent, RadianceConversionEvent>
+> = {
+  call_click: "hair_call_click",
+  whatsapp_click: "hair_whatsapp_click",
+  booking_start: "hair_booking_start",
 };
 
 declare global {
@@ -62,7 +68,11 @@ export function trackEvent(
 }
 
 export function initializeAnalyticsQueue(measurementId: string) {
-  if (typeof window === "undefined" || window.radianceAnalyticsConfigured === measurementId) return;
+  if (
+    typeof window === "undefined" ||
+    window.radianceAnalyticsConfigured === measurementId
+  )
+    return;
   window.dataLayer ||= [];
   window.gtag ||= function () {
     // eslint-disable-next-line prefer-rest-params
@@ -78,15 +88,27 @@ export function trackConversionEvent(
   parameters: ConversionEventParameters,
 ) {
   rememberLeadAttribution();
-  const referralSource =
-    parameters.referral_source ?? getAttributionSource();
+  const hairEnquiry =
+    parameters.topic &&
+    /hair|alopecia/i.test(parameters.topic) &&
+    !/laser/i.test(parameters.topic);
+  const eventName = (hairEnquiry && hairEvents[name]) || name;
 
-  trackEvent(name, {
+  trackEvent(eventName, {
     path: parameters.path,
     page_type: parameters.page_type,
     topic: parameters.topic,
-    referral_source: referralSource,
-    article_slug: parameters.path.startsWith("/knowledge/") ? parameters.path.slice("/knowledge/".length) : undefined,
+    referral_source: getAttributionSource(),
+    lead_channel: eventName.endsWith("call_click")
+      ? "phone"
+      : eventName.endsWith("whatsapp_click")
+        ? "whatsapp"
+        : eventName === "booking_submission"
+          ? "callback_request"
+          : undefined,
+    article_slug: parameters.path.startsWith("/knowledge/")
+      ? parameters.path.slice("/knowledge/".length)
+      : undefined,
     landing_path: readLeadAttribution()?.landingPath,
   });
 }
@@ -96,19 +118,34 @@ const leadAttributionKey = "radiance:lead-attribution";
 
 function readLeadAttribution(): LeadAttribution | undefined {
   try {
-    const value = JSON.parse(window.sessionStorage.getItem(leadAttributionKey) || "null");
-    return typeof value?.landingPath === "string" && typeof value?.source === "string" ? value : undefined;
-  } catch { return undefined; }
+    const value = JSON.parse(
+      window.sessionStorage.getItem(leadAttributionKey) || "null",
+    );
+    return typeof value?.landingPath === "string" &&
+      typeof value?.source === "string"
+      ? value
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export function rememberLeadAttribution() {
-  if (typeof window === "undefined" || readLeadAttribution()) return;
+  if (typeof window === "undefined") return;
   try {
-    window.sessionStorage.setItem(leadAttributionKey, JSON.stringify({
-      landingPath: window.location.pathname,
-      source: currentAttributionSource() || "direct",
-    }));
-  } catch { /* Storage can be disabled without blocking a consultation. */ }
+    const entry = taggedAttributionSource();
+    const previous = readLeadAttribution();
+    if (previous && (!entry || entry === "tagged_referral" || previous.source === entry)) return;
+    window.sessionStorage.setItem(
+      leadAttributionKey,
+      JSON.stringify({
+        landingPath: window.location.pathname,
+        source: entry || currentAttributionSource() || "direct",
+      }),
+    );
+  } catch {
+    /* Storage can be disabled without blocking a consultation. */
+  }
 }
 
 function getAttributionSource() {
@@ -119,22 +156,48 @@ function getAttributionSource() {
 function currentAttributionSource() {
   if (typeof window === "undefined") return undefined;
 
-  const utmSource = new URLSearchParams(window.location.search)
-    .get("utm_source")
-    ?.trim()
-    .toLowerCase();
-
-  if (utmSource) return utmSource.slice(0, 100);
+  const entry = taggedAttributionSource();
+  if (entry) return entry;
 
   try {
     const referringHost = document.referrer
       ? new URL(document.referrer).hostname.toLowerCase()
       : undefined;
 
-    return referringHost?.slice(0, 100);
+    return referringHost ? knownSource(referringHost) || "referral" : undefined;
   } catch {
     return undefined;
   }
+}
+
+function taggedAttributionSource() {
+  const query = new URLSearchParams(window.location.search);
+  const utmSource = query.get("utm_source")?.trim().toLowerCase();
+  if (
+    utmSource === "google_business_profile" ||
+    (utmSource === "google" && query.get("utm_campaign") === "gbp")
+  )
+    return "google_business_profile";
+  return utmSource ? knownSource(utmSource) || "tagged_referral" : undefined;
+}
+
+function knownSource(input: string) {
+  const source = input.replace(/^www\./, "");
+  if (/^google(?:\.(?:com|co\.in|in))?$/.test(source)) return "google";
+  if (/^bing(?:\.com)?$/.test(source)) return "bing";
+  if (/^(?:chatgpt(?:\.com)?|chat\.openai\.com)$/.test(source))
+    return "chatgpt";
+  if (/^(?:gemini|gemini\.google\.com)$/.test(source)) return "gemini";
+  if (/^perplexity(?:\.ai)?$/.test(source)) return "perplexity";
+  if (/^(?:copilot|copilot\.microsoft\.com)$/.test(source)) return "copilot";
+  if (/^(?:youtube|youtu\.be|youtube\.com)$/.test(source)) return "youtube";
+  if (
+    /^(?:facebook|instagram|meta|(?:[lm]\.)?facebook\.com|(?:l\.)?instagram\.com)$/.test(
+      source,
+    )
+  )
+    return "meta";
+  return undefined;
 }
 
 export function privateQueryMetrics(query: string) {

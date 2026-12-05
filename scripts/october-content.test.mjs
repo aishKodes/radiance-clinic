@@ -142,3 +142,42 @@ test("first Hair CTA is queued before analytics loads and keeps landing attribut
     globalThis.document = oldDocument;
   }
 });
+
+test("Hair, laser and GBP conversion attribution emits one intent event per interaction", async () => {
+  const { trackConversionEvent } = await loadTs("src/lib/analytics.ts");
+  const { topicFromPath, pageTypeFromPath } = await loadTs("src/lib/contact-links.ts");
+  const oldWindow = globalThis.window;
+  const oldDocument = globalThis.document;
+  const storage = new Map();
+  globalThis.window = {
+    location: { pathname: "/hair-transplant-bhubaneswar", search: "?utm_source=google&utm_medium=organic&utm_campaign=gbp" },
+    sessionStorage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+  };
+  globalThis.document = { referrer: "" };
+  try {
+    for (const [path, action, expected, channel] of [
+      ["/hair-transplant-bhubaneswar", "whatsapp_click", "hair_whatsapp_click", "whatsapp"],
+      ["/knowledge/prp-gfc-hair-restoration-guide", "call_click", "hair_call_click", "phone"],
+      ["/laser-hair-removal-bhubaneswar", "call_click", "call_click", "phone"],
+      ["/treatments/hair-restoration", "booking_start", "hair_booking_start", undefined],
+      ["/contact", "booking_submission", "booking_submission", "callback_request"],
+    ]) {
+      trackConversionEvent(action, { path, page_type: pageTypeFromPath(path), topic: topicFromPath(path) });
+      const [, name, parameters] = Array.from(window.dataLayer.at(-1));
+      assert.equal(name, expected);
+      assert.equal(parameters.lead_channel, channel);
+      assert.equal(parameters.referral_source, "google_business_profile");
+    }
+    assert.equal(window.dataLayer.length, 5);
+    storage.clear();
+    window.location.search = "?utm_source=patient%40example.com";
+    trackConversionEvent("call_click", { path: "/contact", page_type: "contact" });
+    assert.equal(Array.from(window.dataLayer.at(-1))[2].referral_source, "tagged_referral");
+    window.location.search = "?utm_source=chatgpt.com";
+    trackConversionEvent("call_click", { path: "/contact", page_type: "contact" });
+    assert.equal(Array.from(window.dataLayer.at(-1))[2].referral_source, "chatgpt");
+  } finally {
+    globalThis.window = oldWindow;
+    globalThis.document = oldDocument;
+  }
+});

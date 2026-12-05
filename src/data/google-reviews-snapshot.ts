@@ -1,13 +1,11 @@
 import type { GoogleReviewsFeed } from "@/types/google-reviews";
-
-const googleMapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Radiance%20Skin%20%26%20Hair%20Clinics%20Nayapalli%20Bhubaneswar";
+import { clinicGoogleMapsUrl as googleMapsUrl } from "@/lib/seo-config";
 
 export const verifiedGoogleReviewsSnapshot: GoogleReviewsFeed = {
   source: "verified-snapshot",
   rating: 4.8,
-  totalReviewCount: 2279,
-  verifiedAt: "2026-09-02",
+  totalReviewCount: 2339,
+  verifiedAt: "2026-12-06",
   googleMapsUrl,
   reviews: [
     {

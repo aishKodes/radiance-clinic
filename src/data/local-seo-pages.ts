@@ -57,7 +57,7 @@ export const localSeoPages: LocalSeoPage[] = [
     serviceName: "Hair Transplant",
     metaTitle: "Hair Transplant in Bhubaneswar | Radiance Clinics",
     metaDescription:
-      "Consult Dr. Satyarth Prakash for doctor-led FUE hair transplant planning in Bhubaneswar, including donor assessment, hairline design and realistic guidance.",
+      "Considering an FUE hair transplant in Bhubaneswar? See original before-and-after examples, compare cost factors and book a donor assessment with Dr. Satyarth Prakash.",
     eyebrow: "Doctor-led hair restoration",
     title: "Hair Transplant in Bhubaneswar",
     heroDescription:
@@ -795,7 +795,7 @@ export const localSeoPages: LocalSeoPage[] = [
     serviceName: "Hair Loss Consultation",
     metaTitle: "Hair Loss Clinic in Bhubaneswar | Radiance Clinics",
     metaDescription:
-      "Doctor-led hair loss and scalp assessment in Bhubaneswar for shedding, thinning, widening part and pattern hair loss at Radiance Clinics.",
+      "Hair fall, thinning or bald patches? Book a scalp assessment with Dr. Satyarth Prakash at Radiance Clinics in Nayapalli, Bhubaneswar.",
     eyebrow: "Diagnosis-led hair and scalp care",
     title: "Hair Loss Clinic in Bhubaneswar",
     heroDescription:
@@ -1310,7 +1310,7 @@ localSeoPages.push(
     metaTitle:
       "Hair Patch & Non-Surgical Hair Replacement in Bhubaneswar | Radiance",
     metaDescription:
-      "Discuss hair patches, wigs and non-surgical hair systems at Radiance Clinics, Bhubaneswar. Understand matching, fitting, scalp care, refitting and costs before choosing.",
+      "Compare hair patches, wigs and non-surgical hair systems in Bhubaneswar. Ask Radiance Clinics about matching, fitting, refitting and ongoing costs.",
     eyebrow: "Immediate cosmetic hair coverage",
     title: "Non-Surgical Hair Replacement in Bhubaneswar",
     heroDescription:

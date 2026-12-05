@@ -640,10 +640,11 @@ const editorialArticles: Article[] = [
     image: radianceMedia.doctorConsultation,
     authorName: "Radiance Clinics Content Team",
     publishedAt: "2026-01-30",
+    updatedAt: "2026-12-06",
     seoTitle:
       "Hair Transplant Cost in Bhubaneswar: Price Factors | Radiance",
     seoDescription:
-      "See what influences a hair transplant estimate, including donor supply, graft planning, team, follow-up, travel and long-term hair care.",
+      "Compare hair transplant estimates in Bhubaneswar. Use the written-quote checklist to ask about fees, what is included, follow-up and travel costs.",
     relatedTreatments: ["/hair-transplant-bhubaneswar", "/treatments/hair-restoration/fue-hair-transplant"],
     relatedConditions: ["/concerns/hair-transplant/hair-transplant-suitability"],
   },

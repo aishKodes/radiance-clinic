@@ -14,7 +14,7 @@ export function DeferredGoogleAnalytics({ measurementId }: { measurementId: stri
     const eventOptions: AddEventListenerOptions = { once: true, passive: true };
     const events = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
     events.forEach((event) => window.addEventListener(event, activate, eventOptions));
-    const timer = window.setTimeout(activate, 12_000);
+    const timer = window.setTimeout(activate, 3_500);
 
     return () => {
       events.forEach((event) => window.removeEventListener(event, activate));

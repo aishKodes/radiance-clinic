@@ -8860,6 +8860,106 @@
       ]
     },
     {
+      "id": "radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal",
+      "filename": "after_advanced_male_pattern_baldness.webp",
+      "originalFilename": "after_advanced_male_pattern_baldness.webp",
+      "originalRelativePath": "",
+      "rawRelativePath": "radiance-additional-hair-before-after/04-advanced-male-pattern-baldness/after_advanced_male_pattern_baldness.webp",
+      "category": "hair-before-after",
+      "detectedType": "hair_before_after",
+      "type": "hair_before_after",
+      "mediaClassification": "hair_before_after",
+      "transformationCategory": "hair",
+      "subject": "advanced-male-pattern-baldness",
+      "conditionName": "Advanced Male Pattern Baldness",
+      "publicTitle": "Hair Fall Improvement",
+      "treatment": "Hair Transplant",
+      "usage": "after",
+      "role": "after",
+      "title": "Advanced Male Pattern Baldness",
+      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "caption": "",
+      "displayMode": "cover",
+      "contentHash": "d989c876e630c9dc8defa999fcdbe401b5d7d5ad",
+      "normalizedBasename": "after-advanced-male-pattern-baldness",
+      "focalPointX": 0.5,
+      "focalPointY": 0.5,
+      "focal_point_x": 0.5,
+      "focal_point_y": 0.5,
+      "sortOrder": 0,
+      "sort_order": 0,
+      "featured": false,
+      "publish": true,
+      "consentConfirmed": true,
+      "consent_confirmed": true,
+      "timeGap": "",
+      "disclaimer": "",
+      "desktop_url": "hero-desktop/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+      "mobile_url": "hero-mobile/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+      "thumb_url": "thumb/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAwb/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/9oADAMBAAIQAxAAAACz5+3lJtzkQps8Jq4Yf//EACYQAAEDAgUDBQAAAAAAAAAAAAECBBIAAwURExQxISJhIzNBUcH/2gAIAQEAAT8AfOto3NwJkomKR5NJvYyTqyV+Uyd7uxOMVBRSoeRWIInat5nom6k16sdHcIlnnwOKw9GnZX9KuqVTnFmt/NujMz7Z8CtB2TDJA6+5802xNoDt1GBR2+K//8QAGhEBAQACAwAAAAAAAAAAAAAAAQACAxEhMf/aAAgBAgEBPwDZm4vBHYW1RI8L/8QAGREBAAMBAQAAAAAAAAAAAAAAAQACAxEx/9oACAEDAQE/AM6FjrE4sxqIx9Z//9k=",
+      "sequence": null,
+      "sequenceNumber": null,
+      "caseId": null,
+      "beforeAfterRole": "after",
+      "beforeAfterView": "primary",
+      "beforeAfterViewLabel": "Front View",
+      "beforeAfterPhase": "after",
+      "beforeAfterPairKey": "advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-baldness",
+      "replacementAfter": false,
+      "replacementTargetSlug": null,
+      "replacementExampleNumber": null,
+      "width": 1200,
+      "height": 1500,
+      "original": {
+        "path": "",
+        "width": 1200,
+        "height": 1500,
+        "format": "webp",
+        "sizeBytes": 234710
+      },
+      "generated": {
+        "heroDesktop": {
+          "webp": "hero-desktop/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+          "width": 2400,
+          "height": 1400
+        },
+        "heroMobile": {
+          "webp": "hero-mobile/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+          "width": 1200,
+          "height": 1500
+        },
+        "landscape": {
+          "webp": "landscape/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+          "width": 1200,
+          "height": 800
+        },
+        "portrait": {
+          "webp": "portrait/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+          "width": 900,
+          "height": 1200
+        },
+        "square": {
+          "webp": "square/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+          "width": 1000,
+          "height": 1000
+        },
+        "thumb": {
+          "webp": "thumb/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.webp",
+          "width": 500,
+          "height": 500
+        }
+      },
+      "blur": {
+        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAwb/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/9oADAMBAAIQAxAAAACz5+3lJtzkQps8Jq4Yf//EACYQAAEDAgUDBQAAAAAAAAAAAAECBBIAAwURExQxISJhIzNBUcH/2gAIAQEAAT8AfOto3NwJkomKR5NJvYyTqyV+Uyd7uxOMVBRSoeRWIInat5nom6k16sdHcIlnnwOKw9GnZX9KuqVTnFmt/NujMz7Z8CtB2TDJA6+5802xNoDt1GBR2+K//8QAGhEBAQACAwAAAAAAAAAAAAAAAQACAxEhMf/aAAgBAgEBPwDZm4vBHYW1RI8L/8QAGREBAAMBAQAAAAAAAAAAAAAAAQACAxEx/9oACAEDAQE/AM6FjrE4sxqIx9Z//9k=",
+        "imagePath": "blur/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.jpg",
+        "textPath": "blur/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal.txt"
+      },
+      "recommendedWebsiteUsage": "Hair Transformation Examples for advanced male pattern baldness",
+      "warnings": []
+    },
+    {
       "id": "radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal-09045bcc",
       "filename": "before_advanced_male_pattern_baldness.webp",
       "originalFilename": "before_advanced_male_pattern_baldness.webp",
@@ -8957,6 +9057,106 @@
         "textPath": "blur/radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal-09045bcc.txt"
       },
       "recommendedWebsiteUsage": "Hair Transformation Examples for advanced male pattern baldness",
+      "warnings": []
+    },
+    {
+      "id": "radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after",
+      "filename": "after_beard_transplant.webp",
+      "originalFilename": "after_beard_transplant.webp",
+      "originalRelativePath": "",
+      "rawRelativePath": "radiance-hair-before-after/01-beard-transplant/after_beard_transplant.webp",
+      "category": "hair-before-after",
+      "detectedType": "hair_before_after",
+      "type": "hair_before_after",
+      "mediaClassification": "hair_before_after",
+      "transformationCategory": "hair",
+      "subject": "beard-transplant",
+      "conditionName": "Beard Transplant",
+      "publicTitle": "Hair Transplant Transformation",
+      "treatment": "Hair Transplant",
+      "usage": "after",
+      "role": "after",
+      "title": "Beard Transplant",
+      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "caption": "",
+      "displayMode": "cover",
+      "contentHash": "1cb73730769a9c53ef7c1537e6eb1df46617b150",
+      "normalizedBasename": "after-beard-transplant",
+      "focalPointX": 0.5,
+      "focalPointY": 0.5,
+      "focal_point_x": 0.5,
+      "focal_point_y": 0.5,
+      "sortOrder": 0,
+      "sort_order": 0,
+      "featured": false,
+      "publish": true,
+      "consentConfirmed": true,
+      "consent_confirmed": true,
+      "timeGap": "",
+      "disclaimer": "",
+      "desktop_url": "hero-desktop/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+      "mobile_url": "hero-mobile/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+      "thumb_url": "thumb/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAgP/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/9oADAMBAAIQAxAAAAB41pgv2oFKDpCXEGH/xAAjEAABBAIABgMAAAAAAAAAAAABAgMREgAEBRUhMTJBI3GB/9oACAEBAAE/AOMJW41roHiXeuDW0AzNEn1nB0FobaB4BwVzYRdmQJKTbC8L9GhSf37zVTDVoi5nOdF55KB8bR94dFN7XVTvE9M5y4y8tAhxkds//8QAGREAAgMBAAAAAAAAAAAAAAAAAAEDETEh/9oACAECAQE/AJLsWIl40LEf/8QAGhEBAQACAwAAAAAAAAAAAAAAAQADIQIRMf/aAAgBAwEBPwDEHTcvWxbGXbf/2Q==",
+      "sequence": null,
+      "sequenceNumber": null,
+      "caseId": null,
+      "beforeAfterRole": "after",
+      "beforeAfterView": "primary",
+      "beforeAfterViewLabel": "Front View",
+      "beforeAfterPhase": "after",
+      "beforeAfterPairKey": "beard-transplant-radiance-hair-before-after-01-beard-transplant",
+      "replacementAfter": false,
+      "replacementTargetSlug": null,
+      "replacementExampleNumber": null,
+      "width": 1200,
+      "height": 1500,
+      "original": {
+        "path": "",
+        "width": 1200,
+        "height": 1500,
+        "format": "webp",
+        "sizeBytes": 238184
+      },
+      "generated": {
+        "heroDesktop": {
+          "webp": "hero-desktop/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+          "width": 2400,
+          "height": 1400
+        },
+        "heroMobile": {
+          "webp": "hero-mobile/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+          "width": 1200,
+          "height": 1500
+        },
+        "landscape": {
+          "webp": "landscape/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+          "width": 1200,
+          "height": 800
+        },
+        "portrait": {
+          "webp": "portrait/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+          "width": 900,
+          "height": 1200
+        },
+        "square": {
+          "webp": "square/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+          "width": 1000,
+          "height": 1000
+        },
+        "thumb": {
+          "webp": "thumb/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.webp",
+          "width": 500,
+          "height": 500
+        }
+      },
+      "blur": {
+        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUEAgP/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/9oADAMBAAIQAxAAAAB41pgv2oFKDpCXEGH/xAAjEAABBAIABgMAAAAAAAAAAAABAgMREgAEBRUhMTJBI3GB/9oACAEBAAE/AOMJW41roHiXeuDW0AzNEn1nB0FobaB4BwVzYRdmQJKTbC8L9GhSf37zVTDVoi5nOdF55KB8bR94dFN7XVTvE9M5y4y8tAhxkds//8QAGREAAgMBAAAAAAAAAAAAAAAAAAEDETEh/9oACAECAQE/AJLsWIl40LEf/8QAGhEBAQACAwAAAAAAAAAAAAAAAQADIQIRMf/aAAgBAwEBPwDEHTcvWxbGXbf/2Q==",
+        "imagePath": "blur/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.jpg",
+        "textPath": "blur/radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after.txt"
+      },
+      "recommendedWebsiteUsage": "Hair Transformation Examples for beard transplant",
       "warnings": []
     },
     {
@@ -9260,6 +9460,106 @@
       "warnings": []
     },
     {
+      "id": "radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after",
+      "filename": "after_female_pattern_hair_loss.webp",
+      "originalFilename": "after_female_pattern_hair_loss.webp",
+      "originalRelativePath": "",
+      "rawRelativePath": "radiance-hair-before-after/03-female-pattern-hair-loss/after_female_pattern_hair_loss.webp",
+      "category": "hair-before-after",
+      "detectedType": "hair_before_after",
+      "type": "hair_before_after",
+      "mediaClassification": "hair_before_after",
+      "transformationCategory": "hair",
+      "subject": "female-pattern-hair-loss",
+      "conditionName": "Female Pattern Hair Loss",
+      "publicTitle": "Hair Fall Improvement",
+      "treatment": "Hair Restoration",
+      "usage": "after",
+      "role": "after",
+      "title": "Female Pattern Hair Loss",
+      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "caption": "",
+      "displayMode": "cover",
+      "contentHash": "8e85d723ccd4f03ffc16d2f32d5442a71d4cb5b7",
+      "normalizedBasename": "after-female-pattern-hair-loss",
+      "focalPointX": 0.5,
+      "focalPointY": 0.5,
+      "focal_point_x": 0.5,
+      "focal_point_y": 0.5,
+      "sortOrder": 0,
+      "sort_order": 0,
+      "featured": false,
+      "publish": true,
+      "consentConfirmed": true,
+      "consent_confirmed": true,
+      "timeGap": "",
+      "disclaimer": "",
+      "desktop_url": "hero-desktop/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+      "mobile_url": "hero-mobile/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+      "thumb_url": "thumb/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUDBv/EABQBAQAAAAAAAAAAAAAAAAAAAAP/2gAMAwEAAhADEAAAANofQibBoQolYF5wYf/EACIQAAIBBAEEAwAAAAAAAAAAAAECBAADERIFExQhUTFBYf/aAAgBAQABPwDlJLx4jFDh2IUGjxknt+ofW37XESXvxMOcsja1KtLdVM/COGrRdAncPnOdqjotprxU+HfNDlJF68iEqiM2DijYvDwB49/dXJ7xZDWjh1Wv/8QAGxEBAAICAwAAAAAAAAAAAAAAAQACAxExMnH/2gAIAQIBAT8AyXaoEHYMzckr1PJ//8QAGxEBAAICAwAAAAAAAAAAAAAAAQACAxExMnH/2gAIAQMBAT8Ax0LCsTSkwcWluz7P/9k=",
+      "sequence": null,
+      "sequenceNumber": null,
+      "caseId": null,
+      "beforeAfterRole": "after",
+      "beforeAfterView": "primary",
+      "beforeAfterViewLabel": "Front View",
+      "beforeAfterPhase": "after",
+      "beforeAfterPairKey": "female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss",
+      "replacementAfter": false,
+      "replacementTargetSlug": null,
+      "replacementExampleNumber": null,
+      "width": 1200,
+      "height": 1500,
+      "original": {
+        "path": "",
+        "width": 1200,
+        "height": 1500,
+        "format": "webp",
+        "sizeBytes": 165968
+      },
+      "generated": {
+        "heroDesktop": {
+          "webp": "hero-desktop/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+          "width": 2400,
+          "height": 1400
+        },
+        "heroMobile": {
+          "webp": "hero-mobile/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+          "width": 1200,
+          "height": 1500
+        },
+        "landscape": {
+          "webp": "landscape/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+          "width": 1200,
+          "height": 800
+        },
+        "portrait": {
+          "webp": "portrait/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+          "width": 900,
+          "height": 1200
+        },
+        "square": {
+          "webp": "square/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+          "width": 1000,
+          "height": 1000
+        },
+        "thumb": {
+          "webp": "thumb/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.webp",
+          "width": 500,
+          "height": 500
+        }
+      },
+      "blur": {
+        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUDBv/EABQBAQAAAAAAAAAAAAAAAAAAAAP/2gAMAwEAAhADEAAAANofQibBoQolYF5wYf/EACIQAAIBBAEEAwAAAAAAAAAAAAECBAADERIFExQhUTFBYf/aAAgBAQABPwDlJLx4jFDh2IUGjxknt+ofW37XESXvxMOcsja1KtLdVM/COGrRdAncPnOdqjotprxU+HfNDlJF68iEqiM2DijYvDwB49/dXJ7xZDWjh1Wv/8QAGxEBAAICAwAAAAAAAAAAAAAAAQACAxExMnH/2gAIAQIBAT8AyXaoEHYMzckr1PJ//8QAGxEBAAICAwAAAAAAAAAAAAAAAQACAxExMnH/2gAIAQMBAT8Ax0LCsTSkwcWluz7P/9k=",
+        "imagePath": "blur/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.jpg",
+        "textPath": "blur/radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after.txt"
+      },
+      "recommendedWebsiteUsage": "Hair Transformation Examples for female pattern hair loss",
+      "warnings": []
+    },
+    {
       "id": "radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-before",
       "filename": "before_female_pattern_hair_loss.webp",
       "originalFilename": "before_female_pattern_hair_loss.webp",
@@ -9557,6 +9857,106 @@
         "textPath": "blur/radiance-ba-female-widening-part-female-widening-part-radiance-additional-hair-before-after-05-female-widening-part-before.txt"
       },
       "recommendedWebsiteUsage": "Hair Transformation Examples for female widening part",
+      "warnings": []
+    },
+    {
+      "id": "radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after",
+      "filename": "after_frontal_mid_scalp_hair_transplant.webp",
+      "originalFilename": "after_frontal_mid_scalp_hair_transplant.webp",
+      "originalRelativePath": "",
+      "rawRelativePath": "radiance-hair-before-after/05-frontal-mid-scalp-hair-transplant/after_frontal_mid_scalp_hair_transplant.webp",
+      "category": "hair-before-after",
+      "detectedType": "hair_before_after",
+      "type": "hair_before_after",
+      "mediaClassification": "hair_before_after",
+      "transformationCategory": "hair",
+      "subject": "hair-transplant",
+      "conditionName": "Frontal And Mid Scalp Hair Transplant",
+      "publicTitle": "Hair Transplant Transformation",
+      "treatment": "Hair Transplant",
+      "usage": "front-after",
+      "role": "front-after",
+      "title": "Frontal and Mid-Scalp Hair Transplant",
+      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "caption": "",
+      "displayMode": "cover",
+      "contentHash": "642f5b3b1fcd85ce702e17fb0ea5c41f84d9e730",
+      "normalizedBasename": "after-frontal-mid-scalp-hair-transplant",
+      "focalPointX": 0.5,
+      "focalPointY": 0.5,
+      "focal_point_x": 0.5,
+      "focal_point_y": 0.5,
+      "sortOrder": 0,
+      "sort_order": 0,
+      "featured": false,
+      "publish": true,
+      "consentConfirmed": true,
+      "consent_confirmed": true,
+      "timeGap": "",
+      "disclaimer": "",
+      "desktop_url": "hero-desktop/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+      "mobile_url": "hero-mobile/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+      "thumb_url": "thumb/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAMEBQEG/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//aAAwDAQACEAMQAAAAnxfQViXich1c0JboUv/EACMQAAIBAwMEAwAAAAAAAAAAAAEDAgAREgQFEyEyQmEVUXH/2gAIAQEAAT8A3B7UpiFd854ivjdaTnJkQfu9bc97ItU/rNRAyrULDIQJ8ZiQqQfjgdTDLLoPVaZYhyyvcykLn8FN3HTZhMTnKRt6FTDeTHHrfuvS9xSmfAw2t5V//8QAGhEBAAIDAQAAAAAAAAAAAAAAAQACAxFxMv/aAAgBAgEBPwDJZHRKuwZldJyV8nJ//8QAGhEBAAMBAQEAAAAAAAAAAAAAAQACEQMycf/aAAgBAwEBPwDnQTWWMUnI0Zb0/Z//2Q==",
+      "sequence": null,
+      "sequenceNumber": null,
+      "caseId": null,
+      "beforeAfterRole": "frontAfter",
+      "beforeAfterView": "front",
+      "beforeAfterViewLabel": "Front View",
+      "beforeAfterPhase": "after",
+      "beforeAfterPairKey": "hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant",
+      "replacementAfter": false,
+      "replacementTargetSlug": null,
+      "replacementExampleNumber": null,
+      "width": 1200,
+      "height": 1500,
+      "original": {
+        "path": "",
+        "width": 1200,
+        "height": 1500,
+        "format": "webp",
+        "sizeBytes": 197628
+      },
+      "generated": {
+        "heroDesktop": {
+          "webp": "hero-desktop/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+          "width": 2400,
+          "height": 1400
+        },
+        "heroMobile": {
+          "webp": "hero-mobile/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+          "width": 1200,
+          "height": 1500
+        },
+        "landscape": {
+          "webp": "landscape/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+          "width": 1200,
+          "height": 800
+        },
+        "portrait": {
+          "webp": "portrait/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+          "width": 900,
+          "height": 1200
+        },
+        "square": {
+          "webp": "square/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+          "width": 1000,
+          "height": 1000
+        },
+        "thumb": {
+          "webp": "thumb/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.webp",
+          "width": 500,
+          "height": 500
+        }
+      },
+      "blur": {
+        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAMEBQEG/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//aAAwDAQACEAMQAAAAnxfQViXich1c0JboUv/EACMQAAIBAwMEAwAAAAAAAAAAAAEDAgAREgQFEyEyQmEVUXH/2gAIAQEAAT8A3B7UpiFd854ivjdaTnJkQfu9bc97ItU/rNRAyrULDIQJ8ZiQqQfjgdTDLLoPVaZYhyyvcykLn8FN3HTZhMTnKRt6FTDeTHHrfuvS9xSmfAw2t5V//8QAGhEBAAIDAQAAAAAAAAAAAAAAAQACAxFxMv/aAAgBAgEBPwDJZHRKuwZldJyV8nJ//8QAGhEBAAMBAQEAAAAAAAAAAAAAAQACEQMycf/aAAgBAwEBPwDnQTWWMUnI0Zb0/Z//2Q==",
+        "imagePath": "blur/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.jpg",
+        "textPath": "blur/radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after.txt"
+      },
+      "recommendedWebsiteUsage": "Hair Transformation Examples for hair transplant",
       "warnings": []
     },
     {
@@ -10060,6 +10460,106 @@
       "warnings": []
     },
     {
+      "id": "radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after",
+      "filename": "after_receding_hairline.webp",
+      "originalFilename": "after_receding_hairline.webp",
+      "originalRelativePath": "",
+      "rawRelativePath": "radiance-hair-before-after/02-receding-hairline/after_receding_hairline.webp",
+      "category": "hair-before-after",
+      "detectedType": "hair_before_after",
+      "type": "hair_before_after",
+      "mediaClassification": "hair_before_after",
+      "transformationCategory": "hair",
+      "subject": "receding-hairline",
+      "conditionName": "Receding Hairline",
+      "publicTitle": "Hair Transplant Transformation",
+      "treatment": "Hair Transplant",
+      "usage": "after",
+      "role": "after",
+      "title": "Receding Hairline",
+      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
+      "caption": "",
+      "displayMode": "cover",
+      "contentHash": "1ac929e0857a7b541ad50caa071c2a75dde43436",
+      "normalizedBasename": "after-receding-hairline",
+      "focalPointX": 0.5,
+      "focalPointY": 0.5,
+      "focal_point_x": 0.5,
+      "focal_point_y": 0.5,
+      "sortOrder": 0,
+      "sort_order": 0,
+      "featured": false,
+      "publish": true,
+      "consentConfirmed": true,
+      "consent_confirmed": true,
+      "timeGap": "",
+      "disclaimer": "",
+      "desktop_url": "hero-desktop/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+      "mobile_url": "hero-mobile/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+      "thumb_url": "thumb/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQDAQX/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/9oADAMBAAIQAxAAAADfl8BtooIUXmhLYFL/xAAnEAABAwMCBAcAAAAAAAAAAAABAgMEABESBSEUIlFSFTNBgZKxwf/aAAgBAQABPwDWC449DjBZS25ln7V4RFCNwTWkuu3kx1kqDShio9DUwJIZUr0WR8hR4fZjilXz7qhhKUOlJ2Uv6Fqe1GNKKojfNkDzUWZXl4ot3/tutM6oxHUIricQjbMV/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQACMRH/2gAIAQIBAT8A2vscLajHC//EABoRAQACAwEAAAAAAAAAAAAAAAEAAgMSMUH/2gAIAQMBAT8Axhr5LdZjBrHrP//Z",
+      "sequence": null,
+      "sequenceNumber": null,
+      "caseId": null,
+      "beforeAfterRole": "after",
+      "beforeAfterView": "primary",
+      "beforeAfterViewLabel": "Front View",
+      "beforeAfterPhase": "after",
+      "beforeAfterPairKey": "receding-hairline-radiance-hair-before-after-02-receding-hairline",
+      "replacementAfter": false,
+      "replacementTargetSlug": null,
+      "replacementExampleNumber": null,
+      "width": 1200,
+      "height": 1500,
+      "original": {
+        "path": "",
+        "width": 1200,
+        "height": 1500,
+        "format": "webp",
+        "sizeBytes": 245096
+      },
+      "generated": {
+        "heroDesktop": {
+          "webp": "hero-desktop/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+          "width": 2400,
+          "height": 1400
+        },
+        "heroMobile": {
+          "webp": "hero-mobile/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+          "width": 1200,
+          "height": 1500
+        },
+        "landscape": {
+          "webp": "landscape/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+          "width": 1200,
+          "height": 800
+        },
+        "portrait": {
+          "webp": "portrait/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+          "width": 900,
+          "height": 1200
+        },
+        "square": {
+          "webp": "square/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+          "width": 1000,
+          "height": 1000
+        },
+        "thumb": {
+          "webp": "thumb/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.webp",
+          "width": 500,
+          "height": 500
+        }
+      },
+      "blur": {
+        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQDAQX/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/9oADAMBAAIQAxAAAADfl8BtooIUXmhLYFL/xAAnEAABAwMCBAcAAAAAAAAAAAABAgMEABESBSEUIlFSFTNBgZKxwf/aAAgBAQABPwDWC449DjBZS25ln7V4RFCNwTWkuu3kx1kqDShio9DUwJIZUr0WR8hR4fZjilXz7qhhKUOlJ2Uv6Fqe1GNKKojfNkDzUWZXl4ot3/tutM6oxHUIricQjbMV/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQACMRH/2gAIAQIBAT8A2vscLajHC//EABoRAQACAwEAAAAAAAAAAAAAAAEAAgMSMUH/2gAIAQMBAT8Axhr5LdZjBrHrP//Z",
+        "imagePath": "blur/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.jpg",
+        "textPath": "blur/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after.txt"
+      },
+      "recommendedWebsiteUsage": "Hair Transformation Examples for receding hairline",
+      "warnings": []
+    },
+    {
       "id": "radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-before",
       "filename": "before_receding_hairline.webp",
       "originalFilename": "before_receding_hairline.webp",
@@ -10155,506 +10655,6 @@
         "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQDBf/EABUBAQEAAAAAAAAAAAAAAAAAAAMC/9oADAMBAAIQAxAAAACvSrlm2yohcPUhIghf/8QAJhAAAQMDAwIHAAAAAAAAAAAAAQIDEgAEEQUTcRQhFSMxMkNR4f/aAAgBAQABPwDVWt24scjLYK5UeiDcgW/2tJQttV4PimIVdYDYcIyEHvwaNwxOOx5cqtcbMwMTORxXjKn34Lw2yaVZH3bp2sffbHNDV3mHilBmyPQGv//EABkRAAMAAwAAAAAAAAAAAAAAAAABMQIDEP/aAAgBAgEBPwDOiiNlXP/EABoRAAICAwAAAAAAAAAAAAAAAAABAzECEDL/2gAIAQMBAT8Aj5MrZHT1/9k=",
         "imagePath": "blur/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-before.jpg",
         "textPath": "blur/radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-before.txt"
-      },
-      "recommendedWebsiteUsage": "Hair Transformation Examples for receding hairline",
-      "warnings": []
-    },
-    {
-      "id": "radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after",
-      "filename": "new-after-advanced.png",
-      "originalFilename": "new-after-advanced.png",
-      "originalRelativePath": "",
-      "rawRelativePath": "radiance-additional-hair-before-after/04-advanced-male-pattern-baldness/new-after-advanced.png",
-      "category": "hair-before-after",
-      "detectedType": "hair_before_after",
-      "type": "hair_before_after",
-      "mediaClassification": "hair_before_after",
-      "transformationCategory": "hair",
-      "subject": "advanced-male-pattern-baldness",
-      "conditionName": "Advanced Male Pattern Baldness",
-      "publicTitle": "Hair Fall Improvement",
-      "treatment": "Hair Transplant",
-      "usage": "after",
-      "role": "after",
-      "title": "Advanced Male Pattern Baldness",
-      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "caption": "",
-      "displayMode": "cover",
-      "contentHash": "239f7b21d060786977efe9a8ccfe51e70ab5fcd7",
-      "normalizedBasename": "replacement-new-after-advanced",
-      "focalPointX": 0.5,
-      "focalPointY": 0.5,
-      "focal_point_x": 0.5,
-      "focal_point_y": 0.5,
-      "sortOrder": 0,
-      "sort_order": 0,
-      "featured": false,
-      "publish": true,
-      "consentConfirmed": true,
-      "consent_confirmed": true,
-      "timeGap": "",
-      "disclaimer": "",
-      "desktop_url": "hero-desktop/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-      "mobile_url": "hero-mobile/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-      "thumb_url": "thumb/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAQFBgED/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//aAAwDAQACEAMQAAAAs8xpoRNMdIVL4hNMDB//xAAkEAACAQMDBAMBAAAAAAAAAAABAgMABBIFESITI1JxFCEyM//aAAgBAQABPwDUrmW2tcoR3HcIvtqFnquXVzbfyzrTbqW5tt5R3Eco1X6q0SMx4pIrGt4v4/Lf9VYIEgJB+ndnFTa0k5MIjxifizNQsbgjEy9ry25Ee6g1m3V+lINlXirrX//EABkRAQADAQEAAAAAAAAAAAAAAAEAAiEDEf/aAAgBAgEBPwC97DkNCdVPIT//xAAZEQEAAwEBAAAAAAAAAAAAAAABAAIDERL/2gAIAQMBAT8AzpWx1icWYg+oz//Z",
-      "sequence": null,
-      "sequenceNumber": null,
-      "caseId": null,
-      "beforeAfterRole": "after",
-      "beforeAfterView": "primary",
-      "beforeAfterViewLabel": "Front View",
-      "beforeAfterPhase": "after",
-      "beforeAfterPairKey": null,
-      "replacementAfter": true,
-      "replacementTargetSlug": "advanced-male-pattern-baldness",
-      "replacementExampleNumber": null,
-      "width": 1122,
-      "height": 1402,
-      "original": {
-        "path": "",
-        "width": 1122,
-        "height": 1402,
-        "format": "png",
-        "sizeBytes": 2031217
-      },
-      "generated": {
-        "heroDesktop": {
-          "webp": "hero-desktop/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-          "width": 2400,
-          "height": 1400
-        },
-        "heroMobile": {
-          "webp": "hero-mobile/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-          "width": 1200,
-          "height": 1500
-        },
-        "landscape": {
-          "webp": "landscape/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-          "width": 1200,
-          "height": 800
-        },
-        "portrait": {
-          "webp": "portrait/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-          "width": 900,
-          "height": 1200
-        },
-        "square": {
-          "webp": "square/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-          "width": 1000,
-          "height": 1000
-        },
-        "thumb": {
-          "webp": "thumb/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.webp",
-          "width": 500,
-          "height": 500
-        }
-      },
-      "blur": {
-        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAQFBgED/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//aAAwDAQACEAMQAAAAs8xpoRNMdIVL4hNMDB//xAAkEAACAQMDBAMBAAAAAAAAAAABAgMABBIFESITI1JxFCEyM//aAAgBAQABPwDUrmW2tcoR3HcIvtqFnquXVzbfyzrTbqW5tt5R3Eco1X6q0SMx4pIrGt4v4/Lf9VYIEgJB+ndnFTa0k5MIjxifizNQsbgjEy9ry25Ee6g1m3V+lINlXirrX//EABkRAQADAQEAAAAAAAAAAAAAAAEAAiEDEf/aAAgBAgEBPwC97DkNCdVPIT//xAAZEQEAAwEBAAAAAAAAAAAAAAABAAIDERL/2gAIAQMBAT8AzpWx1icWYg+oz//Z",
-        "imagePath": "blur/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.jpg",
-        "textPath": "blur/radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after.txt"
-      },
-      "recommendedWebsiteUsage": "Hair Transformation Examples for advanced male pattern baldness",
-      "warnings": []
-    },
-    {
-      "id": "radiance-ba-replacement-beard-transplant-condition-primary-after",
-      "filename": "after-beard-transplant.webp",
-      "originalFilename": "after-beard-transplant.webp",
-      "originalRelativePath": "",
-      "rawRelativePath": "radiance-hair-before-after/hair-transplant-after-results-webp/after-beard-transplant.webp",
-      "category": "hair-before-after",
-      "detectedType": "hair_before_after",
-      "type": "hair_before_after",
-      "mediaClassification": "hair_before_after",
-      "transformationCategory": "hair",
-      "subject": "beard-transplant",
-      "conditionName": "Beard Transplant",
-      "publicTitle": "Hair Transplant Transformation",
-      "treatment": "Hair Transplant",
-      "usage": "after",
-      "role": "after",
-      "title": "Beard Transplant",
-      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "caption": "",
-      "displayMode": "cover",
-      "contentHash": "4be20ed0d5d55b8c5f3916907f1e69e877933fc6",
-      "normalizedBasename": "replacement-after-beard-transplant",
-      "focalPointX": 0.5,
-      "focalPointY": 0.5,
-      "focal_point_x": 0.5,
-      "focal_point_y": 0.5,
-      "sortOrder": 0,
-      "sort_order": 0,
-      "featured": false,
-      "publish": true,
-      "consentConfirmed": true,
-      "consent_confirmed": true,
-      "timeGap": "",
-      "disclaimer": "",
-      "desktop_url": "hero-desktop/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-      "mobile_url": "hero-mobile/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-      "thumb_url": "thumb/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQFAf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/2gAMAwEAAhADEAAAAO52zGT8WkKfOBasMP8A/8QAJRAAAgEDAgUFAAAAAAAAAAAAAQIDAAQSBRETFCNCUSEkMTJB/9oACAEBAAE/ANXmlS2RI/mV8aXRRhk01aO0iczbs2QjYY1eorwozD6OGr269LiHYn1P5vVkiqJnXubbfziKk1K2ZuXTqMwIPimgvAeEpXA91R6nb27ctICuHdX/xAAaEQEAAgMBAAAAAAAAAAAAAAABAAIDEXEy/9oACAECAQE/AMlkdEq7CZLJY5K+Tk//xAAaEQADAAMBAAAAAAAAAAAAAAAAAQIDEXEy/9oACAEDAQE/AMcy02ylqmjFKcvpXqun/9k=",
-      "sequence": null,
-      "sequenceNumber": null,
-      "caseId": null,
-      "beforeAfterRole": "after",
-      "beforeAfterView": "primary",
-      "beforeAfterViewLabel": "Front View",
-      "beforeAfterPhase": "after",
-      "beforeAfterPairKey": null,
-      "replacementAfter": true,
-      "replacementTargetSlug": "beard-transplant",
-      "replacementExampleNumber": null,
-      "width": 1122,
-      "height": 1402,
-      "original": {
-        "path": "",
-        "width": 1122,
-        "height": 1402,
-        "format": "webp",
-        "sizeBytes": 272998
-      },
-      "generated": {
-        "heroDesktop": {
-          "webp": "hero-desktop/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-          "width": 2400,
-          "height": 1400
-        },
-        "heroMobile": {
-          "webp": "hero-mobile/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-          "width": 1200,
-          "height": 1500
-        },
-        "landscape": {
-          "webp": "landscape/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-          "width": 1200,
-          "height": 800
-        },
-        "portrait": {
-          "webp": "portrait/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-          "width": 900,
-          "height": 1200
-        },
-        "square": {
-          "webp": "square/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-          "width": 1000,
-          "height": 1000
-        },
-        "thumb": {
-          "webp": "thumb/radiance-ba-replacement-beard-transplant-condition-primary-after.webp",
-          "width": 500,
-          "height": 500
-        }
-      },
-      "blur": {
-        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQFAf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/2gAMAwEAAhADEAAAAO52zGT8WkKfOBasMP8A/8QAJRAAAgEDAgUFAAAAAAAAAAAAAQIDAAQSBRETFCNCUSEkMTJB/9oACAEBAAE/ANXmlS2RI/mV8aXRRhk01aO0iczbs2QjYY1eorwozD6OGr269LiHYn1P5vVkiqJnXubbfziKk1K2ZuXTqMwIPimgvAeEpXA91R6nb27ctICuHdX/xAAaEQEAAgMBAAAAAAAAAAAAAAABAAIDEXEy/9oACAECAQE/AMlkdEq7CZLJY5K+Tk//xAAaEQADAAMBAAAAAAAAAAAAAAAAAQIDEXEy/9oACAEDAQE/AMcy02ylqmjFKcvpXqun/9k=",
-        "imagePath": "blur/radiance-ba-replacement-beard-transplant-condition-primary-after.jpg",
-        "textPath": "blur/radiance-ba-replacement-beard-transplant-condition-primary-after.txt"
-      },
-      "recommendedWebsiteUsage": "Hair Transformation Examples for beard transplant",
-      "warnings": []
-    },
-    {
-      "id": "radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after",
-      "filename": "after-female-hair-transplant.webp",
-      "originalFilename": "after-female-hair-transplant.webp",
-      "originalRelativePath": "",
-      "rawRelativePath": "radiance-hair-before-after/hair-transplant-after-results-webp/after-female-hair-transplant.webp",
-      "category": "hair-before-after",
-      "detectedType": "hair_before_after",
-      "type": "hair_before_after",
-      "mediaClassification": "hair_before_after",
-      "transformationCategory": "hair",
-      "subject": "female-pattern-hair-loss",
-      "conditionName": "Female Pattern Hair Loss",
-      "publicTitle": "Hair Fall Improvement",
-      "treatment": "Hair Restoration",
-      "usage": "after",
-      "role": "after",
-      "title": "Female Pattern Hair Loss",
-      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "caption": "",
-      "displayMode": "cover",
-      "contentHash": "f006797febd430462fe4c4a5e930ad17507b8951",
-      "normalizedBasename": "replacement-after-female-hair-transplant",
-      "focalPointX": 0.5,
-      "focalPointY": 0.5,
-      "focal_point_x": 0.5,
-      "focal_point_y": 0.5,
-      "sortOrder": 0,
-      "sort_order": 0,
-      "featured": false,
-      "publish": true,
-      "consentConfirmed": true,
-      "consent_confirmed": true,
-      "timeGap": "",
-      "disclaimer": "",
-      "desktop_url": "hero-desktop/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-      "mobile_url": "hero-mobile/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-      "thumb_url": "thumb/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/aAAwDAQACEAMQAAAAnhdPAmprRCxNUCigGD//xAAlEAACAgECBAcAAAAAAAAAAAABAgMRAAQSBRUhkRMUMUFCQ1H/2gAIAQEAAT8A41M0WhIU0XcLnK9V4BkIFbbAzgc7yaRkf63oZq4hMiX6I4bNi7QnmHu73Zp4liMzL82vtnNp5pUS1jRmANYYJh0A6fvvkvEH0k7QmnUdwc//xAAbEQEAAgIDAAAAAAAAAAAAAAABAAIDETEycf/aAAgBAgEBPwDJdqkHYMzc1lep5P/EABsRAQADAAMBAAAAAAAAAAAAAAEAAgMRMTJx/9oACAEDAQE/AM8ywrE4UmHVpb1b7P/Z",
-      "sequence": null,
-      "sequenceNumber": null,
-      "caseId": null,
-      "beforeAfterRole": "after",
-      "beforeAfterView": "primary",
-      "beforeAfterViewLabel": "Front View",
-      "beforeAfterPhase": "after",
-      "beforeAfterPairKey": null,
-      "replacementAfter": true,
-      "replacementTargetSlug": "female-pattern-hair-loss",
-      "replacementExampleNumber": null,
-      "width": 1122,
-      "height": 1402,
-      "original": {
-        "path": "",
-        "width": 1122,
-        "height": 1402,
-        "format": "webp",
-        "sizeBytes": 230132
-      },
-      "generated": {
-        "heroDesktop": {
-          "webp": "hero-desktop/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-          "width": 2400,
-          "height": 1400
-        },
-        "heroMobile": {
-          "webp": "hero-mobile/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-          "width": 1200,
-          "height": 1500
-        },
-        "landscape": {
-          "webp": "landscape/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-          "width": 1200,
-          "height": 800
-        },
-        "portrait": {
-          "webp": "portrait/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-          "width": 900,
-          "height": 1200
-        },
-        "square": {
-          "webp": "square/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-          "width": 1000,
-          "height": 1000
-        },
-        "thumb": {
-          "webp": "thumb/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.webp",
-          "width": 500,
-          "height": 500
-        }
-      },
-      "blur": {
-        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIEBQb/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/aAAwDAQACEAMQAAAAnhdPAmprRCxNUCigGD//xAAlEAACAgECBAcAAAAAAAAAAAABAgMRAAQSBRUhkRMUMUFCQ1H/2gAIAQEAAT8A41M0WhIU0XcLnK9V4BkIFbbAzgc7yaRkf63oZq4hMiX6I4bNi7QnmHu73Zp4liMzL82vtnNp5pUS1jRmANYYJh0A6fvvkvEH0k7QmnUdwc//xAAbEQEAAgIDAAAAAAAAAAAAAAABAAIDETEycf/aAAgBAgEBPwDJdqkHYMzc1lep5P/EABsRAQADAAMBAAAAAAAAAAAAAAEAAgMRMTJx/9oACAEDAQE/AM8ywrE4UmHVpb1b7P/Z",
-        "imagePath": "blur/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.jpg",
-        "textPath": "blur/radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after.txt"
-      },
-      "recommendedWebsiteUsage": "Hair Transformation Examples for female pattern hair loss",
-      "warnings": []
-    },
-    {
-      "id": "radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after",
-      "filename": "after-frontal-mid-scalp-hair-transplant.webp",
-      "originalFilename": "after-frontal-mid-scalp-hair-transplant.webp",
-      "originalRelativePath": "",
-      "rawRelativePath": "radiance-hair-before-after/hair-transplant-after-results-webp/after-frontal-mid-scalp-hair-transplant.webp",
-      "category": "hair-before-after",
-      "detectedType": "hair_before_after",
-      "type": "hair_before_after",
-      "mediaClassification": "hair_before_after",
-      "transformationCategory": "hair",
-      "subject": "hair-transplant",
-      "conditionName": "Frontal And Mid Scalp Hair Transplant",
-      "publicTitle": "Hair Transplant Transformation",
-      "treatment": "Hair Transplant",
-      "usage": "front-after",
-      "role": "front-after",
-      "title": "Frontal and Mid-Scalp Hair Transplant",
-      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "caption": "",
-      "displayMode": "cover",
-      "contentHash": "8571632e14ff3a9bde835e0e7ee5ba29422f365c",
-      "normalizedBasename": "replacement-after-frontal-mid-scalp-hair-transplant",
-      "focalPointX": 0.5,
-      "focalPointY": 0.5,
-      "focal_point_x": 0.5,
-      "focal_point_y": 0.5,
-      "sortOrder": 0,
-      "sort_order": 0,
-      "featured": false,
-      "publish": true,
-      "consentConfirmed": true,
-      "consent_confirmed": true,
-      "timeGap": "",
-      "disclaimer": "",
-      "desktop_url": "hero-desktop/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-      "mobile_url": "hero-mobile/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-      "thumb_url": "thumb/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAQCAwUG/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//aAAwDAQACEAMQAAAA28L0shLgsIcUIS1hS//EACQQAAIBAwMDBQAAAAAAAAAAAAEDAgAREgQFQhMUIiFBUXGR/9oACAEBAAE/AN0e1OmAXfKcxChterkMjhGtoY7ByW+pVKwNalcWqGXGQl+VK4HT7s5GQt9VpVRWGSHOVyfmwtTt104mFQ87mxPEVNbgzDxte+XvUNzSlnQZx5Cv/8QAGhEBAAMAAwAAAAAAAAAAAAAAAQACEQMycf/aAAgBAgEBPwC9kcIOgzlcSV6nk//EABoRAQACAwEAAAAAAAAAAAAAAAEAAgMRMnH/2gAIAQMBAT8Ax0LCssaUmI2Mt0+z/9k=",
-      "sequence": null,
-      "sequenceNumber": null,
-      "caseId": null,
-      "beforeAfterRole": "frontAfter",
-      "beforeAfterView": "front",
-      "beforeAfterViewLabel": "Front View",
-      "beforeAfterPhase": "after",
-      "beforeAfterPairKey": null,
-      "replacementAfter": true,
-      "replacementTargetSlug": "frontal-mid-scalp-hair-transplant",
-      "replacementExampleNumber": null,
-      "width": 1122,
-      "height": 1402,
-      "original": {
-        "path": "",
-        "width": 1122,
-        "height": 1402,
-        "format": "webp",
-        "sizeBytes": 242902
-      },
-      "generated": {
-        "heroDesktop": {
-          "webp": "hero-desktop/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-          "width": 2400,
-          "height": 1400
-        },
-        "heroMobile": {
-          "webp": "hero-mobile/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-          "width": 1200,
-          "height": 1500
-        },
-        "landscape": {
-          "webp": "landscape/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-          "width": 1200,
-          "height": 800
-        },
-        "portrait": {
-          "webp": "portrait/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-          "width": 900,
-          "height": 1200
-        },
-        "square": {
-          "webp": "square/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-          "width": 1000,
-          "height": 1000
-        },
-        "thumb": {
-          "webp": "thumb/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.webp",
-          "width": 500,
-          "height": 500
-        }
-      },
-      "blur": {
-        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAQCAwUG/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//aAAwDAQACEAMQAAAA28L0shLgsIcUIS1hS//EACQQAAIBAwMDBQAAAAAAAAAAAAEDAgAREgQFQhMUIiFBUXGR/9oACAEBAAE/AN0e1OmAXfKcxChterkMjhGtoY7ByW+pVKwNalcWqGXGQl+VK4HT7s5GQt9VpVRWGSHOVyfmwtTt104mFQ87mxPEVNbgzDxte+XvUNzSlnQZx5Cv/8QAGhEBAAMAAwAAAAAAAAAAAAAAAQACEQMycf/aAAgBAgEBPwC9kcIOgzlcSV6nk//EABoRAQACAwEAAAAAAAAAAAAAAAEAAgMRMnH/2gAIAQMBAT8Ax0LCssaUmI2Mt0+z/9k=",
-        "imagePath": "blur/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.jpg",
-        "textPath": "blur/radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after.txt"
-      },
-      "recommendedWebsiteUsage": "Hair Transformation Examples for hair transplant",
-      "warnings": []
-    },
-    {
-      "id": "radiance-ba-replacement-receding-hairline-condition-primary-after",
-      "filename": "after-receding-hairline-hair-transplant.webp",
-      "originalFilename": "after-receding-hairline-hair-transplant.webp",
-      "originalRelativePath": "",
-      "rawRelativePath": "radiance-hair-before-after/hair-transplant-after-results-webp/after-receding-hairline-hair-transplant.webp",
-      "category": "hair-before-after",
-      "detectedType": "hair_before_after",
-      "type": "hair_before_after",
-      "mediaClassification": "hair_before_after",
-      "transformationCategory": "hair",
-      "subject": "receding-hairline",
-      "conditionName": "Receding Hairline",
-      "publicTitle": "Hair Transplant Transformation",
-      "treatment": "Hair Transplant",
-      "usage": "after",
-      "role": "after",
-      "title": "Receding Hairline",
-      "altText": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "alt_text": "Hair transplant improvement example showing restored hair density after treatment at Radiance Clinics Bhubaneswar",
-      "caption": "",
-      "displayMode": "cover",
-      "contentHash": "cf7d145ce0c6373aba31d811fa9d1cba88e2f16a",
-      "normalizedBasename": "replacement-after-receding-hairline-hair-transplant",
-      "focalPointX": 0.5,
-      "focalPointY": 0.5,
-      "focal_point_x": 0.5,
-      "focal_point_y": 0.5,
-      "sortOrder": 0,
-      "sort_order": 0,
-      "featured": false,
-      "publish": true,
-      "consentConfirmed": true,
-      "consent_confirmed": true,
-      "timeGap": "",
-      "disclaimer": "",
-      "desktop_url": "hero-desktop/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-      "mobile_url": "hero-mobile/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-      "thumb_url": "thumb/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-      "blur_data_url": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAwb/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//aAAwDAQACEAMQAAAAqn1cedu61SXmqAqAIf/EACcQAAEDAwIEBwAAAAAAAAAAAAIAAQMFERMEEhQhIlEjQkNScZHC/9oACAEBAAE/AKxC88WmHy523LhqUETkwh2VGieHjG9PK2xam7wE7NdxsVvhPrh5HiDCtLfAJu1nPq+09ZmlnFz6YfYKeOmk+bNH3tu/KaqTxTGUJeHfkBL/xAAZEQACAwEAAAAAAAAAAAAAAAABEQACEDH/2gAIAQIBAT8Au3BwS4az/8QAGREBAQADAQAAAAAAAAAAAAAAEQEAAgMQ/9oACAEDAQE/AOYZRpmmwwnn/9k=",
-      "sequence": null,
-      "sequenceNumber": null,
-      "caseId": null,
-      "beforeAfterRole": "after",
-      "beforeAfterView": "primary",
-      "beforeAfterViewLabel": "Front View",
-      "beforeAfterPhase": "after",
-      "beforeAfterPairKey": null,
-      "replacementAfter": true,
-      "replacementTargetSlug": "receding-hairline",
-      "replacementExampleNumber": null,
-      "width": 1122,
-      "height": 1402,
-      "original": {
-        "path": "",
-        "width": 1122,
-        "height": 1402,
-        "format": "webp",
-        "sizeBytes": 273350
-      },
-      "generated": {
-        "heroDesktop": {
-          "webp": "hero-desktop/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-          "width": 2400,
-          "height": 1400
-        },
-        "heroMobile": {
-          "webp": "hero-mobile/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-          "width": 1200,
-          "height": 1500
-        },
-        "landscape": {
-          "webp": "landscape/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-          "width": 1200,
-          "height": 800
-        },
-        "portrait": {
-          "webp": "portrait/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-          "width": 900,
-          "height": 1200
-        },
-        "square": {
-          "webp": "square/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-          "width": 1000,
-          "height": 1000
-        },
-        "thumb": {
-          "webp": "thumb/radiance-ba-replacement-receding-hairline-condition-primary-after.webp",
-          "width": 500,
-          "height": 500
-        }
-      },
-      "blur": {
-        "placeholder": "data:image/jpeg;base64,/9j/2wBDABISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////2wBDARISEhITEhQWFhQcHhseHCkmIiImKT4sMCwwLD5eO0U7O0U7XlNlUk1SZVOWdmhodpatkYqRrdK8vNL/+///////wgARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAwb/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//aAAwDAQACEAMQAAAAqn1cedu61SXmqAqAIf/EACcQAAEDAwIEBwAAAAAAAAAAAAIAAQMFERMEEhQhIlEjQkNScZHC/9oACAEBAAE/AKxC88WmHy523LhqUETkwh2VGieHjG9PK2xam7wE7NdxsVvhPrh5HiDCtLfAJu1nPq+09ZmlnFz6YfYKeOmk+bNH3tu/KaqTxTGUJeHfkBL/xAAZEQACAwEAAAAAAAAAAAAAAAABEQACEDH/2gAIAQIBAT8Au3BwS4az/8QAGREBAQADAQAAAAAAAAAAAAAAEQEAAgMQ/9oACAEDAQE/AOYZRpmmwwnn/9k=",
-        "imagePath": "blur/radiance-ba-replacement-receding-hairline-condition-primary-after.jpg",
-        "textPath": "blur/radiance-ba-replacement-receding-hairline-condition-primary-after.txt"
       },
       "recommendedWebsiteUsage": "Hair Transformation Examples for receding hairline",
       "warnings": []
@@ -16876,58 +16876,7 @@
     }
   ],
   "replacementAfterReport": {
-    "replaced": [
-      {
-        "filename": "new-after-advanced.png",
-        "replacementId": "radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after",
-        "target": "advanced-male-pattern-baldness",
-        "exampleNumber": null,
-        "view": "primary",
-        "pairKey": "advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-baldness",
-        "previousAfterId": "radiance-ba-advanced-male-pattern-baldness-advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-bal",
-        "resolution": "1122x1402"
-      },
-      {
-        "filename": "after-beard-transplant.webp",
-        "replacementId": "radiance-ba-replacement-beard-transplant-condition-primary-after",
-        "target": "beard-transplant",
-        "exampleNumber": null,
-        "view": "primary",
-        "pairKey": "beard-transplant-radiance-hair-before-after-01-beard-transplant",
-        "previousAfterId": "radiance-ba-beard-transplant-beard-transplant-radiance-hair-before-after-01-beard-transplant-after",
-        "resolution": "1122x1402"
-      },
-      {
-        "filename": "after-female-hair-transplant.webp",
-        "replacementId": "radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after",
-        "target": "female-pattern-hair-loss",
-        "exampleNumber": null,
-        "view": "primary",
-        "pairKey": "female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss",
-        "previousAfterId": "radiance-ba-female-pattern-hair-loss-female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss-after",
-        "resolution": "1122x1402"
-      },
-      {
-        "filename": "after-frontal-mid-scalp-hair-transplant.webp",
-        "replacementId": "radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after",
-        "target": "frontal-mid-scalp-hair-transplant",
-        "exampleNumber": null,
-        "view": "front",
-        "pairKey": "hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant",
-        "previousAfterId": "radiance-ba-hair-transplant-hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant-front-after",
-        "resolution": "1122x1402"
-      },
-      {
-        "filename": "after-receding-hairline-hair-transplant.webp",
-        "replacementId": "radiance-ba-replacement-receding-hairline-condition-primary-after",
-        "target": "receding-hairline",
-        "exampleNumber": null,
-        "view": "primary",
-        "pairKey": "receding-hairline-radiance-hair-before-after-02-receding-hairline",
-        "previousAfterId": "radiance-ba-receding-hairline-receding-hairline-radiance-hair-before-after-02-receding-hairline-after",
-        "resolution": "1122x1402"
-      }
-    ],
+    "replaced": [],
     "unmatched": [],
     "excluded": [
       {
@@ -16938,6 +16887,51 @@
         "view": "crown",
         "pairKey": "hair-transplant-radiance-hair-before-after-04-crown-hair-transplant",
         "reason": "transformation removed after clinic review"
+      },
+      {
+        "filename": "new-after-advanced.png",
+        "replacementId": "radiance-ba-replacement-advanced-male-pattern-baldness-condition-primary-after",
+        "target": "advanced-male-pattern-baldness",
+        "exampleNumber": null,
+        "view": "primary",
+        "pairKey": "advanced-male-pattern-baldness-radiance-additional-hair-before-after-04-advanced-male-pattern-baldness",
+        "reason": "Unretouched clinical provenance not verified; original approved comparison retained."
+      },
+      {
+        "filename": "after-beard-transplant.webp",
+        "replacementId": "radiance-ba-replacement-beard-transplant-condition-primary-after",
+        "target": "beard-transplant",
+        "exampleNumber": null,
+        "view": "primary",
+        "pairKey": "beard-transplant-radiance-hair-before-after-01-beard-transplant",
+        "reason": "Unretouched clinical provenance not verified; original approved comparison retained."
+      },
+      {
+        "filename": "after-female-hair-transplant.webp",
+        "replacementId": "radiance-ba-replacement-female-pattern-hair-loss-condition-primary-after",
+        "target": "female-pattern-hair-loss",
+        "exampleNumber": null,
+        "view": "primary",
+        "pairKey": "female-pattern-hair-loss-radiance-hair-before-after-03-female-pattern-hair-loss",
+        "reason": "Unretouched clinical provenance not verified; original approved comparison retained."
+      },
+      {
+        "filename": "after-frontal-mid-scalp-hair-transplant.webp",
+        "replacementId": "radiance-ba-replacement-frontal-mid-scalp-hair-transplant-condition-front-after",
+        "target": "frontal-mid-scalp-hair-transplant",
+        "exampleNumber": null,
+        "view": "front",
+        "pairKey": "hair-transplant-radiance-hair-before-after-05-frontal-mid-scalp-hair-transplant",
+        "reason": "Unretouched clinical provenance not verified; original approved comparison retained."
+      },
+      {
+        "filename": "after-receding-hairline-hair-transplant.webp",
+        "replacementId": "radiance-ba-replacement-receding-hairline-condition-primary-after",
+        "target": "receding-hairline",
+        "exampleNumber": null,
+        "view": "primary",
+        "pairKey": "receding-hairline-radiance-hair-before-after-02-receding-hairline",
+        "reason": "Unretouched clinical provenance not verified; original approved comparison retained."
       }
     ]
   },

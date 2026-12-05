@@ -37,6 +37,17 @@ const protectedPaths = [
   ),
 ];
 
+const recoveredHairPaths = new Set([
+  "/conditions/hairfall",
+  "/hair",
+  "/hair-",
+  "/hair-care-solutions",
+  "/hair-loss-treatment",
+  "/post/top-hair-transplant-methods-achieve-natural-long-lasting-results",
+  "/post/when-is-the-perfect-time-to-restore-your-hair",
+  "/post/why-radiance-skin-and-hair-clinics-is-the-best-hair-loss-clinic-in-bhubaneswar",
+]);
+
 async function fetchWithRetry(input, init, attempts = 3) {
   let lastError;
 
@@ -116,6 +127,11 @@ async function main() {
       throw new Error(`Video sitemap HTTP ${videoSitemapResponse.status}`);
     const sitemap = await sitemapResponse.text();
     const videoSitemap = await videoSitemapResponse.text();
+    const robotsResponse = await fetchWithRetry(`${base}/robots.txt`);
+    const robots = await robotsResponse.text();
+    if (!robotsResponse.ok || /^Disallow:\s*\/[ \t]*$/im.test(robots)) {
+      throw new Error("Production robots is unavailable or blocks the entire site");
+    }
     const discovery = [
       "/",
       "/about",
@@ -203,26 +219,24 @@ async function main() {
         "utf8",
       ),
     );
+    for (const path of recoveredHairPaths) {
+      if (!redirects.some((row) => row.source === path)) failures.push(`${path}: recovery redirect removed`);
+    }
     for (const { source, destination } of redirects.filter((row) =>
-      /^\/hair-(patch|wig)(\/|$)|^\/hair-transplant-in-(rourkela|cuttack|puri|berhampur|sambalpur|baripada)/.test(
+      recoveredHairPaths.has(row.source) || /^\/hair-(patch|wig)(\/|$)|^\/hair-transplant-in-(rourkela|cuttack|puri|berhampur|sambalpur|baripada)/.test(
         row.source,
       ),
     )) {
-      const response = await fetchWithRetry(`${base}${source}`, {
-        redirect: "manual",
-      });
-      const location = response.headers.get("location");
-      if (
-        ![301, 308].includes(response.status) ||
-        !location ||
-        new URL(location, base).pathname !== destination
-      )
-        failures.push(`${source}: permanent redirect changed`);
-      else if (
-        (await fetchWithRetry(new URL(location, base), { redirect: "manual" }))
-          .status !== 200
-      )
-        failures.push(`${source}: redirect chain or broken destination`);
+      for (const variant of new Set([source, `${source.replace(/\/$/, "")}/`])) {
+        const response = await fetchWithRetry(`${base}${variant}`, { redirect: "manual" });
+        const location = response.headers.get("location");
+        const target = location ? new URL(location, base) : null;
+        if (![301, 308].includes(response.status) || !target || target.origin !== new URL(base).origin || target.pathname !== destination) {
+          failures.push(`${variant}: permanent redirect changed`);
+        } else if ((await fetchWithRetry(target, { redirect: "manual" })).status !== 200) {
+          failures.push(`${variant}: redirect chain or broken destination`);
+        }
+      }
       if (sitemap.includes(`<loc>${origin}${source}</loc>`))
         failures.push(`${source}: legacy redirect source in sitemap`);
     }

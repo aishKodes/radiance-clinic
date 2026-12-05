@@ -9,6 +9,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HairEvidence } from "@/components/HairEvidence";
 import { HairIntakeWidget } from "@/components/HairIntakeWidget";
 import { HairPlanningLibrary } from "@/components/HairPlanningLibrary";
@@ -25,6 +26,21 @@ import { hairPageExperienceBySlug } from "@/data/hair-page-experience";
 import { octoberArticleSupplements } from "@/data/october-articles.generated";
 import { ArticleContent } from "@/components/ArticleContent";
 
+const earlyPlanningLinks: Record<string, { label: string; href: string }[]> = {
+  "hair-transplant-bhubaneswar": [
+    { label: "Compare hair transplant costs", href: "/knowledge/hair-transplant-cost-factors#written-estimate-checklist" },
+    { label: "See original before-and-after comparisons", href: "/results#hair-transplant-results" },
+    { label: "Prepare for a transplant consultation", href: "/knowledge/hair-transplant-consultation-checklist" },
+  ],
+  "hair-loss-clinic-bhubaneswar": [
+    { label: "What happens at a hair loss assessment?", href: "/knowledge/hair-loss-causes-and-assessment" },
+    { label: "Compare PRP and GFC for hair loss", href: "/knowledge/prp-gfc-hair-restoration-guide" },
+  ],
+  "non-surgical-hair-replacement-bhubaneswar": [
+    { label: "Compare a hair patch, wig and transplant", href: "/knowledge/hair-transplant-vs-hair-patch-vs-hair-wig" },
+  ],
+};
+
 export function LocalSeoLandingPage({
   page,
   clinic,
@@ -33,6 +49,7 @@ export function LocalSeoLandingPage({
   clinic: ClinicSettings;
 }) {
   const hairExperience = hairPageExperienceBySlug[page.slug];
+  const planningLinks = earlyPlanningLinks[page.slug];
   const doctorContribution = octoberArticleSupplements[page.slug];
   const relationships = relationshipsFor(`/${page.slug}`);
   const contextualLinks = [
@@ -70,12 +87,13 @@ export function LocalSeoLandingPage({
 
   return (
     <>
-      <section className="relative flex min-h-[82svh] items-end overflow-hidden bg-[var(--ink)] px-5 pb-14 pt-36 text-white sm:px-8 sm:pb-20 lg:min-h-[46rem] lg:pb-24">
+      <section className="relative flex min-h-[min(39rem,78svh)] items-end overflow-hidden bg-[var(--ink)] px-5 pb-10 pt-28 text-white sm:px-8 sm:pb-20 sm:pt-36 lg:min-h-[46rem] lg:pb-24">
         <Image
           src={page.image}
           alt={page.imageAlt}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -83,10 +101,11 @@ export function LocalSeoLandingPage({
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,16,22,0.16),rgba(15,16,22,0.68))]" />
 
         <div className="relative mx-auto w-full max-w-7xl">
+          <Breadcrumbs inverse items={[{ name: "Home", path: "/" }, { name: page.title, path: `/${page.slug}` }]} />
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[var(--champagne)] sm:tracking-[0.3em]">
             {page.eyebrow}
           </p>
-          <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-[0.94] tracking-normal sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 max-w-5xl font-serif text-4xl leading-tight tracking-normal sm:text-6xl lg:text-7xl">
             {page.title}
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/78 sm:text-lg">
@@ -120,7 +139,7 @@ export function LocalSeoLandingPage({
         </div>
       </section>
 
-      <section className="bg-[var(--ivory)] px-5 py-16 sm:px-8 sm:py-20 lg:py-28">
+      <section className="bg-[var(--ivory)] px-5 py-12 sm:px-8 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-[var(--aqua)]">
@@ -134,6 +153,18 @@ export function LocalSeoLandingPage({
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            {planningLinks ? (
+              <ul className="mt-7 grid gap-3 border-t border-[var(--ink)]/12 pt-5">
+                {planningLinks.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-flex items-start gap-2 text-sm font-bold text-[var(--aqua)] underline underline-offset-4">
+                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           <aside className="self-start border-l-2 border-[var(--bronze)]/45 pl-6 lg:mt-8 lg:pl-8">

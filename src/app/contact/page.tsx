@@ -94,7 +94,7 @@ export default async function ContactPage() {
               level="h1"
               eyebrow="Book consultation"
               title="Contact Radiance Clinics in Bhubaneswar."
-              description="Share your concern, timeline and expectations. The clinic team can guide you toward the right consultation route."
+              description="Call or WhatsApp the clinic in Nayapalli to check consultation availability, ask about fees and confirm an appointment with the team."
             />
           </div>
           <div className="rounded-[2.5rem] border border-[#151515]/10 bg-[#151515] p-8 text-[#FBF7EF] shadow-[0_34px_100px_rgba(21,21,21,0.16)]">
@@ -118,7 +118,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[#FBF7EF] px-5 py-20 sm:px-8 lg:py-28">
+      <section aria-label="Contact the clinic" className="bg-[#FBF7EF] px-5 py-10 sm:px-8 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-5">
           {contactCards.map((item) => {
             const Icon = item.icon;
@@ -129,7 +129,7 @@ export default async function ContactPage() {
                 : null;
             const cardContent = (
               <>
-                <Icon className="mb-12 h-6 w-6 text-[#1E6F86]" />
+                <Icon className="mb-4 h-6 w-6 text-[#1E6F86] sm:mb-8" />
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#B78A4A]">
                   {item.label}
                 </p>
@@ -145,6 +145,8 @@ export default async function ContactPage() {
                   key={item.label}
                   href={item.href}
                   eventName={eventName}
+                  target={eventName === "whatsapp_click" ? "_blank" : undefined}
+                  rel={eventName === "whatsapp_click" ? "noreferrer" : undefined}
                   className="group rounded-[2rem] border border-[#151515]/10 bg-white/58 p-7 shadow-[0_24px_80px_rgba(21,21,21,0.08)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#B78A4A]/45"
                 >
                   {cardContent}

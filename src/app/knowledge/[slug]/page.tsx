@@ -8,6 +8,7 @@ import { ArticleContent } from "@/components/ArticleContent";
 import { ArticleRelationships } from "@/components/ArticleRelationships";
 import { JsonLd } from "@/components/JsonLd";
 import { MedicalReview } from "@/components/MedicalReview";
+import { HairEstimateChecklist } from "@/components/HairEstimateChecklist";
 import { PremiumButton } from "@/components/PremiumButton";
 import { OpenBookingButton } from "@/components/OpenBookingButton";
 import { RelatedVideos } from "@/components/RelatedVideos";
@@ -221,6 +222,7 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           ) : null}
           <ArticleContent body={article.body} content={article.content} />
+          {slug === "hair-transplant-cost-factors" ? <HairEstimateChecklist /> : null}
           <ArticleRelationships article={article} />
           {article.references?.length ? (
             <section className="mt-14 border-t border-[#151515]/12 pt-9" aria-labelledby="article-references">
