@@ -34,6 +34,7 @@ import {
   homepageSkinTransformationExamples,
   premiumHeroSupportImages,
   premiumServiceCards,
+  treatmentCategoryTabs,
 } from "@/data/homepage-media";
 import { localLandingByTreatmentSlug } from "@/data/local-seo-pages";
 import { getGoogleReviewsFeed } from "@/lib/google-reviews";
@@ -327,7 +328,7 @@ export default async function Home() {
             />
           </Reveal>
           <Reveal delay={0.08} className="mt-9 sm:mt-14">
-            <TreatmentUniverseSection />
+            <TreatmentUniverseSection tabs={treatmentCategoryTabs} />
           </Reveal>
           <nav aria-label="Treatment category guides" className="mt-10 grid gap-3 border-t border-[var(--ink)]/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {treatmentHubs.map((hub) => (

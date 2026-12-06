@@ -41,7 +41,7 @@ export function BookingModal({
   settings,
   callbackEnabled,
 }: {
-  settings: ClinicSettings;
+  settings: Pick<ClinicSettings, "phone" | "whatsapp">;
   callbackEnabled: boolean;
 }) {
   const pathname = usePathname() || "/";

@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
-import { fallbackData } from "@/data/fallback";
 import type { ClinicSettings } from "@/types/cms";
 import { normalizedTel } from "@/lib/seo-config";
 import {
@@ -14,9 +13,9 @@ import { trackConversionEvent } from "@/lib/analytics";
 import { openBookingModal } from "@/components/OpenBookingButton";
 
 export function FloatingCTA({
-  settings = fallbackData.siteSettings,
+  settings,
 }: {
-  settings?: ClinicSettings;
+  settings: Pick<ClinicSettings, "phone" | "whatsapp">;
 }) {
   const pathname = usePathname();
 

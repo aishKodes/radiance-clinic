@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { treatmentCategoryTabs } from "@/data/homepage-media";
+import type { TreatmentCategoryTab } from "@/data/homepage-media";
 import { cn } from "@/lib/utils";
 import { ConversionLink } from "@/components/ConversionLink";
 
@@ -14,13 +14,9 @@ const tabAccent = {
   aesthetics: "border-[var(--coral)]/34 bg-[var(--coral)]/10 text-[var(--ink)]",
 };
 
-export function TreatmentUniverseSection() {
-  const [activeId, setActiveId] = useState(
-    treatmentCategoryTabs[0]?.id || "skin",
-  );
-  const active =
-    treatmentCategoryTabs.find((item) => item.id === activeId) ||
-    treatmentCategoryTabs[0];
+export function TreatmentUniverseSection({ tabs }: { tabs: readonly TreatmentCategoryTab[] }) {
+  const [activeId, setActiveId] = useState(tabs[0]?.id || "skin");
+  const active = tabs.find((item) => item.id === activeId) || tabs[0];
 
   if (!active) return null;
 
@@ -33,7 +29,7 @@ export function TreatmentUniverseSection() {
         role="tablist"
         aria-label="Treatment categories"
       >
-        {treatmentCategoryTabs.map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"

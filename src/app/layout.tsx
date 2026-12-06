@@ -128,6 +128,7 @@ export default async function RootLayout({
   ]);
   const headerLogo = resolveHeaderLogo();
   const callbackEnabled = process.env.RADIANCE_CALLBACK_FORM_ENABLED === "true" && Boolean(apiBaseUrl);
+  const clinicContact = { phone: clinicSettings.phone, whatsapp: clinicSettings.whatsapp };
 
   return (
     <html
@@ -141,15 +142,15 @@ export default async function RootLayout({
         <JsonLd data={editorialTeamJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <SiteHeader
-          settings={clinicSettings}
+          phone={clinicContact.phone}
           logoUrl={headerLogo?.url}
           logoMode={headerLogo?.mode}
         />
         <main className="flex-1">{children}</main>
         <SiteFooter settings={clinicSettings} />
-        <FloatingCTA settings={clinicSettings} />
-        <BookingModal settings={clinicSettings} callbackEnabled={callbackEnabled} />
-        <DynamicChatbotDock settings={assistantSettings} clinic={clinicSettings} callbackEnabled={callbackEnabled} />
+        <FloatingCTA settings={clinicContact} />
+        <BookingModal settings={clinicContact} callbackEnabled={callbackEnabled} />
+        <DynamicChatbotDock settings={assistantSettings} clinic={clinicContact} callbackEnabled={callbackEnabled} />
         <DeferredGoogleAnalytics measurementId={googleAnalyticsId} />
       </body>
     </html>

@@ -76,18 +76,6 @@ export const clinic: ClinicSettings = {
   reviewSummary: realReviewSummary,
 };
 
-export const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "Doctor" },
-  { href: "/treatments", label: "Treatments" },
-  { href: "/concerns", label: "Concerns" },
-  { href: "/results", label: "Results" },
-  { href: "/reviews", label: "Reviews" },
-  { href: "/knowledge", label: "Knowledge" },
-  { href: "/videos", label: "Videos" },
-  { href: "/contact", label: "Visit" },
-];
-
 export const stats: Stat[] = [
   {
     ...clinicFacts.happyClients,

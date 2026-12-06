@@ -28,6 +28,18 @@ export const defaultSocialImage = "/og.png";
 
 export const clinicGoogleMapsUrl = "https://www.google.com/maps?cid=8710311404373168199";
 
+export const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "Doctor" },
+  { href: "/treatments", label: "Treatments" },
+  { href: "/concerns", label: "Concerns" },
+  { href: "/results", label: "Results" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/knowledge", label: "Knowledge" },
+  { href: "/videos", label: "Videos" },
+  { href: "/contact", label: "Visit" },
+] as const;
+
 export const socialProfiles = [
   {
     label: "Instagram",

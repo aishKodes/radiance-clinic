@@ -5,21 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
-import { navItems } from "@/data/seed";
-import { fallbackData } from "@/data/fallback";
 import { OpenBookingButton } from "@/components/OpenBookingButton";
 import { cn } from "@/lib/utils";
-import { normalizedTel, treatmentNavigationGroups } from "@/lib/seo-config";
-import type { ClinicSettings } from "@/types/cms";
+import { navItems, normalizedTel, treatmentNavigationGroups } from "@/lib/seo-config";
 import { trackConversionEvent } from "@/lib/analytics";
 import { pageTypeFromPath, topicFromPath } from "@/lib/contact-links";
 
 export function SiteHeader({
-  settings = fallbackData.siteSettings,
+  phone,
   logoUrl,
   logoMode = "mark",
 }: {
-  settings?: ClinicSettings;
+  phone: string;
   logoUrl?: string;
   logoMode?: "primary" | "mark";
 }) {
@@ -136,7 +133,7 @@ export function SiteHeader({
 
           <div className="hidden items-center gap-3 xl:flex">
             <a
-              href={`tel:${normalizedTel(settings.phone)}`}
+              href={`tel:${normalizedTel(phone)}`}
               onClick={() =>
                 trackConversionEvent("call_click", {
                   path: pathname || "/",

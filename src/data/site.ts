@@ -1852,6 +1852,7 @@ export async function getSeoIndex(): Promise<SeoIndex> {
     articles: articles.map((article) => ({
       title: article.title,
       url: `/knowledge/${article.slug}`,
+      updatedAt: article.updatedAt,
     })),
     reviews: reviews.map((review) => ({
       title: `Review from ${review.reviewerName}`,
