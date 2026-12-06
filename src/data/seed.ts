@@ -56,6 +56,7 @@ import { clinicFacts } from "@/data/clinic-facts";
 import { whatsappHref } from "@/lib/contact-links";
 import { doctorArticles } from "@/data/doctor-articles.generated";
 import { octoberArticles, octoberArticleSupplements } from "@/data/october-articles.generated";
+import { approvedPatientGuidance, patientGuidanceReleaseDate, recurringSkinGuide, recurringSkinGuideSlug } from "@/data/approved-patient-guidance";
 
 export const clinic: ClinicSettings = {
   name: clinicIdentity.name,
@@ -675,7 +676,7 @@ const editorialArticles: Article[] = [
   updatedAt: article.updatedAt || "2026-08-15",
 }));
 
-export const articles: Article[] = [...editorialArticles, ...doctorArticles, ...octoberArticles].map((article) => {
+export const articles: Article[] = [...editorialArticles, ...doctorArticles, ...octoberArticles, recurringSkinGuide].map((article) => {
   const supplement = octoberArticleSupplements[article.slug];
   if (!supplement) return article;
   const { additionalContent = [], replacementContent, ...metadata } = supplement;
@@ -692,6 +693,20 @@ export const articles: Article[] = [...editorialArticles, ...doctorArticles, ...
     content,
     readTime: `${Math.max(4, Math.ceil(content.flatMap((block) => block.type === "list" ? block.items : [block.text]).join(" ").split(/\s+/).length / 220))} min read`,
   };
+}).map((article) => {
+  const guidance = approvedPatientGuidance[`/knowledge/${article.slug}`];
+  if (guidance) {
+    return {
+      ...article,
+      updatedAt: patientGuidanceReleaseDate,
+      reviewedAt: undefined,
+      sourceFiles: [...new Set([...(article.sourceFiles || []), guidance.sourceFile])],
+    };
+  }
+  if (article.slug === "skincare-products-burning-itching-reactions") {
+    return { ...article, relatedArticles: [recurringSkinGuideSlug, ...(article.relatedArticles || [])] };
+  }
+  return article;
 });
 
 export const testimonials: Testimonial[] = [

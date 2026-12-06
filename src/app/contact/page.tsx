@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -168,6 +169,7 @@ export default async function ContactPage() {
       </section>
 
       <section className="bg-[#FBF7EF] px-5 pb-20 sm:px-8 lg:pb-28">
+        <p className="mx-auto mb-5 max-w-7xl text-sm leading-6 text-[#151515]/72">Coming from outside Bhubaneswar? <Link href="/locations#nearby-towns" className="font-bold text-[var(--aqua)] underline underline-offset-4">Find directions and visit guidance for your town</Link>.</p>
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] border border-[#151515]/10 bg-white">
           <iframe
             title="Map showing Radiance Clinics in Nayapalli, Bhubaneswar"

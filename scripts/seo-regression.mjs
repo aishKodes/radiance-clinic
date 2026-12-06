@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { load } from "cheerio";
+import { verifyOutstationRelease } from "./verify-outstation-release.mjs";
 
 const origin = "https://www.radianceclinics.com";
 const baselineFile = new URL(
@@ -249,6 +250,7 @@ async function main() {
     console.log(
       `SEO regression passed: ${baseline.pages.length} protected routes, verification token, sitemap, discovery links and legacy recovery redirects.`,
     );
+    await verifyOutstationRelease(base);
   } finally {
     if (server && server.exitCode === null && server.signalCode === null) {
       const exited = new Promise((resolve) => server.once("exit", resolve));

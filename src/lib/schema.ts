@@ -139,11 +139,15 @@ export function webPageJsonLd({
   description,
   path,
   medicalReview = false,
+  collectionPath,
+  mentionsPlace,
 }: {
   title: string;
   description: string;
   path: string;
   medicalReview?: boolean;
+  collectionPath?: string;
+  mentionsPlace?: { name: string; region: string };
 }): JsonLd {
   const url = absoluteUrl(path);
   return {
@@ -153,8 +157,15 @@ export function webPageJsonLd({
     name: title,
     description,
     url,
-    isPartOf: { "@id": schemaIds.website },
+    isPartOf: { "@id": collectionPath ? `${absoluteUrl(collectionPath)}#webpage` : schemaIds.website },
     about: { "@id": schemaIds.clinic },
+    ...(mentionsPlace ? {
+      mentions: {
+        "@type": "Place",
+        name: mentionsPlace.name,
+        containedInPlace: { "@type": "AdministrativeArea", name: `${mentionsPlace.region} district, Odisha` },
+      },
+    } : {}),
     ...(medicalReview ? { reviewedBy: { "@id": schemaIds.doctor } } : {}),
     inLanguage: "en-IN",
   };

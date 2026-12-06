@@ -1,0 +1,297 @@
+export const guideDistricts = ["Khordha", "Puri", "Cuttack", "Nayagarh", "Jagatsinghpur"] as const;
+
+type GuideDistrict = (typeof guideDistricts)[number];
+
+export type OutstationGuide = {
+  slug: string;
+  town: string;
+  district: GuideDistrict;
+  title: string;
+  description: string;
+  travel: string;
+  planning: { title: string; detail: string };
+  returnPlan: string;
+  question: { title: string; answer: string };
+  source: { label: string; href: string };
+  relatedGuide?: { label: string; href: string };
+};
+
+const khordhaRoads = {
+  label: "Khordha district road network",
+  href: "https://khordha.odisha.gov.in/sites/default/files/2023-06/2021102210.pdf#page=159",
+};
+const puriRoads = {
+  label: "Odisha Works Department: Puri road network",
+  href: "https://works.odisha.gov.in/en/design-planning-and-investigation-roads-wing/khordha-circle/puri-r-b-division",
+};
+const railNetwork = {
+  label: "Indian Railways: Khurda Road division map",
+  href: "https://rb.indianrailways.gov.in/uploads/directorate/civil_engg/pdf/2022/ECoR%20KUR%20Division%20Map%202022.pdf#page=1",
+};
+const cuttackRoads = {
+  label: "Odisha Works Department: Cuttack road network",
+  href: "https://works.odisha.gov.in/en/design-planning-and-investigation-roads-wing/cuttack-circle/cuttack-2",
+};
+
+export const outstationGuides: readonly OutstationGuide[] = [
+  {
+    slug: "khordha",
+    town: "Khordha",
+    district: "Khordha",
+    title: "Visiting Radiance Clinics from Khordha town",
+    description: "Plan the road trip from Khordha town to Radiance Clinics in Nayapalli, Bhubaneswar. Get the clinic address and prepare for a first hair assessment.",
+    travel: "From Khordha town, start with the road connection to Bhubaneswar. Use your actual pickup point in town when checking directions. Khurda Road Junction is in Jatni, so don't use the station as the starting point unless you are travelling through it.",
+    planning: { title: "Reserve a separate assessment slot", detail: "If you are building the consultation around an ordinary trip into Bhubaneswar, give the appointment its own time. Tell the booking team if you have already had a transplant; a review of a previous procedure is a different conversation from a first assessment for hair fall." },
+    returnPlan: "For a consultation-only visit, arrange your return around the agreed appointment window. If a procedure is later planned, ask the team for its arrival and discharge instructions before choosing transport.",
+    question: { title: "Should I book a train from Khurda Road to reach the clinic?", answer: "You can compare rail and road, but check the extra trip from Khordha town to the junction in Jatni. Allow a separate leg from your arrival station to the clinic in Nayapalli." },
+    source: khordhaRoads,
+    relatedGuide: { label: "What a previous transplant assessment covers", href: "/hair-transplant-repair-bhubaneswar" },
+  },
+  {
+    slug: "jatni",
+    town: "Jatni",
+    district: "Khordha",
+    title: "Jatni to Radiance Clinics: planning a consultation",
+    description: "Visiting from Jatni? Compare travel from Khurda Road Junction or by road and confirm the appointment at Radiance Clinics in Nayapalli, Bhubaneswar.",
+    travel: "If your trip starts near Khurda Road Junction in Jatni, compare an onward train that actually stops in Bhubaneswar with a road trip from your door. If you take the train, plan the leg from the Bhubaneswar station you select to IRC Village separately.",
+    planning: { title: "Book for the question you need answered", detail: "When you call, say whether you want an assessment for new shedding, a discussion about a transplant, or a review of an existing treatment. Take prior scalp assessments or prescriptions to the clinic so the doctor can see what has already been tried." },
+    returnPlan: "If return rail seats are limited at your chosen time, keep a road option for the consultation day. For a future procedure, discuss the return method with the clinic before buying a train ticket.",
+    question: { title: "Is Khurda Road Junction the stop for the clinic?", answer: "It is a departure or interchange point in Jatni, not the clinic's location. The appointment takes place at Plot N/1-46, IRC Village, Nayapalli, Bhubaneswar." },
+    source: {
+      label: "East Coast Railway: Khurda Road division and Jatni",
+      href: "https://eastcoastrail.indianrailways.gov.in/uploads/files/1626159014972-ECoR%20Directory.pdf#page=102",
+    },
+  },
+  {
+    slug: "begunia",
+    town: "Begunia",
+    district: "Khordha",
+    title: "Plan your Radiance Clinics visit from Begunia",
+    description: "Travel from Begunia via the Khordha road corridor to Nayapalli. Check what to bring and how to allow time for a hair consultation in Bhubaneswar.",
+    travel: "The district road network connects Begunia with Khordha. If your ride drops you in Khordha rather than Bhubaneswar, budget for that transfer and for the final ride to Nayapalli before choosing an appointment slot.",
+    planning: { title: "Avoid a second trip for records you already have", detail: "List current medicines and note when you first noticed the change in your hair. If you have prior prescriptions, lab reports or a transplant record, bring them to the visit. Call first if you are unsure whether a particular record is useful; you do not need to arrange new tests just to book." },
+    returnPlan: "Check whether your way home involves a change at Khordha and how late that connection runs. The time to return after an assessment is different from the plan for a treatment day.",
+    question: { title: "What if I can only get a ride as far as Khordha?", answer: "Plan the Khordha-to-Bhubaneswar leg before confirming your slot. Tell reception that you are connecting from Begunia and allow time after arrival for the ride to the IRC Village clinic." },
+    source: khordhaRoads,
+  },
+  {
+    slug: "balipatna",
+    town: "Balipatna",
+    district: "Khordha",
+    title: "Balipatna to Nayapalli: a first consultation at Radiance",
+    description: "Plan a clinic visit from Balipatna to Nayapalli, Bhubaneswar. Find the map pin and what to check when arranging a ride and an appointment.",
+    travel: "Balipatna is in the eastern part of Khordha district. If you normally arrange a ride only as far as the eastern side of Bhubaneswar, allow for the trip across the city to IRC Village. Use your own village or pickup point rather than the block office when checking the route.",
+    planning: { title: "Bring notes that explain how the concern changed", detail: "A first hair consultation is more useful with a short timeline. Note whether you noticed more hairs coming out, a change in the width of your parting, or recession at the temples. Bring any older photographs you already have if they help show what changed." },
+    returnPlan: "Ask your driver to use the same clinic pin for pickup. Avoid committing to a second appointment across the city before you know the time you have been given for the assessment.",
+    question: { title: "Does my appointment take place on the Balipatna side of Bhubaneswar?", answer: "No. Radiance sees visiting patients in IRC Village, Nayapalli. Check the destination on the directions link instead of asking for a generic drop in Bhubaneswar." },
+    source: {
+      label: "Khordha district: subdivisions and blocks",
+      href: "https://khordha.odisha.gov.in/en/about-district/administrative-setup/subdivision-blocks",
+    },
+  },
+  {
+    slug: "tangi",
+    town: "Tangi",
+    district: "Khordha",
+    title: "From Tangi in Khordha to Radiance Clinics",
+    description: "A visit guide for Tangi in Khordha district, with road planning, clinic directions and questions to ask before scheduling hair treatment.",
+    travel: "This guide starts from Tangi in Khordha district on the southern road corridor, not Tangi-Choudwar in Cuttack district. For a bus or shared ride, check where it drops you in Bhubaneswar and use the clinic pin to plan the onward leg.",
+    planning: { title: "Ask about the visits, not just the first slot", detail: "If you are considering a treatment with more than one visit, explain how often you can get to Bhubaneswar. Ask for the purpose and timing of each proposed visit before committing to a package or arranging repeated transport." },
+    returnPlan: "Check the last convenient return option before you leave Tangi. If you cannot make a late connection, tell reception when arranging the assessment so you can choose a time with room for delays.",
+    question: { title: "Which Tangi should I choose in the map?", answer: "Use Tangi, Khordha district, Odisha as the origin. If the map chooses a different Tangi, replace the origin with your address or nearest landmark to avoid the wrong route." },
+    source: khordhaRoads,
+    relatedGuide: { label: "Questions about PRP and GFC appointments", href: "/treatments/hair-restoration/prp-gfc-scalp-therapy" },
+  },
+  {
+    slug: "balugaon",
+    town: "Balugaon",
+    district: "Khordha",
+    title: "Balugaon to Radiance Clinics by rail or road",
+    description: "Plan a visit from Balugaon to Radiance Clinics in Bhubaneswar, including how to check rail stops, allow for the final leg and arrange follow-up.",
+    travel: "Balugaon has a station on the East Coast Railway network. Check which service stops at Balugaon and at your chosen Bhubaneswar station on the day of the visit. Compare that itinerary, including the final ride to Nayapalli, with road travel.",
+    planning: { title: "Ask what must be done in person", detail: "If you are returning for a review, ask what the doctor needs to examine and whether there is anything the clinic can clarify by phone beforehand. Do not assume a photograph or message can replace an examination the doctor has requested." },
+    returnPlan: "Do not choose a return train based on the start time alone. Wait until the clinic confirms whether you are attending an assessment, procedure or review, then plan for the last-mile ride and station arrival.",
+    question: { title: "Can I use the same return train for consultation and surgery days?", answer: "Plan them separately. A return that suits a consultation is not necessarily appropriate after a procedure; ask the clinical team about timing and accompaniment when the plan is confirmed." },
+    source: {
+      label: "East Coast Railway: Balugaon station",
+      href: "https://eastcoastrail.indianrailways.gov.in/connect/vendor-information/preview/309",
+    },
+  },
+  {
+    slug: "banpur",
+    town: "Banpur",
+    district: "Khordha",
+    title: "Visiting Radiance Clinics from Banpur",
+    description: "Plan the trip from Banpur, Khordha, to Radiance Clinics in Nayapalli. Compare a road trip with a rail transfer through Balugaon.",
+    travel: "If you plan to travel by rail from Banpur, include the road leg to Balugaon station in your plan before checking trains towards Bhubaneswar. A full road trip is the other option. Compare both from your own pickup point, not just from the station.",
+    planning: { title: "Make the first visit useful even if no procedure is planned", detail: "Bring questions about whether your concern needs treatment, what alternatives exist, and what follow-up would involve. If you are comparing estimates, ask the clinic to distinguish procedure charges from follow-up, travel and time away." },
+    returnPlan: "For a return through Balugaon, decide in advance how you would get from the station back to Banpur. Ask the clinic before making a non-refundable onward booking for a procedure day.",
+    question: { title: "Does the Balugaon rail option include the leg from Banpur?", answer: "No. It is a two-stage journey before the final ride to Nayapalli. Check Banpur-to-Balugaon transport as well as the train stop and departure time." },
+    source: khordhaRoads,
+  },
+  {
+    slug: "pipili",
+    town: "Pipili",
+    district: "Puri",
+    title: "Pipili to Radiance Clinics: route and appointment guide",
+    description: "Coming from Pipili? Follow the road connection to Bhubaneswar, plan the last leg to Nayapalli and confirm which clinic visit you need.",
+    travel: "Pipili has a road connection to Bhubaneswar on the Puri corridor. If you board a through-service, check that it is going towards Bhubaneswar rather than Puri, and ask where in the city it stops before arranging your next ride.",
+    planning: { title: "Protect time for the assessment", detail: "If the clinic appointment fits into a shopping, work or family trip, give it its own time window. For a scalp concern that comes and goes, tell the doctor when you notice it and what you were using at the time instead of trying a new product just before the visit." },
+    returnPlan: "Save the exact clinic pin before the first ride so the same destination is available for a pickup. Give your driver a meeting point in Nayapalli instead of directing them to a general city landmark.",
+    question: { title: "Can I use my usual Pipili-to-Bhubaneswar ride?", answer: "Yes, if the drop-off and your onward ride let you arrive at the agreed time. For a procedure day, ask the clinic separately about the return plan." },
+    source: { label: "Puri district: reaching Pipili", href: "https://puri.odisha.gov.in/en/tourism/tourist-places/pipili" },
+  },
+  {
+    slug: "nimapara",
+    town: "Nimapara",
+    district: "Puri",
+    title: "Hair consultation travel guide from Nimapara",
+    description: "Use the Nimapara (Nimapada) road connection to plan your clinic visit in Bhubaneswar and budget time for transfers before an assessment.",
+    travel: "Nimapara, also written Nimapada, lies on the Pipili-Konark road. If your transport runs only to Pipili, treat the transfer towards Bhubaneswar as part of the trip rather than planning just the first leg out of Nimapara.",
+    planning: { title: "Avoid confusing a review with a new procedure", detail: "If you have used a hair product, had scalp injections or previously undergone surgery, note where and when. The team can help schedule an assessment suited to the question you have, rather than having you travel expecting the same procedure to be repeated." },
+    returnPlan: "Check both connections on the way back. For a morning appointment, ask your transport provider whether the connection through Pipili gives enough time to reach Nayapalli, not just the city boundary.",
+    question: { title: "Should I search for Nimapara or Nimapada?", answer: "Both spellings are used. Select the result in Puri district and check that the destination is Radiance Skin & Hair Clinics in Nayapalli, Bhubaneswar." },
+    source: puriRoads,
+  },
+  {
+    slug: "sakhigopal",
+    town: "Sakhigopal",
+    district: "Puri",
+    title: "Sakhigopal to Radiance Clinics: visit planning",
+    description: "Plan the journey from Sakhigopal (Satyabadi), using rail or road, to the Nayapalli clinic in Bhubaneswar. Check timing before you leave.",
+    travel: "The Puri district travel guide recognises Sakhigopal and Satyabadi as names for the same area. If you start near the temple rather than Sakhi Gopal station, include that local leg before checking a train. The road route is an alternative when rail stops do not suit your appointment.",
+    planning: { title: "Keep clinic time separate from festival plans", detail: "If your visit coincides with a festival around Sakhigopal, check the day's travel before locking in the appointment and leave room for delays. If a family member is travelling with you, agree whether they will stay for the consultation or meet you afterwards." },
+    returnPlan: "Give yourself time to reach the correct Bhubaneswar departure point. If the clinic has scheduled a procedure rather than an assessment, confirm the return arrangements with the team before relying on a train.",
+    question: { title: "Is Satyabadi a different clinic route from Sakhigopal?", answer: "No separate clinic route is needed. Use whichever name best matches where you are starting in Puri district, then check the route to the same Nayapalli destination." },
+    source: { label: "Puri district: Satyabadi and Sakhi Gopal station", href: "https://puri.odisha.gov.in/en/tourism/tourist-places/satyabadi" },
+  },
+  {
+    slug: "delang",
+    town: "Delang",
+    district: "Puri",
+    title: "Planning a clinic trip from Delang",
+    description: "Compare Delang station and road options for a Radiance Clinics appointment in Bhubaneswar, and plan the handoff between travel and consultation.",
+    travel: "Delang is on the Puri side of the Khurda Road railway network. Choose rail only after checking whether the train stops at Delang and where you will get off. If you would need a change at Khurda Road, compare it with one continuous road journey.",
+    planning: { title: "Confirm what booking means before buying a ticket", detail: "Ask for the appointment type, start time and exact clinic address. If you want both a hair and a skin concern discussed, mention both when booking rather than assuming two appointments can be fitted into one slot." },
+    returnPlan: "Check the full return itinerary, including any change at Khurda Road and the final ride from Delang station. Leave a flexible option if the trip is for a procedure or follow-up.",
+    question: { title: "Can I choose the shortest connection at Khurda Road?", answer: "Compare the entire itinerary first, including transfer time and the ride to Nayapalli. The connection only helps if it leaves enough time to reach the clinic for your slot." },
+    source: railNetwork,
+  },
+  {
+    slug: "konark",
+    town: "Konark",
+    district: "Puri",
+    title: "Konark to Radiance Clinics: plan the Bhubaneswar visit",
+    description: "Check the Konark road options before a hair consultation at Radiance Clinics. Map the trip to Nayapalli and keep the return plan flexible.",
+    travel: "The Odisha Works Department lists the Pipili-Konark road. If you are starting in Konark town, compare a direct road trip with any shared-transport route that requires a change. You do not need to start in Puri city unless your chosen transport actually runs through it.",
+    planning: { title: "Tell the team how you work and travel", detail: "If your job involves long trips, outdoor time or regular helmet use, bring that up when discussing a treatment plan. Ask for individual instructions before arranging an appointment around a full workday or other commitments." },
+    returnPlan: "Avoid booking a tightly timed vehicle for immediately after a planned procedure. Ask in advance what time you are expected to arrive, who should collect you and when the team can clear you to leave.",
+    question: { title: "Does booking a consultation mean I should take the whole week off?", answer: "An initial assessment is not a procedure booking. Ask the clinic for the appointment window first. Discuss time off and aftercare separately if the doctor recommends treatment." },
+    source: puriRoads,
+    relatedGuide: { label: "What to discuss about hair transplant recovery", href: "/knowledge/hair-transplant-aftercare" },
+  },
+  {
+    slug: "kakatpur",
+    town: "Kakatpur",
+    district: "Puri",
+    title: "Kakatpur to Bhubaneswar for a Radiance consultation",
+    description: "Plan the road journey from Kakatpur to Nayapalli, Bhubaneswar. Ask what can be settled by phone before making the trip.",
+    travel: "The Puri district travel guide lists a road connection between Kakatpur and Bhubaneswar. If the ride you use ends in Konark, confirm how you will get from there to Bhubaneswar rather than assuming the vehicle continues to the city.",
+    planning: { title: "Separate scheduling from medical decisions", detail: "You can ask about appointment availability, clinic access and what records to bring before leaving Kakatpur. A final diagnosis or a graft number is not something to plan your trip around on the strength of a call or a photograph." },
+    returnPlan: "If your return involves a change in Konark or elsewhere in Puri district, check that leg independently. Let the team know before your visit if you cannot rebook a missed connection.",
+    question: { title: "What can I check with reception before I leave Kakatpur?", answer: "Ask whether the slot is for an assessment or follow-up, when to arrive and which records to bring. The doctor assesses suitability in person at the Bhubaneswar clinic." },
+    source: { label: "Puri district: road travel from Kakatpur", href: "https://puri.odisha.gov.in/en/tourism/tourist-places/kakatpur" },
+  },
+  {
+    slug: "brahmagiri",
+    town: "Brahmagiri",
+    district: "Puri",
+    title: "Brahmagiri to Radiance Clinics: planning both legs",
+    description: "Visiting from Brahmagiri? Compare the Delang road option and your other connections, then confirm the clinic appointment in Bhubaneswar.",
+    travel: "The district road list includes the Delanga-Brahmagiri road. If you are not travelling door to door, check where your vehicle goes first: a connection through Delang and one through Puri are not the same trip. Use the actual drop-off when you compare routes.",
+    planning: { title: "Plan around the reason for the visit", detail: "For a first assessment, useful notes include when your concern began and what has changed since then. For a review, bring the written plan from your last visit. If a family member helps with transport, ask the team whether they need to be available after the appointment." },
+    returnPlan: "Check the final leg back to Brahmagiri, not just the service that leaves Bhubaneswar. If a procedure is being scheduled, clarify the first review date before reserving another ride.",
+    question: { title: "Is it worth going through Puri even if I can connect via Delang?", answer: "Compare the two complete journeys for the day, including waiting and the final ride in Bhubaneswar. The better choice depends on where your ride starts and drops you." },
+    source: puriRoads,
+  },
+  {
+    slug: "choudwar",
+    town: "Choudwar",
+    district: "Cuttack",
+    title: "Choudwar to Radiance Clinics via the Cuttack corridor",
+    description: "Plan travel from Choudwar to your hair consultation in Nayapalli, Bhubaneswar, including a possible change in Cuttack and clinic pickup.",
+    travel: "Choudwar is on the Cuttack side of the city corridor. The district travel guide identifies Cuttack as a rail access point. If your first vehicle ends in Cuttack, plan how you will continue from that stop to Bhubaneswar.",
+    planning: { title: "Choose a slot you can reach after your shift", detail: "If you are fitting the visit around work, tell reception when you can realistically leave Choudwar. If you regularly need a helmet or other head covering at work, bring that question up before scheduling a procedure so the doctor can discuss how the instructions affect your plans." },
+    returnPlan: "For a shared ride, agree on the meeting point in IRC Village and check the last connection past Cuttack. Do not rely on an ordinary commute plan for the day of surgery without speaking with the clinic.",
+    question: { title: "Is a ticket to Cuttack the whole journey?", answer: "No. A Cuttack ticket does not get you to the clinic. Plan onward travel to Bhubaneswar and the final ride to Nayapalli before choosing a time." },
+    source: { label: "Cuttack district: Choudwar travel information", href: "https://cuttack.odisha.gov.in/en/tourism/tourist-places/choudwar" },
+  },
+  {
+    slug: "athagarh",
+    town: "Athagarh",
+    district: "Cuttack",
+    title: "From Athagarh to Radiance Clinics in Bhubaneswar",
+    description: "Prepare for a visit from Athagarh to Nayapalli: compare your road options, confirm the clinic slot and plan what to bring for a hair assessment.",
+    travel: "Start with where you can join the road network from Athagarh. If a driver suggests the Mundali bridge route, compare it with the Cuttack route on the day rather than assuming a fixed journey time across the river and onward to Nayapalli.",
+    planning: { title: "Bring the details of any previous procedure", detail: "If the concern is a scar, a change in density or a hairline after earlier surgery, bring the procedure record and any follow-up notes you have. Ask for an assessment of the previous work, not for an advance promise that a second procedure will be possible." },
+    returnPlan: "Check road conditions again before leaving the clinic and keep a second route in mind where available. If you are booking a treatment day, ask when the first review should happen before arranging a second return trip.",
+    question: { title: "Do I have to go into central Cuttack first?", answer: "Not necessarily. Compare the route your driver can take from Athagarh with any public-transport connection. Plan for the actual day and departure point." },
+    source: { label: "Odisha Works Department: Athagarh and Mundali roads", href: "https://works.odisha.gov.in/en/design-planning-and-investigation-roads-wing/dhenkanal-circle/charbatia-r-b" },
+    relatedGuide: { label: "What to bring to a second transplant assessment", href: "/knowledge/second-hair-transplant" },
+  },
+  {
+    slug: "banki",
+    town: "Banki",
+    district: "Cuttack",
+    title: "Banki to Nayapalli: arrange a Radiance Clinics visit",
+    description: "Plan a hair assessment from Banki. Compare a through-ride with a transfer towards Bhubaneswar and check the destination before booking.",
+    travel: "The Cuttack district road list includes the Cuttack-Govindpur-Banki-Simor connection. When choosing a lift or public transport, confirm whether it goes through to Bhubaneswar or ends in Cuttack. Compare from your home rather than from the district centre.",
+    planning: { title: "Ask how an assessment could change your options", detail: "If you are deciding between a hair system and a transplant, say so when booking. A cosmetic fitting and a surgical assessment answer different questions. The clinic can tell you what to bring and which visit to arrange first." },
+    returnPlan: "Allow for a transfer in either direction if you take a shared vehicle. If an evening connection is your only way home, ask for a consultation slot with adequate room before it.",
+    question: { title: "Can I have a hair system fitted and a transplant assessment in the same visit?", answer: "Ask the team which appointment to make before you travel. They serve different purposes, and a fitting or procedure should not be assumed from an initial consultation." },
+    source: cuttackRoads,
+    relatedGuide: { label: "Compare a hair patch, wig and transplant", href: "/knowledge/hair-transplant-vs-hair-patch-vs-hair-wig" },
+  },
+  {
+    slug: "salepur",
+    town: "Salepur",
+    district: "Cuttack",
+    title: "Salepur to Bhubaneswar: a Radiance appointment guide",
+    description: "Plan a ride from Salepur (Salipur) to Radiance Clinics in Nayapalli. Check your transfer and prepare questions about the assessment and follow-up.",
+    travel: "The road listings use both Salepur and Salipur. If you travel through the Cuttack side, confirm whether you can stay on the same vehicle or need to change. Do not assume a nearby stop with a similar name is the one your driver means.",
+    planning: { title: "Make a follow-up plan you can actually keep", detail: "If transport is only available on certain days, mention it before agreeing to treatment. Ask which follow-up visits need an examination and which scheduling or aftercare questions can be discussed with the team by phone." },
+    returnPlan: "Before leaving home, save both the outbound and return pickup points. For a repeat appointment, bring the clinic's earlier instructions and call if your transport changes rather than missing a planned review.",
+    question: { title: "Is Salipur a different travel guide from Salepur?", answer: "This guide covers the Salepur or Salipur area in Cuttack district. Select your exact origin on the map; the treatment destination is always the Bhubaneswar clinic." },
+    source: cuttackRoads,
+  },
+  {
+    slug: "nayagarh",
+    town: "Nayagarh",
+    district: "Nayagarh",
+    title: "Nayagarh to Radiance Clinics by bus, rail or car",
+    description: "Compare travel from Nayagarh Town station or by road for a hair assessment in Nayapalli. Confirm the visit type before booking travel.",
+    travel: "Nayagarh district identifies both Nayagarh Town station and the road link towards Bhubaneswar. Check whether your selected train runs through or requires a change at Khurda Road. Compare that full journey with bus or car travel before choosing a slot.",
+    planning: { title: "Budget the return visits alongside treatment", detail: "For an outstation treatment estimate, ask which reviews are included and which may need another trip. Keep transport, time off and any overnight stay separate from the clinic estimate so you can compare realistic totals." },
+    returnPlan: "Do not book accommodation simply because it is your first visit. Ask what the assessment involves and, only if treatment is planned, whether the clinic recommends arranging a longer stay.",
+    question: { title: "Should I reserve a return seat or hotel before the first appointment?", answer: "First confirm that it is an assessment and ask when you are expected at the clinic. A possible procedure or overnight stay should be planned separately after the clinic confirms what is needed." },
+    source: { label: "Nayagarh district: road and rail access", href: "https://nayagarh.odisha.gov.in/en/tourism/how-to-reach" },
+  },
+  {
+    slug: "jagatsinghpur",
+    town: "Jagatsinghpur",
+    district: "Jagatsinghpur",
+    title: "Visiting Radiance Clinics from Jagatsinghpur town",
+    description: "Plan road travel from Jagatsinghpur to Nayapalli, Bhubaneswar. Check whether your service goes through Cuttack and confirm the clinic slot.",
+    travel: "Jagatsinghpur town has road links to both Cuttack and Bhubaneswar. If the schedule you choose only takes you to Cuttack, include the change and the ride across Bhubaneswar. Use Jagatsinghpur town, rather than the whole district, for the starting point.",
+    planning: { title: "Keep documents from earlier consultations together", detail: "When a treatment has not helped, note its name, when you started it and when you noticed a change. Bring previous prescriptions or reports. The aim of a fresh assessment is to clarify the cause and options, not to book a procedure before you arrive." },
+    returnPlan: "Check whether you can return directly to Jagatsinghpur or need another connection. Ask the clinic whether a review can be scheduled around your travel availability before confirming a treatment date.",
+    question: { title: "Is the same route right for everyone in Jagatsinghpur district?", answer: "No. If you are coming from outside Jagatsinghpur town, replace the map origin with your starting village or bus stop. The final destination is the same clinic in Nayapalli." },
+    source: { label: "Jagatsinghpur district: road connections", href: "https://jagatsinghpur.odisha.gov.in/en/tourism/tourist-places/jagatsinghpur" },
+  },
+];
+
+export const outstationGuideBySlug = new Map(outstationGuides.map((guide) => [guide.slug, guide]));
+
+export function outstationGuidePath(slug: string) {
+  return `/locations/${slug}`;
+}

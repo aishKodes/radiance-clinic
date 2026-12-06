@@ -25,12 +25,14 @@ import { whatsappHref } from "@/lib/contact-links";
 import { hairPageExperienceBySlug } from "@/data/hair-page-experience";
 import { octoberArticleSupplements } from "@/data/october-articles.generated";
 import { ArticleContent } from "@/components/ArticleContent";
+import { recurringSkinGuidePath } from "@/data/approved-patient-guidance";
 
 const earlyPlanningLinks: Record<string, { label: string; href: string }[]> = {
   "hair-transplant-bhubaneswar": [
     { label: "Compare hair transplant costs", href: "/knowledge/hair-transplant-cost-factors#written-estimate-checklist" },
     { label: "See original before-and-after comparisons", href: "/results#hair-transplant-results" },
     { label: "Prepare for a transplant consultation", href: "/knowledge/hair-transplant-consultation-checklist" },
+    { label: "Plan your visit from outside Bhubaneswar", href: "/locations#nearby-towns" },
   ],
   "hair-loss-clinic-bhubaneswar": [
     { label: "What happens at a hair loss assessment?", href: "/knowledge/hair-loss-causes-and-assessment" },
@@ -38,6 +40,9 @@ const earlyPlanningLinks: Record<string, { label: string; href: string }[]> = {
   ],
   "non-surgical-hair-replacement-bhubaneswar": [
     { label: "Compare a hair patch, wig and transplant", href: "/knowledge/hair-transplant-vs-hair-patch-vs-hair-wig" },
+  ],
+  "skin-clinic-bhubaneswar": [
+    { label: "When to get recurring dry, itchy skin checked", href: recurringSkinGuidePath },
   ],
 };
 

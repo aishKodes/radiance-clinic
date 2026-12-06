@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ApprovedPatientGuidance } from "@/components/ApprovedPatientGuidance";
 import { JsonLd } from "@/components/JsonLd";
 import { MedicalReview } from "@/components/MedicalReview";
 import { RelatedVideos } from "@/components/RelatedVideos";
 import { TrackedLink } from "@/components/TrackedLink";
 import { OpenBookingButton } from "@/components/OpenBookingButton";
+import { approvedPatientGuidance, recurringSkinGuidePath } from "@/data/approved-patient-guidance";
 import { videoWatchPageBySlug } from "@/data/video-watch-pages";
 import { concernCategories, doctorAnswers, getDoctorAnswer } from "@/data/concern-library";
 import { videosForPath } from "@/data/video-library";
@@ -37,6 +39,9 @@ export default async function DoctorAnswerPage({ params }: Props) {
   if (!answer) notFound();
   const category = concernCategories.find((item) => item.slug === answer.categorySlug);
   const path = `/doctor-answers/${slug}`;
+  const relatedGuide = slug === "damaged-skin-barrier-or-dry-skin"
+    ? { href: recurringSkinGuidePath, label: "When dry, itchy patches keep coming back" }
+    : answer.relatedGuide;
   const mappedVideo = answer.videoWatchSlug ? videoWatchPageBySlug.get(answer.videoWatchSlug)?.video : undefined;
   const videos = mappedVideo ? [mappedVideo] : videosForPath(path, 2);
   const breadcrumbs = [
@@ -60,7 +65,7 @@ export default async function DoctorAnswerPage({ params }: Props) {
           <MedicalReview
             authorName={answer.preparedBy}
             authorType={answer.authorType}
-            reviewedAt={answer.reviewedAt}
+            reviewedAt={approvedPatientGuidance[path] ? undefined : answer.reviewedAt}
             className="h-fit"
           />
         </div>
@@ -73,6 +78,7 @@ export default async function DoctorAnswerPage({ params }: Props) {
           <div className="mt-12 space-y-7 border-t border-[var(--ink)]/12 pt-10 text-lg leading-9 text-[var(--ink)]/68">
             {answer.explanation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
+          <ApprovedPatientGuidance path={path} />
           {answer.categorySlug.startsWith("hair-") ? <div className="mt-8"><OpenBookingButton source="cta">Book Hair &amp; Scalp Assessment</OpenBookingButton></div> : null}
           <div className="mt-12 rounded-[2rem] bg-[var(--ink)] p-7 text-white sm:p-9">
             <Stethoscope className="h-7 w-7 text-[var(--aqua)]" />
@@ -91,7 +97,7 @@ export default async function DoctorAnswerPage({ params }: Props) {
             <div className="mt-6 grid gap-3">
               <Link href={answer.relatedConcern} className="flex items-center justify-between border-t border-[var(--ink)]/12 py-4 text-sm font-extrabold text-[var(--ink)]">Related concern<ArrowUpRight className="h-4 w-4 text-[var(--aqua)]" /></Link>
               {answer.relatedTreatment ? <TrackedLink href={answer.relatedTreatment.href} eventName="treatment_clicked" eventParameters={{ destination_path: answer.relatedTreatment.href, source: "doctor_answer" }} className="flex items-center justify-between border-t border-[var(--ink)]/12 py-4 text-sm font-extrabold text-[var(--ink)]">{answer.relatedTreatment.label}<ArrowUpRight className="h-4 w-4 text-[var(--aqua)]" /></TrackedLink> : null}
-              {answer.relatedGuide ? <Link href={answer.relatedGuide.href} className="flex items-center justify-between border-t border-[var(--ink)]/12 py-4 text-sm font-extrabold text-[var(--ink)]">{answer.relatedGuide.label}<ArrowUpRight className="h-4 w-4 text-[var(--aqua)]" /></Link> : null}
+              {relatedGuide ? <Link href={relatedGuide.href} className="flex items-center justify-between border-t border-[var(--ink)]/12 py-4 text-sm font-extrabold text-[var(--ink)]">{relatedGuide.label}<ArrowUpRight className="h-4 w-4 text-[var(--aqua)]" /></Link> : null}
             </div>
           </div>
           <div>

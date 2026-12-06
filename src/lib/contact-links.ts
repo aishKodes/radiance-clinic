@@ -57,6 +57,7 @@ export function pageTypeFromPath(pathname = "/") {
   if (pathname.startsWith("/reviews")) return "reviews";
   if (pathname.startsWith("/videos")) return "videos";
   if (pathname.startsWith("/contact")) return "contact";
+  if (pathname.startsWith("/locations/")) return "outstation_guide";
   if (/^\/[^/]+$/.test(pathname)) return "local_service";
   return "site_page";
 }

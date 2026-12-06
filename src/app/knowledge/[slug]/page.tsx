@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleContent } from "@/components/ArticleContent";
+import { ApprovedPatientGuidance } from "@/components/ApprovedPatientGuidance";
 import { ArticleRelationships } from "@/components/ArticleRelationships";
 import { JsonLd } from "@/components/JsonLd";
 import { MedicalReview } from "@/components/MedicalReview";
@@ -97,7 +98,9 @@ export default async function ArticlePage({ params }: Props) {
     ...(article.relatedConditions || []),
   ].map((href) => ({
     href,
-    label: href.includes("prp-gfc")
+    label: href === "/skin-clinic-bhubaneswar"
+      ? "Skin clinic in Bhubaneswar"
+      : href.includes("prp-gfc")
       ? "PRP and GFC scalp therapy"
       : href.includes("hair-transplant") || href.includes("fue-hair")
         ? "Hair transplant planning"
@@ -222,6 +225,7 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           ) : null}
           <ArticleContent body={article.body} content={article.content} />
+          <ApprovedPatientGuidance path={path} />
           {slug === "hair-transplant-cost-factors" ? <HairEstimateChecklist /> : null}
           <ArticleRelationships article={article} />
           {article.references?.length ? (

@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { MedicalReview } from "@/components/MedicalReview";
 import { ArticleContent } from "@/components/ArticleContent";
 import { ArticleRelationships } from "@/components/ArticleRelationships";
+import { ApprovedPatientGuidance } from "@/components/ApprovedPatientGuidance";
+import { approvedPatientGuidance } from "@/data/approved-patient-guidance";
 import { octoberArticleSupplements } from "@/data/october-articles.generated";
 import { videoWatchPageBySlug } from "@/data/video-watch-pages";
 import { OpenBookingButton } from "@/components/OpenBookingButton";
@@ -81,7 +83,7 @@ export default async function ConcernDetailPage({ params }: Props) {
           <MedicalReview
             authorName={concern.preparedBy}
             authorType={concern.authorType}
-            reviewedAt={approvedSupplement ? undefined : concern.reviewedAt}
+            reviewedAt={approvedSupplement || approvedPatientGuidance[path] ? undefined : concern.reviewedAt}
             className="h-fit"
           />
         </div>
@@ -126,6 +128,7 @@ export default async function ConcernDetailPage({ params }: Props) {
           <ContentBlock eyebrow="Avoid" title="What not to do" items={concern.whatNotToDo} />
           <ContentBlock eyebrow="Care" title="Useful next steps" items={concern.preventionOrCare} />
         </div>
+        {approvedPatientGuidance[path] ? <div className="mx-auto max-w-3xl"><ApprovedPatientGuidance path={path} /></div> : null}
       </section>
 
       <section className="bg-[var(--ivory)] px-5 py-20 sm:px-8 lg:py-24">

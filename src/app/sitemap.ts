@@ -13,7 +13,9 @@ import {
   localLandingRoutes,
 } from "@/lib/seo-routes";
 import { approvedConcerns, doctorAnswers } from "@/data/concern-library";
+import { approvedPatientGuidance, patientGuidanceReleaseDate } from "@/data/approved-patient-guidance";
 import { indexableLocationPages } from "@/data/location-pages";
+import { outstationGuidePath, outstationGuides } from "@/data/outstation-guides";
 import { indexableResultCases } from "@/data/result-cases";
 import { hairVideoWatchPages } from "@/data/video-watch-pages";
 import { absoluteUrl } from "@/lib/seo-config";
@@ -21,7 +23,10 @@ import { isIndexableRoute, normalizeRoutePath } from "@/lib/indexability";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [...coreIndexableRoutes, ...categoryHubRoutes, ...concernHubRoutes, ...localLandingRoutes];
-  const locationRoutes = indexableLocationPages.map((page) => `/${page.slug}`);
+  const locationRoutes = [
+    ...indexableLocationPages.map((page) => `/${page.slug}`),
+    ...outstationGuides.map((guide) => outstationGuidePath(guide.slug)),
+  ];
   const resultRoutes = indexableResultCases.map((item) => `/results/${item.category}/${item.slug}`);
   const concernRoutes = approvedConcerns.map((item) => `/concerns/${item.categorySlug}/${item.slug}`);
   const answerRoutes = doctorAnswers
@@ -83,6 +88,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...seoIndex.reviews,
   ]) {
     if (item.updatedAt) updatedAtByRoute.set(normalizeRoutePath(item.url), item.updatedAt);
+  }
+  for (const path of Object.keys(approvedPatientGuidance)) {
+    updatedAtByRoute.set(path, patientGuidanceReleaseDate);
   }
 
   return routes.map((route) => ({
