@@ -12,3 +12,58 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run seo:regression
+
+  production:
+    name: Radiance production
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'aishKodes/radiance-clinic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    concurrency:
+      group: radiance-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Install Vercel CLI outside the project
+        run: npm install --prefix "$RUNNER_TEMP/deploy-cli" --no-audit --no-fund vercel@69.2.0
+      - name: Check that this commit is still the tip of main
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [[ "$current" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping a superseded commit."
+          fi
+      - name: Check deployment credentials
+        id: credentials
+        if: steps.head.outputs.current == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.RADIANCE_VERCEL_TOKEN }}
+        run: |
+          "$RUNNER_TEMP/deploy-cli/node_modules/.bin/vercel" --version
+          if [[ -z "$VERCEL_TOKEN" ]]; then
+            echo "::warning::Deployment skipped. RADIANCE_VERCEL_TOKEN is missing."
+            echo "Production unchanged. Configure the project token and rerun this job." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy to the existing clinic project
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.RADIANCE_VERCEL_TOKEN }}
+        run: |
+          "$RUNNER_TEMP/deploy-cli/node_modules/.bin/vercel" deploy --prod --yes --scope radiance18 --project prj_tGDCnk6BsrI6UNbJo5roWMCFhbE2
+      - name: Check the live homepage
+        if: steps.credentials.outputs.ready == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null https://www.radianceclinics.com/
