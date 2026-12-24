@@ -161,7 +161,7 @@ export function HairEvidence({
               {satyarthPrakash.name}
             </h3>
             <p className="mt-2 text-sm leading-6 text-[var(--ink)]/62">
-              {satyarthPrakash.experience} of doctor-led clinical experience.
+              {satyarthPrakash.experience} years of clinical experience.
             </p>
           </Link>
 
