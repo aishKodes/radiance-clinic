@@ -16,8 +16,10 @@ import type { DoctorProfile } from "@/types/cms";
 
 export function DoctorAuthority({
   doctor = seedDoctorProfile,
+  onProfile = false,
 }: {
   doctor?: DoctorProfile;
+  onProfile?: boolean;
 }) {
   const doctorImage =
     doctor.image ||
@@ -72,8 +74,8 @@ export function DoctorAuthority({
             {doctor.shortBio}
           </p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <PremiumButton href="/about" variant="ivory">
-              Doctor profile
+            <PremiumButton href={onProfile ? "/locations#plan-visit" : "/about"} variant="ivory">
+              {onProfile ? "Plan your visit" : "Doctor profile"}
             </PremiumButton>
             <OpenBookingButton
               source="homepage_booking"

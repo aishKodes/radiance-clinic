@@ -1,3 +1,4 @@
+import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -78,6 +79,7 @@ export default async function ConcernDetailPage({ params }: Props) {
             <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.28em] text-[var(--aqua)]">{category.label}</p>
             <h1 className="max-w-5xl break-words font-serif text-4xl leading-tight text-[var(--ink)] sm:text-6xl lg:text-7xl">{concern.title}</h1>
             <p className="mt-8 max-w-3xl text-xl leading-9 text-[var(--ink)]/68">{concern.summary}</p>
+            <ConsultationLinks path={path} />
             <OpenBookingButton source="cta" className="mt-9">Book an assessment</OpenBookingButton>
           </div>
           <MedicalReview

@@ -1,3 +1,4 @@
+import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ import {
 import { videoWatchPageBySlug } from "@/data/video-watch-pages";
 import { medicalEducationDisclaimer } from "@/data/doctor";
 import { whatsappHref } from "@/lib/contact-links";
-import { normalizedTel } from "@/lib/seo-config";
+import { legacyRedirects, normalizedTel } from "@/lib/seo-config";
 import { pageMetadata } from "@/lib/metadata";
 import { relationshipsFor } from "@/data/search-taxonomy";
 import { videosForPath } from "@/data/video-library";
@@ -96,7 +97,8 @@ export default async function ArticlePage({ params }: Props) {
   const explicitRelatedLinks = [
     ...(article.relatedTreatments || []),
     ...(article.relatedConditions || []),
-  ].map((href) => ({
+  ].map(href => legacyRedirects.find(row => row.source === href)?.destination ?? href)
+    .map((href) => ({
     href,
     label: href === "/skin-clinic-bhubaneswar"
       ? "Skin clinic in Bhubaneswar"
@@ -228,6 +230,7 @@ export default async function ArticlePage({ params }: Props) {
           <ApprovedPatientGuidance path={path} />
           {slug === "hair-transplant-cost-factors" ? <HairEstimateChecklist /> : null}
           <ArticleRelationships article={article} />
+          <ConsultationLinks path={path} />
           {article.references?.length ? (
             <section className="mt-14 border-t border-[#151515]/12 pt-9" aria-labelledby="article-references">
               <h2 id="article-references" className="font-serif text-4xl leading-none text-[#151515]">

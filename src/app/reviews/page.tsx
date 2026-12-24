@@ -137,7 +137,7 @@ export default async function ReviewsPage() {
             <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.28em] text-[var(--aqua)]">
               Patient reviews
             </p>
-            <h1 className="font-serif text-[clamp(3.35rem,7vw,6.75rem)] leading-[0.9] tracking-normal text-[var(--ink)]">
+            <h1 className="font-serif text-[clamp(2rem,9vw,5rem)] leading-[1.05] tracking-normal text-[var(--ink)]">
               Radiance Clinics reviews in Bhubaneswar.
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-[var(--ink)]/68 sm:text-lg">

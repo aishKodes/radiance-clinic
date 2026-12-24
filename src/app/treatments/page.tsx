@@ -1,3 +1,4 @@
+import { localSeoPageBySlug } from "@/data/local-seo-pages";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumButton } from "@/components/PremiumButton";
@@ -65,10 +66,17 @@ export default async function TreatmentsPage() {
       <section className="bg-[#F7F1E8] px-5 py-12 sm:px-8 lg:py-16">
         <nav aria-label="Treatment categories" className="mx-auto grid max-w-7xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {treatmentHubs.map((hub) => (
-            <a key={hub.slug} href={`/treatments/${hub.slug}`} className="border-t border-[#151515]/15 py-5 transition hover:border-[#B78A4A]">
+            <div key={hub.slug} className="border-t border-[#151515]/15 py-5">
+              <a href={`/treatments/${hub.slug}`} className="block hover:underline">
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#1E6F86]">{hub.eyebrow}</span>
               <span className="mt-3 block text-lg font-extrabold text-[#151515]">{hub.label}</span>
-            </a>
+              </a>
+              <ul className="mt-3 text-sm font-bold leading-6 text-[var(--aqua)]">
+                {hub.commercialPaths.map(href => (
+                  <li key={href}><a className="inline-block py-2 underline-offset-4 hover:underline" href={href}>{localSeoPageBySlug.get(href.slice(1))?.serviceName}</a></li>
+                ))}
+              </ul>
+            </div>
           ))}
         </nav>
       </section>

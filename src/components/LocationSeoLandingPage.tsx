@@ -6,9 +6,10 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { PremiumButton } from "@/components/PremiumButton";
 import { RelatedContent } from "@/components/RelatedContent";
 import type { LocationSeoPage } from "@/data/location-pages";
-import { clinicIdentity, directionsUrl } from "@/lib/seo-config";
+import { clinicIdentity } from "@/lib/seo-config";
 
 export function LocationSeoLandingPage({ page }: { page: LocationSeoPage }) {
+  const route = new URLSearchParams({ api: "1", origin: `${page.city}, Odisha, India`, destination: clinicIdentity.address });
   return <>
     <section className="bg-[var(--mist)] px-5 pb-20 pt-40 sm:px-8 lg:pb-28 lg:pt-48">
       <div className="mx-auto max-w-7xl">
@@ -16,7 +17,8 @@ export function LocationSeoLandingPage({ page }: { page: LocationSeoPage }) {
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--aqua)]">Outstation patient information</p>
         <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-[0.94] text-[var(--ink)] sm:text-6xl lg:text-7xl">{page.title}</h1>
         <p className="mt-7 max-w-3xl text-lg leading-8 text-[var(--ink)]/68">Treatment takes place at the verified Radiance Clinics location in Nayapalli, Bhubaneswar. This page does not represent a branch in {page.city}.</p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row"><OpenBookingButton source="cta">Book consultation</OpenBookingButton><PremiumButton href={directionsUrl(clinicIdentity.address)} variant="outline">Get directions</PremiumButton></div>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row"><OpenBookingButton source="cta">Check availability</OpenBookingButton><PremiumButton href={`https://www.google.com/maps/dir/?${route}`} variant="outline">Route from {page.city}</PremiumButton></div>
+        <Link href="/locations#plan-visit" className="mt-5 inline-flex min-h-11 items-center font-bold text-[var(--aqua)] underline underline-offset-4">Check fees and plan your return journey</Link>
       </div>
     </section>
     <section className="bg-[var(--ivory)] px-5 py-16 sm:px-8 lg:py-24">

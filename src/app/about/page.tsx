@@ -100,7 +100,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <DoctorAuthority doctor={doctor} />
+      <DoctorAuthority doctor={doctor} onProfile />
 
       <MediaCoverageStrip className="bg-[#FBF7EF]" />
 

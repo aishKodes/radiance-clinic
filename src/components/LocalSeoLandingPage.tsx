@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
+import { BotoxVisitGuide } from "@/components/BotoxVisitGuide";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HairEvidence } from "@/components/HairEvidence";
@@ -20,7 +21,7 @@ import type { LocalSeoPage } from "@/data/local-seo-pages";
 import type { ClinicSettings } from "@/types/cms";
 import { relationshipsFor } from "@/data/search-taxonomy";
 import { ConversionLink } from "@/components/ConversionLink";
-import { normalizedTel } from "@/lib/seo-config";
+import { clinicGoogleMapsUrl, normalizedTel } from "@/lib/seo-config";
 import { whatsappHref } from "@/lib/contact-links";
 import { hairPageExperienceBySlug } from "@/data/hair-page-experience";
 import { octoberArticleSupplements } from "@/data/october-articles.generated";
@@ -28,6 +29,10 @@ import { ArticleContent } from "@/components/ArticleContent";
 import { recurringSkinGuidePath } from "@/data/approved-patient-guidance";
 
 const earlyPlanningLinks: Record<string, { label: string; href: string }[]> = {
+  "botox-treatment-bhubaneswar": [
+    { label: "What to ask about injectable safety", href: "/doctor-answers/are-injectable-aesthetic-treatments-safe" },
+    { label: "How long can non-surgical results last?", href: "/doctor-answers/how-long-nonsurgical-aesthetic-results-last" },
+  ],
   "hair-transplant-bhubaneswar": [
     { label: "Compare hair transplant costs", href: "/knowledge/hair-transplant-cost-factors#written-estimate-checklist" },
     { label: "See original before-and-after comparisons", href: "/results#hair-transplant-results" },
@@ -53,6 +58,7 @@ export function LocalSeoLandingPage({
   page: LocalSeoPage;
   clinic: ClinicSettings;
 }) {
+  const botox = page.slug === "botox-treatment-bhubaneswar";
   const hairExperience = hairPageExperienceBySlug[page.slug];
   const planningLinks = earlyPlanningLinks[page.slug];
   const doctorContribution = octoberArticleSupplements[page.slug];
@@ -116,14 +122,15 @@ export function LocalSeoLandingPage({
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/78 sm:text-lg">
             {page.heroDescription}
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <OpenBookingButton
               source="cta"
+              topic={hairExperience?.leadTopic || page.serviceName}
               className="bg-white bg-none text-[var(--ink)] hover:bg-white"
             >
               {hairExperience
                 ? "Book Hair & Scalp Assessment"
-                : "Book Appointment"}
+                : "Check availability"}
             </OpenBookingButton>
             <ConversionLink
               href={whatsappHref(
@@ -138,11 +145,17 @@ export function LocalSeoLandingPage({
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/28 bg-white/10 px-6 py-3 text-sm font-extrabold uppercase tracking-[0.1em] text-white transition hover:bg-white/18"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp
+              WhatsApp for fees
             </ConversionLink>
           </div>
+          <nav aria-label="Plan your consultation" className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold text-white underline underline-offset-4">
+            {botox && <a className="inline-flex min-h-11 items-center" href="#botox-cost">Cost factors</a>}
+            {botox && <a className="inline-flex min-h-11 items-center" href="#botox-safety">Results &amp; safety</a>}
+            <Link className="inline-flex min-h-11 items-center" href="/locations#plan-visit">Travelling to Bhubaneswar?</Link>
+          </nav>
         </div>
       </section>
+      {botox && <BotoxVisitGuide />}
 
       <section className="bg-[var(--ivory)] px-5 py-12 sm:px-8 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
@@ -186,6 +199,12 @@ export function LocalSeoLandingPage({
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--aqua)]" />
               {clinic.address}
             </p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[var(--aqua)] underline underline-offset-4">
+              <a href={clinicGoogleMapsUrl} target="_blank" rel="noreferrer">View clinic on Maps</a>
+              <ConversionLink eventName="call_click" href={`tel:${normalizedTel(clinic.phone)}`} topic={hairExperience?.leadTopic || page.serviceName}>
+                Call {clinic.phone}
+              </ConversionLink>
+            </div>
           </aside>
           <MedicalReview
             authorName="Radiance Editorial Team"
@@ -256,7 +275,7 @@ export function LocalSeoLandingPage({
         </div>
       </section>
 
-      {hairExperience ? <HairIntakeWidget /> : null}
+      {hairExperience ? <HairIntakeWidget currentPath={`/${page.slug}`} /> : null}
       {page.slug === "hair-transplant-bhubaneswar" ? <HairPlanningLibrary decisions /> : null}
 
       {hairExperience ? <HairEvidence experience={hairExperience} /> : null}
@@ -445,11 +464,12 @@ export function LocalSeoLandingPage({
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <OpenBookingButton
               source="cta"
+              topic={hairExperience?.leadTopic || page.serviceName}
               className="bg-white bg-none text-[var(--ink)] hover:bg-white"
             >
               {hairExperience
                 ? "Book Hair & Scalp Assessment"
-                : "Book Appointment"}
+                : "Check availability"}
             </OpenBookingButton>
             <ConversionLink
               href={`tel:${normalizedTel(clinic.phone)}`}

@@ -82,9 +82,17 @@ export function LuxuryHero({
           <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--ink)]/72 sm:text-lg">
             {homepage.heroSubtitle}
           </p>
-          <Link href="/hair-transplant-bhubaneswar" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--aqua)] underline underline-offset-4">
-            Hair transplant consultation in Bhubaneswar <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Link>
+          <nav aria-label="Popular consultations" className="mt-4 flex flex-wrap gap-x-5 text-sm font-bold text-[var(--aqua)]">
+            {[
+              ["/hair-loss-clinic-bhubaneswar", "Hair fall & thinning"],
+              ["/hair-transplant-bhubaneswar", "Hair transplant"],
+              ["/botox-treatment-bhubaneswar", "Botox"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
+                {label}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
           <div className="mt-6 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap lg:grid lg:grid-cols-2 xl:flex">
             <OpenBookingButton
               source="homepage_booking"

@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumButton } from "@/components/PremiumButton";
 import { RelatedContent } from "@/components/RelatedContent";
-import { StickyConsultationCard } from "@/components/StickyConsultationCard";
+import { OdishaVisitPlanner } from "@/components/OdishaVisitPlanner";
 import { indexableLocationPages } from "@/data/location-pages";
 import { guideDistricts, outstationGuidePath, outstationGuides } from "@/data/outstation-guides";
 import { clinicIdentity, directionsUrl } from "@/lib/seo-config";
@@ -15,9 +15,19 @@ import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "Visit Radiance Clinics from Across Odisha | Bhubaneswar",
   description:
-    "Plan a visit to the verified Radiance Clinics location in Nayapalli, Bhubaneswar, including contact, directions and outstation appointment guidance.",
+    "Travelling for hair, skin or Botox consultations in Nayapalli? Map your trip to Bhubaneswar and check fees and appointment times before leaving home.",
   path: "/locations",
 });
+
+// Starting points for directions only. Radiance has a single clinic in Nayapalli.
+const startingTowns = Array.from(new Set([
+  ...outstationGuides.map(guide => guide.town),
+  ...indexableLocationPages.map(page => page.city),
+  "Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Bhawanipatna", "Boudh",
+  "Deogarh", "Dhenkanal", "Jajpur", "Jeypore", "Jharsuguda", "Kendrapara", "Kendujhar",
+  "Koraput", "Malkangiri", "Nabarangpur", "Nuapada", "Paralakhemundi", "Phulbani",
+  "Rayagada", "Subarnapur", "Sundargarh", "Talcher",
+])).sort();
 
 export default function LocationsPage() {
   const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }];
@@ -29,18 +39,33 @@ export default function LocationsPage() {
       itemPaths: [...outstationGuides.map(({ slug }) => outstationGuidePath(slug)), ...indexableLocationPages.map(({ slug }) => `/${slug}`)],
     })} />
     <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-    <section className="bg-[var(--mist)] px-5 pb-20 pt-36 sm:px-8 lg:pb-28 lg:pt-44">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.36fr]">
+    <section className="bg-[var(--mist)] px-5 pb-10 pt-28 sm:px-8 lg:pb-14 lg:pt-40">
+      <div className="mx-auto grid max-w-7xl gap-7 lg:grid-cols-[1fr_0.48fr] lg:items-center">
         <div>
           <Breadcrumbs items={breadcrumbs} />
           <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--aqua)]">Clinic location</p>
-          <h1 className="max-w-5xl font-serif text-5xl leading-[0.94] text-[var(--ink)] sm:text-6xl lg:text-7xl">Visiting Radiance Clinics from across Odisha</h1>
+          <h1 className="max-w-5xl font-serif text-4xl leading-[1.05] text-[var(--ink)] sm:text-6xl lg:text-7xl">Visiting Radiance Clinics from across Odisha</h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-[var(--ink)]/68">All Radiance consultations take place at our clinic in Nayapalli, Bhubaneswar. Choose where you are travelling from to plan your transport and check what to confirm before leaving home.</p>
+          <a href="#plan-visit" className="mr-6 mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-[var(--aqua)] underline underline-offset-4">Check fees and times</a>
           <a href="#nearby-towns" className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-[var(--aqua)] underline underline-offset-4">Find a route from your town <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>
         </div>
-        <StickyConsultationCard />
+        <nav aria-label="Choose a consultation" className="border-t border-black/15">
+          {[
+            ["/hair-loss-clinic-bhubaneswar", "Hair fall & scalp assessment"],
+            ["/hair-transplant-bhubaneswar", "Hair transplant planning"],
+            ["/acne-scar-treatment-bhubaneswar", "Acne scar assessment"],
+            ["/botox-treatment-bhubaneswar", "Botox cost & consultation"],
+            ["/dermal-fillers-bhubaneswar", "Dermal fillers"],
+            ["/treatments", "All treatments"],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="flex min-h-12 items-center justify-between gap-3 border-b border-black/15 py-2 text-sm font-bold text-[var(--ink)]">
+              {label}<ArrowUpRight size={17} className="text-[var(--aqua)]" aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
+    <OdishaVisitPlanner towns={startingTowns} address={clinicIdentity.address} phone={clinicIdentity.primaryPhoneTel} whatsapp={clinicIdentity.whatsapp} />
     <section className="bg-[var(--ivory)] px-5 py-16 sm:px-8 sm:py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
         <div>

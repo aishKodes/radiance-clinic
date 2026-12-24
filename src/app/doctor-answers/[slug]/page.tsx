@@ -1,3 +1,4 @@
+import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,11 +57,11 @@ export default async function DoctorAnswerPage({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       {videos.map((video) => <JsonLd key={video.videoId} data={videoObjectJsonLd(video)} />)}
       <section className="bg-[var(--ivory)] px-5 pb-20 pt-36 sm:px-8 lg:pb-28 lg:pt-44">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.36fr]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.36fr)] lg:gap-12">
           <div>
             <Breadcrumbs items={breadcrumbs} />
             <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.28em] text-[var(--aqua)]">{category?.label || "Patient question"}</p>
-            <h1 className="max-w-5xl font-serif text-[clamp(3.7rem,8vw,7.5rem)] leading-[0.9] text-[var(--ink)]">{answer.question}</h1>
+            <h1 className="max-w-5xl font-serif text-[clamp(2rem,9vw,3.6rem)] leading-[1.08] lg:text-[clamp(3.6rem,5vw,5rem)] text-[var(--ink)]">{answer.question}</h1>
           </div>
           <MedicalReview
             authorName={answer.preparedBy}
@@ -74,10 +75,11 @@ export default async function DoctorAnswerPage({ params }: Props) {
       <article className="bg-[var(--mist)] px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto max-w-4xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[var(--bronze)]">Concise answer</p>
-          <p className="mt-5 font-serif text-4xl leading-tight text-[var(--ink)] sm:text-5xl">{answer.conciseAnswer}</p>
+          <p className="mt-5 font-serif text-2xl leading-snug text-[var(--ink)] sm:text-4xl">{answer.conciseAnswer}</p>
           <div className="mt-12 space-y-7 border-t border-[var(--ink)]/12 pt-10 text-lg leading-9 text-[var(--ink)]/68">
             {answer.explanation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
+          <ConsultationLinks path={path} />
           <ApprovedPatientGuidance path={path} />
           {answer.categorySlug.startsWith("hair-") ? <div className="mt-8"><OpenBookingButton source="cta">Book Hair &amp; Scalp Assessment</OpenBookingButton></div> : null}
           <div className="mt-12 rounded-[2rem] bg-[var(--ink)] p-7 text-white sm:p-9">

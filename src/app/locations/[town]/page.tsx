@@ -76,6 +76,9 @@ export default async function OutstationGuidePage({ params }: Props) {
             <PremiumButton href={whatsappHref(clinicIdentity.whatsapp, path, `${enquiryTopic} in Bhubaneswar (travelling from ${guide.town})`)} icon={MessageCircle} variant="outline" eventName="hair_whatsapp_click" topic={enquiryTopic}>WhatsApp the clinic</PremiumButton>
             <PremiumButton href={`tel:${clinicIdentity.primaryPhoneTel}`} icon={Phone} variant="outline" eventName="hair_call_click" topic={enquiryTopic}>Call {clinicIdentity.primaryPhone}</PremiumButton>
           </div>
+          <p className="mt-4 text-sm leading-6">
+            Visiting for another reason? <Link href="/locations#plan-visit" className="font-bold text-[var(--aqua)] underline underline-offset-4">Plan a skin, laser or aesthetic consultation</Link>.
+          </p>
         </div>
       </section>
 

@@ -97,6 +97,8 @@ function imageIdentityKeys(image?: CmsImage) {
 }
 
 const priorityLocalCarePages = [
+  { href: "/dermal-fillers-bhubaneswar", label: "Dermal fillers" },
+  { href: "/locations#plan-visit", label: "Plan a visit from across Odisha" },
   { href: "/hair-transplant-bhubaneswar", label: "Hair transplant in Bhubaneswar" },
   { href: "/hair-loss-clinic-bhubaneswar", label: "Hair loss clinic in Bhubaneswar" },
   { href: "/skin-clinic-bhubaneswar", label: "Skin clinic in Bhubaneswar" },
@@ -249,7 +251,7 @@ export default async function Home() {
               id="hair-care-priority-title"
               className="mt-3 font-serif text-3xl leading-tight text-[var(--ink)]"
             >
-              Start with the right hair pathway.
+              What would you like help with?
             </h2>
           </div>
           <nav

@@ -1,3 +1,4 @@
+import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -201,7 +202,7 @@ export default async function TreatmentCategoryPage({ params }: Props) {
           title: hub.title,
           description: hub.metaDescription,
           path,
-          itemPaths: hub.treatmentPaths,
+          itemPaths: [...new Set([...hub.treatmentPaths, ...hub.commercialPaths])],
         })}
       />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
@@ -221,10 +222,9 @@ export default async function TreatmentCategoryPage({ params }: Props) {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <PremiumButton href="/contact">Book consultation</PremiumButton>
-              <PremiumButton href={hub.commercialPaths[0]} variant="outline">
-                Local treatment information
-              </PremiumButton>
+              <PremiumButton href="/locations#plan-visit" variant="outline">Plan your visit</PremiumButton>
             </div>
+            <ConsultationLinks path={path} services={hub.commercialPaths} />
           </div>
           <StickyConsultationCard />
         </div>

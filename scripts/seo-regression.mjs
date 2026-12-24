@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { load } from "cheerio";
+import { verifyClinicPaths } from "./verify-clinic-paths.mjs";
 import { verifyOutstationRelease } from "./verify-outstation-release.mjs";
 
 const origin = "https://www.radianceclinics.com";
@@ -251,6 +252,8 @@ async function main() {
       `SEO regression passed: ${baseline.pages.length} protected routes, verification token, sitemap, discovery links and legacy recovery redirects.`,
     );
     await verifyOutstationRelease(base);
+    await verifyClinicPaths(base);
+    console.log("Clinic service links, fee enquiries and Odisha planner passed.");
   } finally {
     if (server && server.exitCode === null && server.signalCode === null) {
       const exited = new Promise((resolve) => server.once("exit", resolve));

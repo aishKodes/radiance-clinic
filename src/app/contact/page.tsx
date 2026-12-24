@@ -169,7 +169,7 @@ export default async function ContactPage() {
       </section>
 
       <section className="bg-[#FBF7EF] px-5 pb-20 sm:px-8 lg:pb-28">
-        <p className="mx-auto mb-5 max-w-7xl text-sm leading-6 text-[#151515]/72">Coming from outside Bhubaneswar? <Link href="/locations#nearby-towns" className="font-bold text-[var(--aqua)] underline underline-offset-4">Find directions and visit guidance for your town</Link>.</p>
+        <p className="mx-auto mb-5 max-w-7xl text-sm leading-6 text-[#151515]/72">Coming from outside Bhubaneswar? <Link href="/locations#plan-visit" className="font-bold text-[var(--aqua)] underline underline-offset-4">Plan your appointment and return journey</Link> or <Link href="/locations#nearby-towns" className="font-bold text-[var(--aqua)] underline underline-offset-4">find directions and visit guidance for your town</Link>.</p>
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] border border-[#151515]/10 bg-white">
           <iframe
             title="Map showing Radiance Clinics in Nayapalli, Bhubaneswar"
@@ -191,7 +191,7 @@ export default async function ContactPage() {
           </h2>
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-[#FBF7EF]/68">
             Hair, skin, laser and aesthetic decisions deserve time, privacy and
-            medical judgement.
+            medical judgement. <Link href="/privacy-policy" className="underline underline-offset-4">Read our privacy policy</Link>.
           </p>
           <PremiumButton
             href={whatsappHref(clinic.whatsapp, "/contact")}

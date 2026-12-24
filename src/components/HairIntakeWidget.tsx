@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { OpenBookingButton } from "@/components/OpenBookingButton";
 
 const hairConcernRoutes = [
-  { label: "Hair fall", href: "/hair-loss-clinic-bhubaneswar" },
-  { label: "Thinning", href: "/hair-loss-clinic-bhubaneswar" },
+  { label: "Hair fall", href: "/concerns/hair-loss-scalp/hair-loss" },
+  { label: "Thinning", href: "/concerns/hair-loss-scalp/hair-thinning" },
   { label: "Receding hairline", href: "/hairline-correction-bhubaneswar" },
   { label: "Crown baldness", href: "/crown-hair-transplant-bhubaneswar" },
   { label: "Patchy loss", href: "/alopecia-areata-treatment-bhubaneswar" },
@@ -18,7 +18,7 @@ const hairConcernRoutes = [
   },
 ] as const;
 
-export function HairIntakeWidget() {
+export function HairIntakeWidget({ currentPath }: { currentPath: string }) {
   return (
     <section
       aria-labelledby="hair-intake-title"
@@ -49,7 +49,7 @@ export function HairIntakeWidget() {
           </div>
 
           <nav aria-label="Hair concern pathways" className="grid gap-3 sm:grid-cols-2">
-            {hairConcernRoutes.map((item) => (
+            {hairConcernRoutes.filter(item => item.href !== currentPath).map((item) => (
               <Link
                 key={item.label}
                 href={item.href}

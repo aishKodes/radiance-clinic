@@ -38,13 +38,13 @@ export default function DoctorAnswersPage() {
       <section className="bg-[var(--ivory)] px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow={`${doctorAnswers.length} doctor-reviewed answers`} title="Start with a specific question." description="Each page gives a contextual answer, explains when evaluation may help and links to related concerns and treatments." />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {doctorAnswers.map((answer) => {
               const category = concernCategories.find((item) => item.slug === answer.categorySlug);
               return (
                 <Link key={answer.slug} href={`/doctor-answers/${answer.slug}`} className="group flex min-h-80 flex-col rounded-[2rem] border border-[var(--ink)]/10 bg-white/64 p-7 shadow-[0_24px_80px_rgba(15,16,22,0.08)] transition hover:-translate-y-1 hover:border-[var(--aqua)]/35">
                   <div className="flex items-start justify-between gap-4"><span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--aqua)]">{category?.label}</span><ArrowUpRight className="h-5 w-5 text-[var(--bronze)]" /></div>
-                  <h2 className="mt-10 font-serif text-4xl leading-none text-[var(--ink)]">{answer.question}</h2>
+                  <h2 className="mt-7 font-serif text-2xl leading-tight sm:text-3xl text-[var(--ink)]">{answer.question}</h2>
                   <p className="mt-5 line-clamp-4 text-sm leading-7 text-[var(--ink)]/62">{answer.conciseAnswer}</p>
                   <p className="mt-auto flex items-center gap-2 pt-7 text-xs font-extrabold uppercase tracking-[0.13em] text-[var(--bronze)]"><ShieldCheck className="h-4 w-4" />Medically reviewed</p>
                 </Link>

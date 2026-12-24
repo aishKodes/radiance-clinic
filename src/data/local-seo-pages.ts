@@ -799,7 +799,7 @@ export const localSeoPages: LocalSeoPage[] = [
     eyebrow: "Diagnosis-led hair and scalp care",
     title: "Hair Loss Clinic in Bhubaneswar",
     heroDescription:
-      "Assessment for persistent shedding, progressive thinning, pattern hair loss and scalp concerns before medical, regenerative or surgical options are considered.",
+      "Has your part widened, your hairline changed or your shedding increased? Dr. Satyarth Prakash assesses your scalp and hair loss pattern at our Nayapalli clinic in Bhubaneswar.",
     image: `${mediaBase}/radiance-hair-fall-condition.webp`,
     imageAlt: "Hair loss and scalp assessment at Radiance Clinics Bhubaneswar",
     introductionTitle:
@@ -1037,11 +1037,11 @@ localSeoPages.push(
     serviceName: "Botox Treatment",
     metaTitle: "Botox Treatment in Bhubaneswar | Radiance Clinics",
     metaDescription:
-      "Botulinum toxin treatment in Bhubaneswar for selected expression lines and aesthetic concerns.",
-    eyebrow: "Conservative aesthetic planning",
+      "Considering Botox in Bhubaneswar? Check cost factors, compare Botox with fillers and plan a consultation with Dr. Satyarth Prakash in Nayapalli.",
+    eyebrow: "Facial aesthetics · Nayapalli",
     title: "Botox Treatment in Bhubaneswar",
     heroDescription:
-      "Doctor-led consultation for selected expression lines with treatment planned around facial anatomy, movement and natural-looking expression.",
+      "Considering Botox for forehead lines, frown lines or crow’s feet? Discuss what may change and what to expect with Dr. Satyarth Prakash in Nayapalli.",
     image: `${mediaBase}/radiance-botox-fillers-service.webp`,
     imageAlt: "Botox treatment consultation at Radiance Clinics Bhubaneswar",
     introductionTitle:
@@ -1105,6 +1105,14 @@ localSeoPages.push(
     ],
     faqs: [
       {
+        question: "Can I book just a consultation and decide later?",
+        answer: "Ask reception for a consultation slot and the fee before you travel. You can discuss options and take time to decide. A consultation booking does not guarantee treatment on the same day.",
+      },
+      {
+        question: "What should I ask before travelling back home?",
+        answer: "Ask for written aftercare instructions, a contact number for concerns and the timing of any in-person review. Check these details before committing to a return journey.",
+      },
+      {
         question: "Will Botox freeze my face?",
         answer:
           "Conservative treatment aims to soften selected movement while retaining natural expression. The appropriate plan depends on anatomy and individual goals.",
@@ -1128,7 +1136,7 @@ localSeoPages.push(
     serviceName: "Dermal Fillers",
     metaTitle: "Dermal Fillers in Bhubaneswar | Radiance Clinics",
     metaDescription:
-      "Dermal filler consultation in Bhubaneswar for selected volume loss, contour and facial-aesthetic concerns.",
+      "Considering dermal fillers in Bhubaneswar? Compare fillers with Botox, explore how facial volume is assessed and ask about fees at our Nayapalli clinic.",
     eyebrow: "Proportion-aware aesthetic care",
     title: "Dermal Fillers in Bhubaneswar",
     heroDescription:

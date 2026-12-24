@@ -1,3 +1,4 @@
+import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
@@ -131,6 +132,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
               </p>
             ) : null}
             <MedicalReview compact className="mt-8 max-w-3xl" />
+            <ConsultationLinks path={path} />
           </div>
           <StickyConsultationCard hair={isHair} />
         </div>

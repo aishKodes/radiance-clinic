@@ -1,3 +1,4 @@
+import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,8 +50,9 @@ export default async function ConcernCategoryPage({ params }: Props) {
           <div className="grid gap-10 lg:grid-cols-[1fr_0.38fr] lg:items-end">
             <div>
               <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.3em] text-[var(--aqua)]">Concern category</p>
-              <h1 className="font-serif text-[clamp(4rem,9vw,8rem)] leading-[0.88] text-[var(--ink)]">{category.label}</h1>
+              <h1 className="font-serif text-[clamp(2rem,9vw,5rem)] leading-[1.08] text-[var(--ink)]">{category.label}</h1>
               <p className="mt-7 max-w-3xl text-xl leading-9 text-[var(--ink)]/66">{category.shortDescription}</p>
+            <ConsultationLinks path={path} />
             </div>
             <div className="rounded-[2rem] border border-[var(--ink)]/10 bg-white/60 p-6">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--bronze)]">Explore by issue</p>
