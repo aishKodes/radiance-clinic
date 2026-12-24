@@ -39,6 +39,24 @@ const protectedPaths = [
   ),
 ];
 
+const recoveredServicePaths = new Set([
+  "/tattoo-removal",
+  "/laser-hair-removal",
+  "/skin-brightening-solutions",
+  "/treatment/bridal-dermatology/lip-pigmentation-2",
+  "/scars",
+  "/blog/the-questions-you-need-to-ask-the-skin-specialist-in-bhubaneswar",
+  "/blog/do-not-give-up-on-skin-issues-unless-having-treatment-at-radiance-clinics-in-bhubaneswar",
+  "/conditions/hairfall/hairfall-in-women",
+  "/post/are-acne-scars-permanent-the-answer-may-surprise-you",
+  "/post/how-prp-treatment-helps-in-hair-fall-control-and-regrowth-naturally",
+  "/post/the-skin-brightening-treatment-possible-to-have-at-radiance-skin-and-hair-clinics",
+  "/post/when-you-need-to-be-at-the-best-skin-clinic",
+  "/post/when-should-you-visit-a-skin-clinic-signs-and-symptoms-to-watch",
+  "/post/radiance-skin-clinics-your-solution-for-skin-issues",
+  "/post/aging-gracefully-with-botox-how-it-can-enhance-your-natural-beauty",
+]);
+
 const recoveredHairPaths = new Set([
   "/conditions/hairfall",
   "/hair",
@@ -221,11 +239,13 @@ async function main() {
         "utf8",
       ),
     );
-    for (const path of recoveredHairPaths) {
+    for (const path of [...recoveredHairPaths, ...recoveredServicePaths]) {
       if (!redirects.some((row) => row.source === path)) failures.push(`${path}: recovery redirect removed`);
     }
     for (const { source, destination } of redirects.filter((row) =>
-      recoveredHairPaths.has(row.source) || /^\/hair-(patch|wig)(\/|$)|^\/hair-transplant-in-(rourkela|cuttack|puri|berhampur|sambalpur|baripada)/.test(
+      recoveredHairPaths.has(row.source) ||
+      recoveredServicePaths.has(row.source) ||
+      /^\/hair-(patch|wig)(\/|$)|^\/hair-transplant-in-(rourkela|cuttack|puri|berhampur|sambalpur|baripada)/.test(
         row.source,
       ),
     )) {
