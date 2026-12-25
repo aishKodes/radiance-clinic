@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumButton } from "@/components/PremiumButton";
 import { SectionHeader } from "@/components/SectionHeader";
-import { StickyConsultationCard } from "@/components/StickyConsultationCard";
+import { ClinicDirectory } from "@/components/ClinicDirectory";
+import { clinicServices } from "@/data/clinic-services";
 import { TreatmentCard } from "@/components/TreatmentCard";
 import { getTreatments } from "@/data/site";
 import { treatmentHubs } from "@/data/search-taxonomy";
@@ -13,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Hair, Skin, Laser & Aesthetic Treatments | Radiance Clinics",
   description:
-    "Explore doctor-led hair restoration, skin, laser and aesthetic treatments at Radiance Clinics, Bhubaneswar.",
+    "Browse hair loss treatment, skin laser care, facial rejuvenation, aesthetic gynaecology and permanent makeup at Radiance Clinics in Bhubaneswar.",
   path: "/treatments",
 });
 
@@ -38,17 +39,17 @@ export default async function TreatmentsPage() {
           path: "/treatments",
         })}
       />
-      <section className="bg-[#F7F1E8] px-5 pb-20 pt-36 sm:px-8 lg:pb-28 lg:pt-44">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.36fr]">
+      <section className="bg-[#F7F1E8] px-5 pb-10 pt-32 sm:px-8 lg:pb-14 lg:pt-40">
+        <div className="mx-auto max-w-7xl">
           <div>
             <SectionHeader
               level="h1"
               eyebrow="Treatment options"
-              title="Treatments planned around your concern."
-              description="Explore doctor-led care across hair restoration, skin, laser and aesthetic dermatology. Every treatment pathway begins with an assessment of suitability."
+              title="Treatments at Radiance Clinics"
+              description="Choose a category to see the services at our Bhubaneswar clinic. Follow a treatment link to learn more or ask reception about a consultation."
             />
             <div className="mt-10 flex flex-wrap gap-3">
-              {clusters.map(([slug, label]) => (
+              {clinicServices.map(({id: slug, title: label}) => (
                 <a
                   key={slug}
                   href={`#${slug}`}
@@ -59,11 +60,13 @@ export default async function TreatmentsPage() {
               ))}
             </div>
           </div>
-          <StickyConsultationCard />
+
         </div>
       </section>
 
+      <ClinicDirectory />
       <section className="bg-[#F7F1E8] px-5 py-12 sm:px-8 lg:py-16">
+        <h2 className="mx-auto mb-6 max-w-7xl font-serif text-4xl">More treatment guides</h2>
         <nav aria-label="Treatment categories" className="mx-auto grid max-w-7xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {treatmentHubs.map((hub) => (
             <div key={hub.slug} className="border-t border-[#151515]/15 py-5">

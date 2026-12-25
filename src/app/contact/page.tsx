@@ -1,3 +1,4 @@
+import { clinicHours } from "@/data/clinic-hours";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -106,6 +107,7 @@ export default async function ContactPage() {
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#B78A4A]" />
               {clinic.address}
             </p>
+            <p className="mt-4 text-base leading-7 text-white">{clinicHours}</p>
             <a
               href={directionsUrl(clinic.address)}
               target="_blank"

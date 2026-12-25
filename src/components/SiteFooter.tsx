@@ -1,3 +1,4 @@
+import { clinicHours } from "@/data/clinic-hours";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import {
@@ -76,6 +77,7 @@ export function SiteFooter({ settings }: { settings: ClinicSettings }) {
               <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--champagne)]" />
               {settings.email}
             </a>
+            <p>{clinicHours}</p>
           </address>
         </div>
 

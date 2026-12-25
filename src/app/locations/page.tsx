@@ -1,3 +1,4 @@
+import { startingTowns } from "@/data/starting-towns";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
@@ -18,16 +19,6 @@ export const metadata: Metadata = pageMetadata({
     "Travelling for hair, skin or Botox consultations in Nayapalli? Map your trip to Bhubaneswar and check fees and appointment times before leaving home.",
   path: "/locations",
 });
-
-// Starting points for directions only. Radiance has a single clinic in Nayapalli.
-const startingTowns = Array.from(new Set([
-  ...outstationGuides.map(guide => guide.town),
-  ...indexableLocationPages.map(page => page.city),
-  "Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Bhawanipatna", "Boudh",
-  "Deogarh", "Dhenkanal", "Jajpur", "Jeypore", "Jharsuguda", "Kendrapara", "Kendujhar",
-  "Koraput", "Malkangiri", "Nabarangpur", "Nuapada", "Paralakhemundi", "Phulbani",
-  "Rayagada", "Subarnapur", "Sundargarh", "Talcher",
-])).sort();
 
 export default function LocationsPage() {
   const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }];
@@ -51,6 +42,7 @@ export default function LocationsPage() {
         </div>
         <nav aria-label="Choose a consultation" className="border-t border-black/15">
           {[
+            ["/hair-loss-treatment-odisha", "First hair consultation · ଓଡ଼ିଆ"],
             ["/hair-loss-clinic-bhubaneswar", "Hair fall & scalp assessment"],
             ["/hair-transplant-bhubaneswar", "Hair transplant planning"],
             ["/acne-scar-treatment-bhubaneswar", "Acne scar assessment"],

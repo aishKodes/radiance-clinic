@@ -1,3 +1,4 @@
+import { openingHoursSpecification } from "@/data/clinic-hours";
 import { fallbackData } from "@/data/fallback";
 import {
   absoluteUrl,
@@ -69,6 +70,7 @@ export function medicalClinicJsonLd(
     telephone: telephoneNumbers(settings),
     email: settings.email,
     address: postalAddress(settings),
+    openingHoursSpecification,
     hasMap: clinicGoogleMapsUrl,
     parentOrganization: { "@id": schemaIds.organization },
     sameAs: socialProfiles.map((profile) => profile.href),

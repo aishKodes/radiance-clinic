@@ -9,6 +9,7 @@ export const coreIndexableRoutes = [
   "/before-after",
   "/results",
   "/locations",
+  "/hair-loss-treatment-odisha",
   "/reviews",
   "/media",
   "/editorial-policy",

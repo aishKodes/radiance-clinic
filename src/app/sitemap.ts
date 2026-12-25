@@ -93,6 +93,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     updatedAtByRoute.set(path, patientGuidanceReleaseDate);
   }
 
+  for (const path of ["/", "/hair-loss-treatment-odisha", "/hair-loss-clinic-bhubaneswar", "/treatments", "/locations", "/contact", "/botox-treatment-bhubaneswar"]) {
+    updatedAtByRoute.set(path, "2026-12-25");
+  }
+
   return routes.map((route) => ({
     url: absoluteUrl(route),
     lastModified: updatedAtByRoute.get(route),

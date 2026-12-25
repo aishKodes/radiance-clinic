@@ -5,6 +5,9 @@ import { OpenBookingButton } from "@/components/OpenBookingButton";
 const hairConcernRoutes = [
   { label: "Hair fall", href: "/concerns/hair-loss-scalp/hair-loss" },
   { label: "Thinning", href: "/concerns/hair-loss-scalp/hair-thinning" },
+  { label: "Hair loss in women", href: "/female-hair-loss-treatment-bhubaneswar" },
+  { label: "Sudden shedding", href: "/concerns/hair-loss-scalp/sudden-hair-shedding" },
+  { label: "Hair loss in men", href: "/male-pattern-hair-loss-treatment-bhubaneswar" },
   { label: "Receding hairline", href: "/hairline-correction-bhubaneswar" },
   { label: "Crown baldness", href: "/crown-hair-transplant-bhubaneswar" },
   { label: "Patchy loss", href: "/alopecia-areata-treatment-bhubaneswar" },
@@ -38,11 +41,11 @@ export function HairIntakeWidget({ currentPath }: { currentPath: string }) {
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--ink)]/64">
               Choose the closest concern to reach the relevant information.
-              This is not a diagnosis; the doctor confirms the appropriate next
+              The doctor confirms the appropriate next
               step during consultation.
             </p>
             <div className="mt-7">
-              <OpenBookingButton source="cta">
+              <OpenBookingButton source="cta" topic="hair and scalp assessment">
                 Book Hair &amp; Scalp Assessment
               </OpenBookingButton>
             </div>

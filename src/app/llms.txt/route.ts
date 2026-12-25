@@ -1,3 +1,4 @@
+import { clinicHours } from "@/data/clinic-hours";
 import {
   getArticles,
   getClinicSettings,
@@ -19,7 +20,10 @@ export async function GET() {
     "",
     `Radiance Skin & Hair Clinics is a doctor-led clinic in Nayapalli, Bhubaneswar. Clinical information on this website is presented for patient education and appointment planning and does not replace an individual consultation.`,
     "",
+    clinicHours,
     "## Important Pages",
+    `- [First hair loss visit from Odisha](${siteUrl}/hair-loss-treatment-odisha)`,
+    `- [Treatment directory](${siteUrl}/treatments)`,
     `- [Home](${siteUrl}/)`,
     `- [Dr. Satyarth Prakash and Radiance Clinics](${siteUrl}/about)`,
     `- [Medical review and editorial policy](${siteUrl}/editorial-policy)`,

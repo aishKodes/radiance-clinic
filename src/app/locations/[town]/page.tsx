@@ -77,6 +77,7 @@ export default async function OutstationGuidePage({ params }: Props) {
             <PremiumButton href={`tel:${clinicIdentity.primaryPhoneTel}`} icon={Phone} variant="outline" eventName="hair_call_click" topic={enquiryTopic}>Call {clinicIdentity.primaryPhone}</PremiumButton>
           </div>
           <p className="mt-4 text-sm leading-6">
+            <Link href="/hair-loss-treatment-odisha" className="mr-3 inline-flex min-h-11 items-center font-bold text-[var(--aqua)] underline underline-offset-4">First hair visit checklist in English and Odia</Link>
             Visiting for another reason? <Link href="/locations#plan-visit" className="font-bold text-[var(--aqua)] underline underline-offset-4">Plan a skin, laser or aesthetic consultation</Link>.
           </p>
         </div>

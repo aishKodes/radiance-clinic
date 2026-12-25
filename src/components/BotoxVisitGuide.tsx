@@ -78,10 +78,10 @@ export function BotoxVisitGuide() {
                 When might I see a change?
               </dt>
               <dd>
-                The effect is temporary and varies by treatment area. If you
-                have a wedding or other event coming up, share the date. Ask
-                when to expect a change, how long it may last and when the
-                doctor would like to review it.
+                Many people notice softer expression lines within 3–7 days. The
+                effect often lasts about 3–4 months. Timing and the degree of
+                change vary. If you have a wedding or other event coming up,
+                discuss the date before booking.
               </dd>
             </div>
             <div>
@@ -89,12 +89,17 @@ export function BotoxVisitGuide() {
                 What should I discuss with the doctor?
               </dt>
               <dd>
-                Have your medicine list and details of previous treatments
-                handy. Ask which side effects to expect, which symptoms require
-                urgent attention and whom to contact once you return home.
+                Bring your medicine list and details of any previous injections,
+                including dates and product names. Ask about bruising, swelling,
+                headache and the possibility of a drooping eyelid or brow. Agree
+                on whom to contact if you have concerns after returning home.
               </dd>
             </div>
           </dl>
+          <p className="mt-5 border-l-2 border-[var(--bronze)] pl-4 text-sm font-semibold leading-6">
+            Seek emergency medical care immediately if you have trouble
+            breathing, swallowing or speaking after an injection.
+          </p>
           <p className="mt-5 border-t border-[var(--ink)]/15 pt-5 text-xs font-semibold leading-5">
             Independent patient resources
           </p>

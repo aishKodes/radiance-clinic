@@ -84,9 +84,10 @@ export function LuxuryHero({
           </p>
           <nav aria-label="Popular consultations" className="mt-4 flex flex-wrap gap-x-5 text-sm font-bold text-[var(--aqua)]">
             {[
-              ["/hair-loss-clinic-bhubaneswar", "Hair fall & thinning"],
+              ["/hair-loss-clinic-bhubaneswar", "Hair loss treatment"],
               ["/hair-transplant-bhubaneswar", "Hair transplant"],
               ["/botox-treatment-bhubaneswar", "Botox"],
+              ["/hair-loss-treatment-odisha", "ଓଡ଼ିଆ · Plan a visit"],
             ].map(([href, label]) => (
               <Link key={href} href={href} className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
                 {label}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />

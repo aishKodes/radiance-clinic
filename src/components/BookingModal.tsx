@@ -1,5 +1,6 @@
 "use client";
 
+import { clinicHours } from "@/data/clinic-hours";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -93,6 +94,11 @@ export function BookingModal({
   async function submitLead(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!callbackEnabled || !apiBaseUrl) return;
+    if (fields.preferredDate && new Date(fields.preferredDate + "T00:00:00Z").getUTCDay() === 6) {
+      setStatus("error");
+      setError("The clinic is closed on Saturdays. Please choose Sunday to Friday.");
+      return;
+    }
 
     if (!fields.name.trim() || !fields.phone.trim() || !fields.concern.trim()) {
       setStatus("error");
@@ -168,7 +174,7 @@ export function BookingModal({
             </Dialog.Title>
             <Dialog.Description className="mt-3 text-sm leading-6 text-[var(--ink)]/75">
               Call or message the clinic team to check availability and confirm
-              your appointment.
+              your appointment. {clinicHours}
             </Dialog.Description>
           </div>
 

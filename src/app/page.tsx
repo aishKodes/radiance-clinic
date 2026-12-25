@@ -100,7 +100,8 @@ const priorityLocalCarePages = [
   { href: "/dermal-fillers-bhubaneswar", label: "Dermal fillers" },
   { href: "/locations#plan-visit", label: "Plan a visit from across Odisha" },
   { href: "/hair-transplant-bhubaneswar", label: "Hair transplant in Bhubaneswar" },
-  { href: "/hair-loss-clinic-bhubaneswar", label: "Hair loss clinic in Bhubaneswar" },
+  { href: "/hair-loss-clinic-bhubaneswar", label: "Hair loss treatment in Bhubaneswar" },
+  { href: "/treatments/hair-restoration", label: "Hair restoration options" },
   { href: "/skin-clinic-bhubaneswar", label: "Skin clinic in Bhubaneswar" },
   { href: "/laser-hair-removal-bhubaneswar", label: "Laser hair removal in Bhubaneswar" },
   { href: "/acne-scar-treatment-bhubaneswar", label: "Acne scar treatment in Bhubaneswar" },
@@ -108,9 +109,9 @@ const priorityLocalCarePages = [
 ] as const;
 
 const priorityHairPaths = [
+  { href: "/hair-loss-clinic-bhubaneswar", label: "Hair loss treatment" },
+  { href: "/hair-loss-treatment-odisha", label: "Plan a visit from across Odisha" },
   { href: "/hair-transplant-bhubaneswar", label: "Hair transplant in Bhubaneswar" },
-  { href: "/hair-loss-clinic-bhubaneswar", label: "Hair Loss Clinic" },
-  { href: "/treatments/hair-restoration", label: "Hair Restoration" },
   { href: "/results#hair-transplant-results", label: "Hair transplant results" },
 ] as const;
 

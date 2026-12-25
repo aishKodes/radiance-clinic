@@ -1,3 +1,4 @@
+import { clinicHours } from "@/data/clinic-hours";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -58,6 +59,7 @@ export function LocalSeoLandingPage({
   page: LocalSeoPage;
   clinic: ClinicSettings;
 }) {
+  const hairLoss = page.slug === "hair-loss-clinic-bhubaneswar";
   const botox = page.slug === "botox-treatment-bhubaneswar";
   const hairExperience = hairPageExperienceBySlug[page.slug];
   const planningLinks = earlyPlanningLinks[page.slug];
@@ -151,11 +153,13 @@ export function LocalSeoLandingPage({
           <nav aria-label="Plan your consultation" className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold text-white underline underline-offset-4">
             {botox && <a className="inline-flex min-h-11 items-center" href="#botox-cost">Cost factors</a>}
             {botox && <a className="inline-flex min-h-11 items-center" href="#botox-safety">Results &amp; safety</a>}
-            <Link className="inline-flex min-h-11 items-center" href="/locations#plan-visit">Travelling to Bhubaneswar?</Link>
+            {hairExperience && <Link className="inline-flex min-h-11 items-center" href="/hair-loss-treatment-odisha">First visit from Odisha · ଓଡ଼ିଆ</Link>}
+            <Link className="inline-flex min-h-11 items-center" href="/locations#plan-visit">{hairExperience ? "Travel directions and fees" : "Travelling to Bhubaneswar?"}</Link>
           </nav>
         </div>
       </section>
       {botox && <BotoxVisitGuide />}
+      {hairLoss && <HairIntakeWidget currentPath={`/${page.slug}`} />}
 
       <section className="bg-[var(--ivory)] px-5 py-12 sm:px-8 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
@@ -171,6 +175,15 @@ export function LocalSeoLandingPage({
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            {hairLoss && (
+              <div className="mt-7 space-y-4 text-base leading-7">
+                <h3 className="font-serif text-3xl">How much does hair fall treatment cost?</h3>
+                <p>Start with the fee for a scalp assessment. Ask which tests or medicines would cost extra. If PRP, GFC or mesotherapy comes up, ask for the price per session, the likely number of visits and the cost of a review.</p>
+                <p>Travelling from outside Bhubaneswar? Include return journeys in your budget. Ask the doctor which visits need to be in person before you commit to a course of treatment.</p>
+                <PremiumButton href={whatsappHref(clinic.whatsapp, "/hair-loss-clinic-bhubaneswar", "a first hair loss assessment and the cost of follow-up visits")} topic="Hair assessment fees" icon={MessageCircle}>Ask for a fee breakdown</PremiumButton>
+                <p className="text-sm"><a href="https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat" className="font-semibold text-[var(--aqua)] underline underline-offset-4">American Academy of Dermatology guide to hair loss assessment</a></p>
+              </div>
+            )}
             {planningLinks ? (
               <ul className="mt-7 grid gap-3 border-t border-[var(--ink)]/12 pt-5">
                 {planningLinks.map(({ label, href }) => (
@@ -199,6 +212,7 @@ export function LocalSeoLandingPage({
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--aqua)]" />
               {clinic.address}
             </p>
+            <p className="mt-4 text-sm font-semibold leading-6">{clinicHours}</p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[var(--aqua)] underline underline-offset-4">
               <a href={clinicGoogleMapsUrl} target="_blank" rel="noreferrer">View clinic on Maps</a>
               <ConversionLink eventName="call_click" href={`tel:${normalizedTel(clinic.phone)}`} topic={hairExperience?.leadTopic || page.serviceName}>
@@ -275,7 +289,7 @@ export function LocalSeoLandingPage({
         </div>
       </section>
 
-      {hairExperience ? <HairIntakeWidget currentPath={`/${page.slug}`} /> : null}
+      {hairExperience && !hairLoss ? <HairIntakeWidget currentPath={`/${page.slug}`} /> : null}
       {page.slug === "hair-transplant-bhubaneswar" ? <HairPlanningLibrary decisions /> : null}
 
       {hairExperience ? <HairEvidence experience={hairExperience} /> : null}

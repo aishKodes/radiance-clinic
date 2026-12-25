@@ -18,6 +18,7 @@ export function LocationSeoLandingPage({ page }: { page: LocationSeoPage }) {
         <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-[0.94] text-[var(--ink)] sm:text-6xl lg:text-7xl">{page.title}</h1>
         <p className="mt-7 max-w-3xl text-lg leading-8 text-[var(--ink)]/68">Treatment takes place at the verified Radiance Clinics location in Nayapalli, Bhubaneswar. This page does not represent a branch in {page.city}.</p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row"><OpenBookingButton source="cta">Check availability</OpenBookingButton><PremiumButton href={`https://www.google.com/maps/dir/?${route}`} variant="outline">Route from {page.city}</PremiumButton></div>
+        <p className="mt-5 text-sm leading-7">Looking for help with shedding or thinning? <Link href="/hair-loss-treatment-odisha" className="font-bold text-[var(--aqua)] underline underline-offset-4">Plan a first hair loss consultation from {page.city}</Link>.</p>
         <Link href="/locations#plan-visit" className="mt-5 inline-flex min-h-11 items-center font-bold text-[var(--aqua)] underline underline-offset-4">Check fees and plan your return journey</Link>
       </div>
     </section>

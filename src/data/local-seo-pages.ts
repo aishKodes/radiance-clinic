@@ -793,17 +793,17 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: "hair-loss-clinic-bhubaneswar",
     serviceName: "Hair Loss Consultation",
-    metaTitle: "Hair Loss Clinic in Bhubaneswar | Radiance Clinics",
+    metaTitle: "Hair Loss Treatment in Bhubaneswar | Radiance Clinics",
     metaDescription:
-      "Hair fall, thinning or bald patches? Book a scalp assessment with Dr. Satyarth Prakash at Radiance Clinics in Nayapalli, Bhubaneswar.",
+      "Looking for hair fall treatment in Bhubaneswar? Ask Dr. Satyarth Prakash about thinning or bald patches. Check fees and plan a visit from across Odisha.",
     eyebrow: "Diagnosis-led hair and scalp care",
-    title: "Hair Loss Clinic in Bhubaneswar",
+    title: "Hair Loss Treatment in Bhubaneswar",
     heroDescription:
       "Has your part widened, your hairline changed or your shedding increased? Dr. Satyarth Prakash assesses your scalp and hair loss pattern at our Nayapalli clinic in Bhubaneswar.",
     image: `${mediaBase}/radiance-hair-fall-condition.webp`,
     imageAlt: "Hair loss and scalp assessment at Radiance Clinics Bhubaneswar",
     introductionTitle:
-      "Hair fall is a symptom; the treatment plan depends on the cause and pattern.",
+      "What is causing your hair fall?",
     introduction: [
       "Increased shedding, a receding hairline, a widening part and patchy loss are not the same problem. A hair consultation reviews the timeline, scalp, family pattern, health history and previous treatment before selecting a pathway.",
       "Not every patient needs PRP, GFC or a hair transplant. Some patterns need investigation or medical management first, while surgery is considered only when loss, donor supply and long-term goals make it appropriate.",
@@ -1034,6 +1034,7 @@ export const localSeoPages: LocalSeoPage[] = [
 localSeoPages.push(
   {
     slug: "botox-treatment-bhubaneswar",
+    reviewedAt: "2026-12-25",
     serviceName: "Botox Treatment",
     metaTitle: "Botox Treatment in Bhubaneswar | Radiance Clinics",
     metaDescription:
