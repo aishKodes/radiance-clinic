@@ -2,6 +2,31 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 
 export async function verifyClinicPaths(base) {
+  const library = await fetch(base + "/knowledge", { redirect: "manual" });
+  assert.equal(library.status, 200);
+  const index = load(await library.text());
+  const features = index('[aria-labelledby="latest-features"] a')
+    .map((_, el) => index(el).attr("href"))
+    .get();
+  assert.equal(new Set(features).size, 10);
+  for (const path of features) {
+    assert.match(path, /^\/knowledge\/[a-z0-9-]+$/);
+    const page = await fetch(base + path, { redirect: "manual" });
+    assert.equal(page.status, 200, path);
+    const $ = load(await page.text());
+    assert.equal($("article h1").length, 1, path);
+    assert.ok($("article footer p").text().length > 50, path);
+    assert.ok($('article footer li a[href^="https://"]').length, path);
+    for (const link of $("article sup a").toArray()) {
+      assert.equal($($(link).attr("href")).length, 1, path);
+    }
+    const schema = $('script[type="application/ld+json"]')
+      .toArray()
+      .map((el) => JSON.parse($(el).text()))
+      .find((node) => node["@type"] === "Article");
+    assert.equal(schema.datePublished, $("article time").attr("datetime"), path);
+    assert.equal(schema.author.name, $("article header a").text(), path);
+  }
   const botox = "/botox-treatment-bhubaneswar";
   const hair = "/hair-loss-clinic-bhubaneswar";
   const planner = "/locations#plan-visit";

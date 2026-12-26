@@ -48,7 +48,7 @@ export function SocialCommunitySection({
   stats: SocialStat[];
   reviewSummary: ReviewSummary;
   videos: VideoItem[];
-  articles: Article[];
+  articles: Pick<Article, "slug" | "title" | "excerpt" | "category" | "readTime">[];
 }) {
   if (!links.length && !videos.length && !articles.length) {
     return null;
@@ -235,7 +235,7 @@ export function SocialCommunitySection({
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[var(--bronze)]">
-                  Doctor-reviewed articles
+                  Latest patient guides
                 </p>
                 <h3 className="mt-3 font-serif text-3xl leading-none text-[var(--ink)] sm:text-4xl">
                   Read before your consultation.

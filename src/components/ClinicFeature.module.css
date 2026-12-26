@@ -1,0 +1,216 @@
+/* The feature has its own in-flow masthead. Keep the rest of the site unchanged. */
+:global(body):has(.paper) > :global(header) {
+  display: none;
+}
+.paper {
+  background: #fffefa;
+  color: #1b211e;
+  padding: 0 clamp(1.125rem, 5vw, 3rem) 4rem;
+  overflow-wrap: anywhere;
+}
+.mast {
+  margin: auto;
+  max-width: 68rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 3px double #232924;
+}
+.brand {
+  font:
+    600 clamp(1.15rem, 4vw, 1.65rem)/1 var(--font-fraunces),
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.back,
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.back {
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.story,
+.more {
+  max-width: 42rem;
+  margin: auto;
+}
+.story {
+  padding-top: clamp(1.75rem, 5vw, 4rem);
+}
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #225f62;
+  text-transform: uppercase;
+  letter-spacing: 0.145em;
+}
+.story h1,
+.story h2,
+.more h2 {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+.story h1 {
+  margin: 0.7rem 0 1rem;
+  font-size: clamp(2.1rem, 8.9vw, 3.75rem);
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: -0.037em;
+}
+.deck {
+  font-size: clamp(1.04rem, 2vw, 1.25rem);
+  line-height: 1.57;
+  color: #434b47;
+}
+.byline {
+  margin: 1.35rem 0 1.55rem;
+  padding: 0.9rem 0;
+  border-block: 1px solid #d1d1c7;
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.32rem 1rem;
+  color: #505653;
+}
+.byline a {
+  font-weight: 750;
+  color: #1c2824;
+}
+.copy {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.185rem, 2vw, 1.33rem);
+  line-height: 1.62;
+}
+.copy p,
+.copy ul,
+.copy ol {
+  margin: 1em 0;
+}
+.copy h2,
+.more h2 {
+  font-size: clamp(1.63rem, 4.9vw, 2.1rem);
+  font-weight: 550;
+  line-height: 1.18;
+  letter-spacing: -0.023em;
+  margin: 1.65em 0 0.6em;
+  text-wrap: pretty;
+}
+.copy h3 {
+  margin: 1.7em 0 0.6em;
+  font:
+    750 1.04rem/1.45 var(--font-jakarta),
+    sans-serif;
+}
+.copy h2 + p,
+.copy h3 + p {
+  margin-top: 0;
+}
+.copy li {
+  padding-left: 0.15em;
+  margin: 0.45em 0;
+}
+.copy ul {
+  list-style: disc;
+  padding-left: 1.15em;
+}
+.copy ol,
+.sources ol {
+  list-style: decimal;
+  padding-left: 1.45em;
+}
+.copy li::marker,
+.sources li::marker {
+  color: #2c6160;
+}
+.paper a:hover,
+.paper a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.copy sup a,
+.sources a,
+.more div a {
+  color: #155c61;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.copy .note,
+.sources {
+  font:
+    500 0.9rem/1.7 var(--font-jakarta),
+    sans-serif;
+  color: #525953;
+}
+.sources {
+  margin-top: 2.5rem;
+  border-block: 1px solid #bfbfb4;
+  padding: 1.6rem 0;
+}
+.sources h2 {
+  font-size: 1.45rem;
+  line-height: 1.24;
+  color: #1b211e;
+}
+.sources ol {
+  margin: 1rem 0 1.5rem;
+}
+.sources li {
+  padding: 0.38rem 0;
+  scroll-margin-top: 2rem;
+}
+.sources li:target {
+  background: #f2eddd;
+}
+.more > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font:
+    500 1.3rem/1.35 var(--font-fraunces),
+    Georgia,
+    serif;
+  border-top: 1px solid #d1d1c7;
+  padding: 1.1rem 0;
+}
+.more svg {
+  flex-shrink: 0;
+}
+.more div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  margin-top: 1.4rem;
+}
+.more div a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+@media print {
+  .mast,
+  .more,
+  .paper ~ * {
+    display: none;
+  }
+  .story {
+    max-width: none;
+    padding: 0;
+  }
+  .copy {
+    font-size: 12pt;
+  }
+  .copy h2,
+  .copy h3 {
+    break-after: avoid;
+  }
+}

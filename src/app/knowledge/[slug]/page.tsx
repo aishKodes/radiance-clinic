@@ -1,3 +1,5 @@
+import { ClinicFeature } from "@/components/ClinicFeature";
+import { featureBySlug } from "@/data/december-features.generated";
 import { ConsultationLinks } from "@/components/ConsultationLinks";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -58,6 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
+  const feature = featureBySlug.get(slug);
+  if (feature) return <ClinicFeature story={feature} />;
   const [article, articles, clinic] = await Promise.all([
     getArticle(slug),
     getArticles(),
@@ -85,7 +89,7 @@ export default async function ArticlePage({ params }: Props) {
     ...explicitlyRelatedArticles,
     ...articles.filter(
       (item) =>
-        item.slug !== article.slug &&
+        item.slug !== article.slug && !featureBySlug.has(item.slug) &&
         !explicitlyRelatedArticles.some((related) => related.slug === item.slug),
     ),
   ].slice(0, 2);

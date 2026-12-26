@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeader } from "@/components/SectionHeader";
-import { StickyConsultationCard } from "@/components/StickyConsultationCard";
+import { decemberFeatures, featureBySlug } from "@/data/december-features.generated";
 import { HairPlanningLibrary } from "@/components/HairPlanningLibrary";
 import { getArticles } from "@/data/site";
 import { webPageJsonLd } from "@/lib/schema";
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function KnowledgePage() {
-  const articles = await getArticles();
+  const articles = (await getArticles()).filter(article => !featureBySlug.has(article.slug));
 
   return (
     <>
@@ -31,15 +31,29 @@ export default async function KnowledgePage() {
           path: "/knowledge",
         })}
       />
-      <section className="bg-[#F7F1E8] px-5 pb-20 pt-36 sm:px-8 lg:pb-28 lg:pt-44">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.36fr]">
+      <section className="bg-[#F7F1E8] px-5 pb-9 pt-28 sm:px-8 lg:pb-12 lg:pt-36">
+        <div className="mx-auto max-w-6xl">
           <SectionHeader
             level="h1"
             eyebrow="Knowledge library"
-            title="Read before you decide."
-            description="Concise, clinically grounded articles for patients comparing aesthetic, hair restoration and laser options."
+            title="Hair and skin articles"
+            description="Read about hair fall, scalp health, acne and pigmentation, and what to ask during a consultation."
           />
-          <StickyConsultationCard />
+
+        </div>
+      </section>
+      <section aria-labelledby="latest-features" className="bg-[#fffefa] px-5 py-10 sm:px-8 lg:py-14">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="latest-features" className="border-b-[3px] border-double border-black pb-4 font-serif text-3xl">Latest articles</h2>
+          <div className="grid gap-x-12 lg:grid-cols-2">
+            {decemberFeatures.map((story) => (
+              <Link key={story.slug} href={`/knowledge/${story.slug}`} className="group border-b border-black/20 py-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--aqua)]">{story.category} · {story.readTime}</span>
+                <h3 className="mt-2 font-serif text-[1.65rem] leading-tight group-hover:underline">{story.title}</h3>
+                <p className="mt-3 text-base leading-7 text-black/70">{story.excerpt}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <nav aria-label="Knowledge topic clusters" className="bg-[#F7F1E8] px-5 py-12 sm:px-8">

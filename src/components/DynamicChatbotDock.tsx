@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
@@ -19,6 +20,7 @@ export function DynamicChatbotDock({
   clinic: Pick<ClinicSettings, "phone" | "whatsapp">;
   callbackEnabled: boolean;
 }) {
+  const pathname = usePathname();
   const [started, setStarted] = useState(false);
   const [open, setOpen] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
@@ -36,6 +38,8 @@ export function DynamicChatbotDock({
     setOpen(false);
     launcher.current?.focus({ preventScroll: true });
   }
+
+  if (pathname?.startsWith("/knowledge/") || pathname === "/knowledge") return null;
 
   return (
     <div className="pointer-events-none fixed bottom-20 right-4 z-[60] sm:right-6 lg:bottom-8 lg:left-6 lg:right-auto">

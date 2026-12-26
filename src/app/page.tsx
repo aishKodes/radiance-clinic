@@ -147,7 +147,9 @@ export default async function Home() {
   ]);
 
   const featuredTreatments = premiumServiceCards;
-  const recentArticles = articles.slice(0, 3);
+  const recentArticles = articles.slice(0, 3).map(({slug, title, excerpt, category, readTime}) => ({
+    slug, title, excerpt, category, readTime,
+  }));
   const seenHeroImages = new Set<string>();
   const homepageHeroImages = [
     ...heroImages.filter((image) => !isAnilKapoorImage(image)),

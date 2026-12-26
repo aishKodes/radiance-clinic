@@ -19,7 +19,7 @@ export function FloatingCTA({
 }) {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/studio")) {
+  if (pathname?.startsWith("/studio") || pathname?.startsWith("/knowledge/") || pathname === "/knowledge") {
     return null;
   }
 

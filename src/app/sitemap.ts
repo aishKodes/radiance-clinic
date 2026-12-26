@@ -1,3 +1,4 @@
+import { decemberFeatures, issueDate } from "@/data/december-features.generated";
 import type { MetadataRoute } from "next";
 import {
   getArticleStaticParams,
@@ -97,6 +98,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     updatedAtByRoute.set(path, "2026-12-25");
   }
 
+  updatedAtByRoute.set("/knowledge", issueDate);
+  for (const article of decemberFeatures) {
+    updatedAtByRoute.set(`/knowledge/${article.slug}`, issueDate);
+  }
   return routes.map((route) => ({
     url: absoluteUrl(route),
     lastModified: updatedAtByRoute.get(route),

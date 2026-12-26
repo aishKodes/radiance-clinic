@@ -1,3 +1,4 @@
+import { decemberFeatures, featureBySlug } from "@/data/december-features.generated";
 import {
   Activity,
   Droplets,
@@ -1545,12 +1546,15 @@ export async function getArticles(): Promise<Article[]> {
       ]
     : fallbackData.articles;
 
-  return articles.filter((article) =>
-    isIndexableRoute(`/knowledge/${article.slug}`),
-  );
+  return [
+    ...decemberFeatures,
+    ...articles.filter(article => !featureBySlug.has(article.slug)),
+  ].filter((article) => isIndexableRoute(`/knowledge/${article.slug}`));
 }
 
 export async function getArticle(slug: string): Promise<Article | null> {
+  const feature = featureBySlug.get(slug);
+  if (feature) return feature;
   const fallback = fallbackData.articles.find((article) => article.slug === slug);
   const item = await fetchPublicSingle<ApiRecord>(publicApiPaths.article(slug));
 
